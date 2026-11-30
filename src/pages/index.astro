@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import { topics } from '../data/topics';
+import { confidenceShort } from '../data/types';
+import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
+
+const description =
+  '乳幼児（0〜6歳・未就学児）の睡眠、事故、感染症、発達などのリスクを、こども家庭庁や厚生労働省の統計と研究にもとづいて、トピックごとに短い結論でまとめています。';
+
+const latest = topics.map((t) => t.checked).sort().at(-1);
+---
+
+<Base description={description} jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, description }}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{SITE_TAGLINE}</h1>
+      <p class="lead">
+        各トピックの「いま言えること」を一枚ずつ並べています。結論の確かさも3段階で示し、詳しい数字と出典は各ページにあります。
+      </p>
+      <ul class="legend" aria-label="結論の確かさの見方">
+        <li><span class="badge clear">はっきり</span>公的統計や研究がそろっている</li>
+        <li><span class="badge likely">おおむね</span>方向は一致、程度に幅がある</li>
+        <li><span class="badge unclear">結論なし</span>研究が割れている・データ不足</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="topics" class="wrap">
+    <h2 class="visually-hidden">トピック一覧</h2>
+    <ul class="cards">
+      {
+        topics.map((t) => (
+          <li class="card">
+            <a href={`/topics/${t.slug}/`} class="card-link">
+              <div class="card-head">
+                <h3>{t.title}</h3>
+                <span class={`badge ${t.confidence}`}>{confidenceShort[t.confidence]}</span>
+              </div>
+              <p class="card-summary">{t.summary}</p>
+              <span class="card-more">数字と根拠を見る</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {latest && <p class="updated">最終確認：{latest.replaceAll('-', '/')}</p>}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 2.25rem 0 1.75rem;
+  }
+  h1 {
+    font-size: clamp(1.4rem, 5.2vw, 2rem);
+    max-width: 22em;
+  }
+  .lead {
+    margin-top: 0.85rem;
+    max-width: var(--max);
+    color: var(--muted);
+  }
+  .legend {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40rem) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.1rem 1.1rem 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .card-head h3 {
+    font-size: 1.05rem;
+  }
+  .card-summary {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    flex: 1;
+  }
+  .card-more {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+  .card-more::after {
+    content: ' →';
+  }
+  .updated {
+    margin-top: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>

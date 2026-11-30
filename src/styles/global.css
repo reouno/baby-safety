@@ -1,0 +1,154 @@
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1d2125;
+  --muted: #5c636b;
+  --rule: #ddd8cd;
+  --track: #ece8df;
+  --bar: #8d9a97;
+  --accent: #1f5c57;
+  --accent-ink: #164844;
+  --clear: #2f6b3a;
+  --likely: #8a6a12;
+  --unclear: #646a72;
+  --warn-bg: #fbf3e4;
+  --max: 46rem;
+  --wide: 68rem;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'BIZ UDPGothic', Meiryo, system-ui,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  font-feature-settings: 'palt' 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+dl {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--accent-ink);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.narrow {
+  max-width: var(--max);
+}
+
+.cites {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+
+.cite {
+  display: inline-block;
+  min-width: 1.35em;
+  padding: 0 0.2em;
+  margin-left: 0.15em;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.35em 0.6em;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge.clear {
+  color: var(--clear);
+}
+.badge.likely {
+  color: var(--likely);
+}
+.badge.unclear {
+  color: var(--unclear);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+  .wrap {
+    padding: 0 1.5rem;
+  }
+}

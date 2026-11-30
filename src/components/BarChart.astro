@@ -1,0 +1,106 @@
+---
+/**
+ * ビルド時にHTML＋CSSで描く横棒グラフ。クライアント側のJSは使わない。
+ */
+import type { ChartSpec } from '../data/types';
+import { renderCites } from '../lib/cite';
+
+interface Props {
+  chart: ChartSpec;
+  nums: Map<string, number>;
+}
+
+const { chart, nums } = Astro.props;
+const max = Math.max(...chart.bars.map((b) => b.value), 0) || 1;
+const fmt = (v: number) => v.toLocaleString('ja-JP');
+---
+
+<figure class="chart">
+  <figcaption class="chart-title">
+    {chart.title}<span class="chart-unit">（{chart.unit}）</span>
+  </figcaption>
+  <div class="bars" role="list">
+    {
+      chart.bars.map((b) => (
+        <div class={`bar-row${b.highlight ? ' is-hl' : ''}`} role="listitem">
+          <span class="bar-label">{b.label}</span>
+          <span class="bar-track" aria-hidden="true">
+            <span class="bar-fill" style={`width:${Math.max((b.value / max) * 100, b.value > 0 ? 1.5 : 0)}%`} />
+          </span>
+          <span class="bar-value">{b.display ?? fmt(b.value)}</span>
+        </div>
+      ))
+    }
+  </div>
+  {
+    (chart.caption || chart.sources.length > 0) && (
+      <p class="chart-caption">
+        {chart.caption}
+        <Fragment set:html={renderCites(chart.sources, nums)} />
+      </p>
+    )
+  }
+</figure>
+
+<style>
+  .chart {
+    margin: 1.5rem 0;
+    padding: 1rem 1rem 0.75rem;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    border-radius: 4px;
+  }
+  .chart-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+  .chart-unit {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .bars {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 34%) 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+  }
+  .bar-label {
+    line-height: 1.35;
+  }
+  .bar-track {
+    height: 0.9rem;
+    background: var(--track);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--bar);
+  }
+  .is-hl .bar-fill {
+    background: var(--accent);
+  }
+  .is-hl .bar-label,
+  .is-hl .bar-value {
+    font-weight: 700;
+  }
+  .bar-value {
+    font-variant-numeric: tabular-nums;
+    min-width: 3.5rem;
+    text-align: right;
+  }
+  .chart-caption {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>

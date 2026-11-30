@@ -1,0 +1,427 @@
+---
+import Base from '../../layouts/Base.astro';
+import BarChart from '../../components/BarChart.astro';
+import { topics } from '../../data/topics';
+import type { Topic } from '../../data/types';
+import { confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
+import { numbering, renderCites, renderText } from '../../lib/cite';
+import { SITE_NAME } from '../../lib/site';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+
+interface Props {
+  topic: Topic;
+}
+
+const { topic } = Astro.props;
+const nums = numbering(topic.sources);
+const t = (s: string) => renderText(s, nums);
+const c = (ids: string[]) => renderCites(ids, nums);
+const checked = topic.checked.replaceAll('-', '/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: topic.title,
+  description: topic.description,
+  dateModified: topic.checked,
+  inLanguage: 'ja',
+  publisher: { '@type': 'Organization', name: SITE_NAME },
+  citation: topic.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+};
+---
+
+<Base title={topic.title} description={topic.description} jsonLd={jsonLd}>
+  <article class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="/">トップ</a><span aria-hidden="true"> / </span>{topic.title}</nav>
+
+    <header class="topic-head">
+      <h1>{topic.title}</h1>
+      <p class="meta">
+        <span class={`badge ${topic.confidence}`}>{confidenceShort[topic.confidence]}</span>
+        <span>{confidenceLabel[topic.confidence]}</span>
+        <span class="dot" aria-hidden="true">・</span>
+        <span>最終確認 {checked}</span>
+      </p>
+    </header>
+
+    <section class="verdict" aria-labelledby="verdict-h">
+      <h2 id="verdict-h" class="label">結論</h2>
+      <p set:html={t(topic.verdict)} />
+    </section>
+
+    {
+      topic.actions.length > 0 && (
+        <section class="actions" aria-labelledby="actions-h">
+          <h2 id="actions-h" class="label">今日からできること</h2>
+          <ol>
+            {topic.actions.map((a) => (
+              <li set:html={t(a)} />
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="dashboard" aria-labelledby="dash-h">
+      <h2 id="dash-h" class="label">数字で見る</h2>
+      <dl class="stats">
+        {
+          topic.stats.map((s) => (
+            <div class="stat">
+              <dt>{s.label}</dt>
+              <dd>
+                <span class="stat-value">{s.value}</span>
+                {s.unit && <span class="stat-unit">{s.unit}</span>}
+                <Fragment set:html={c(s.sources)} />
+              </dd>
+              {s.note && <dd class="stat-note">{s.note}</dd>}
+            </div>
+          ))
+        }
+      </dl>
+      {topic.keyChart && <BarChart chart={topic.keyChart} nums={nums} />}
+    </section>
+
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h" class="label">詳しく</h2>
+      <ol>
+        {
+          topic.sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.heading}</a>
+            </li>
+          ))
+        }
+        <li><a href="#sources">出典一覧</a></li>
+      </ol>
+    </nav>
+
+    <div class="body narrow">
+      {
+        topic.sections.map((s) => (
+          <section id={s.id} class="sec">
+            <h2>{s.heading}</h2>
+            {s.paragraphs?.map((p) => (
+              <p set:html={t(p)} />
+            ))}
+            {s.bullets && (
+              <ul class="bullets">
+                {s.bullets.map((b) => (
+                  <li set:html={t(b)} />
+                ))}
+              </ul>
+            )}
+            {s.charts?.map((ch) => (
+              <BarChart chart={ch} nums={nums} />
+            ))}
+            {s.tables?.map((tb) => (
+              <div class="table-wrap">
+                <table>
+                  <caption>
+                    {tb.caption}
+                    <Fragment set:html={c(tb.sources)} />
+                  </caption>
+                  <thead>
+                    <tr>
+                      {tb.head.map((h) => (
+                        <th scope="col">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tb.rows.map((r) => (
+                      <tr>
+                        {r.map((cell, i) => (i === 0 ? <th scope="row" set:html={t(cell)} /> : <td set:html={t(cell)} />))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {tb.note && <p class="table-note" set:html={t(tb.note)} />}
+              </div>
+            ))}
+            {s.findings && (
+              <ul class="findings">
+                {s.findings.map((f) => (
+                  <li class={`finding ${f.direction}`}>
+                    <p class="finding-dir">{directionLabel[f.direction]}</p>
+                    <h3>{f.title}</h3>
+                    <p set:html={t(f.body) + c(f.sources)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+
+      <section id="sources" class="sec sources">
+        <h2>出典一覧</h2>
+        <ol>
+          {
+            topic.sources.map((s) => (
+              <li id={`src-${s.id}`}>
+                <span class="src-kind">{sourceKindLabel[s.kind]}</span>
+                <a href={s.url} rel="noopener">
+                  {s.title}
+                </a>
+                <span class="src-pub">
+                  {s.publisher}
+                  {s.year && `（${s.year}）`}
+                </span>
+                {s.note && <span class="src-note">{s.note}</span>}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <p class="disclaimer">
+        この情報は一般的な内容で、個別の医学的判断に代わるものではありません。数値は出典の公表値を転記・計算したもので、計算の方法は本文に書いています。誤りに気づいたら<a
+          href="https://github.com/reouno/baby-safety/issues">GitHubのIssue</a
+        >で知らせてください。
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .crumbs {
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .crumbs a {
+    color: var(--muted);
+  }
+  .topic-head {
+    padding: 1rem 0 1.25rem;
+  }
+  h1 {
+    font-size: clamp(1.45rem, 5.5vw, 2.1rem);
+  }
+  .meta {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .verdict {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    padding: 1rem 1.1rem;
+    border-radius: 4px;
+    max-width: var(--max);
+  }
+  .verdict p {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    font-weight: 500;
+  }
+  .actions {
+    margin-top: 1.5rem;
+    max-width: var(--max);
+  }
+  .actions ol {
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .actions li::marker {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .dashboard {
+    margin-top: 2rem;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+  }
+  .stat dt {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .stat dd {
+    margin: 0.25rem 0 0;
+  }
+  .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-unit {
+    margin-left: 0.2rem;
+    font-size: 0.9rem;
+  }
+  .stat-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .toc {
+    margin-top: 2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    max-width: var(--max);
+  }
+  .toc ol {
+    padding-left: 1.3rem;
+    font-size: 0.92rem;
+  }
+  .body {
+    margin-top: 1rem;
+  }
+  .sec {
+    padding-top: 1.75rem;
+  }
+  .sec h2 {
+    font-size: 1.25rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 0.85rem;
+  }
+  .sec > p + p {
+    margin-top: 0.85rem;
+  }
+  .bullets {
+    margin-top: 0.75rem;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .table-wrap {
+    margin: 1.25rem 0;
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.875rem;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 0.5rem;
+    font-size: 0.92rem;
+  }
+  th,
+  td {
+    border: 1px solid var(--rule);
+    padding: 0.45rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  td {
+    text-align: right;
+  }
+  thead th {
+    background: var(--track);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody th {
+    font-weight: 500;
+  }
+  .table-note {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .findings {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .finding {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left-width: 4px;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+  }
+  .finding.supports {
+    border-left-color: var(--clear);
+  }
+  .finding.against {
+    border-left-color: #a04a2c;
+  }
+  .finding.mixed {
+    border-left-color: var(--unclear);
+  }
+  .finding-dir {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .finding h3 {
+    font-size: 1rem;
+    margin: 0.15rem 0 0.3rem;
+  }
+  .finding p:last-child {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+  .sources ol {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .sources li:target {
+    background: var(--warn-bg);
+  }
+  .src-kind {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0 0.4em;
+    margin-right: 0.4em;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    color: var(--muted);
+  }
+  .src-pub,
+  .src-note {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .disclaimer {
+    margin-top: 2.5rem;
+    padding: 0.9rem 1rem;
+    background: var(--warn-bg);
+    border-radius: 4px;
+    font-size: 0.82rem;
+    line-height: 1.75;
+  }
+</style>
