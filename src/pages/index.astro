@@ -91,7 +91,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       }
     </ul>
     <p class="empty" id="empty" hidden>
-      見つかりませんでした。言い方を変えるか（例：「ミルク」→「授乳」）、短い言葉で試してみてください。
+      見つかりませんでした。まだこのトピックはないかもしれません。短い言葉や別の言い方でも試してみてください。
     </p>
     {latest && <p class="updated">最終確認：{fmt(latest)}</p>}
   </section>
@@ -236,10 +236,8 @@ const fmt = (d: string) => d.replaceAll('-', '/');
   }
   .chips {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.4rem;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    max-width: 100%;
   }
   .chip {
     font: inherit;
