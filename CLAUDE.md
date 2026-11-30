@@ -60,7 +60,7 @@ src/pages/search-index.json.ts  検索用の索引（ビルド時に生成）
 src/components/          共通部品（BarChart）
 src/layouts/Base.astro   共通レイアウト（メタ情報・ヘッダー・フッター）
 src/pages/               ページ
-scripts/check-links.mjs  ビルド後の内部リンク・アンカー検査
+scripts/check-links.mjs  ビルド後の内部リンク・アンカー検査と、出典の [id] が置き換わらず残っていないかの検査
 ```
 
 ## トピックを追加する手順
@@ -74,7 +74,7 @@ scripts/check-links.mjs  ビルド後の内部リンク・アンカー検査
 ## コマンド
 
 - `npm run dev`: 開発サーバー
-- `npm run build`: 型チェック（astro check + tsc）→ ビルド（データ検査込み）→ 内部リンク検査。**push 前に必ず通す。**
+- `npm run build`: 型チェック（astro check + tsc）→ ビルド（データ検査込み）→ 内部リンク・出典記号の検査。**push 前に必ず通す。**
 - `npm run typecheck` / `npm run check:links`: それぞれ単体で
 
 ## 公開と運用

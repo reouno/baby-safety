@@ -1,7 +1,7 @@
 // dist/ の中の内部リンクとページ内アンカー（#id）が実在するかを確かめる。
 // 外部リンクは見ない（官公庁サイトはボットを弾くことがあるため。外部は CI の週1チェックで見る）。
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, relative, dirname, posix } from 'node:path';
+import { join, relative, posix } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 if (!existsSync(DIST)) {
@@ -46,6 +46,11 @@ for (const f of htmlFiles) {
     if (hash && isPage && !idsOf.get(target).has(decodeURIComponent(hash))) {
       errors.push(`${from}: アンカーがない ${raw}`);
     }
+  }
+  // 出典の [id] が番号に置き換わらず、そのまま表示されている所がないか
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, '');
+  for (const m of text.matchAll(/\[[a-z][a-z0-9_]*(?:, ?[a-z][a-z0-9_]*)*\]/g)) {
+    errors.push(`${from}: 出典の記号がそのまま出ている ${m[0]}`);
   }
 }
 
