@@ -8,9 +8,11 @@ import { crying } from './crying';
 import { daycare } from './daycare';
 import { drowning } from './drowning';
 import { screen } from './screen';
+import { sleep } from './sleep';
+import { sleepDaycare } from './sleep-daycare';
 import { vaccines } from './vaccines';
 
-export const topics: Topic[] = [accidents, choking, drowning, carseat, vaccines, crying, screen, checkups, daycare, allergy].sort(
+export const topics: Topic[] = [sleep, sleepDaycare, accidents, choking, drowning, carseat, vaccines, crying, screen, checkups, daycare, allergy].sort(
   (a, b) => a.order - b.order,
 );
 

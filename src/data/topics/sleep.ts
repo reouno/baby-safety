@@ -1,0 +1,182 @@
+import type { Topic } from '../types';
+
+export const sleep: Topic = {
+  slug: 'sleep-sids',
+  order: 1,
+  title: '睡眠中の事故とSIDS',
+  description:
+    '乳幼児突然死症候群（SIDS）と寝ている間の窒息について、人口動態統計とこども家庭庁の推奨をまとめています。2025年は59人の乳児がSIDSで亡くなり、乳児の死因の4位。1歳までは仰向けで、硬く平らな寝具に寝かせるのが基本です。',
+  summary: '1歳までは仰向けで、硬く平らな寝具に。顔の周りに物を置かない。たばこをやめ、あたためすぎない。',
+  verdict:
+    '2025年には59人の乳児がSIDSで亡くなり、乳児の死因の4位です[cfa_sids]。0歳では寝ている間の窒息も多く、2023年はベッド内での窒息で33人が亡くなりました[sg]。国の推奨は、**1歳まで仰向けに寝かせる、できる範囲で母乳、たばこをやめる、あたためすぎない**の4つです[cfa_sids]。寝具は硬く平らにし、顔を覆ったり首に巻き付いたりする物を置かないことも勧められています[handbook]。',
+  confidence: 'clear',
+  actions: [
+    '1歳になるまでは、寝かせるときは毎回仰向けに[cfa_sids]',
+    'できるだけベビーベッドで。敷き布団やマットレスは硬く平らなものを[handbook]',
+    '顔を覆ったり首に巻き付いたりする物を、寝ている周りに置かない[handbook]',
+    '妊娠中も出産後も、家族を含めてたばこをやめる[cfa_sids]',
+    '厚着や布団のかけすぎであたためすぎない[cfa_sids]',
+    '預け始めの時期は、園での寝かせ方と見守り方を確認する（詳しくは「保育園と家庭、寝ている間の安全」）',
+  ],
+  stats: [
+    {
+      label: 'SIDSで亡くなった乳児（2025年）',
+      value: '59',
+      unit: '人',
+      note: '乳児の死因の4位',
+      sources: ['cfa_sids'],
+    },
+    {
+      label: 'ベッド内での窒息で亡くなった0歳（2023年）',
+      value: '33',
+      unit: '人',
+      sources: ['sg'],
+    },
+    {
+      label: '原因のはっきりしない睡眠中の0歳の死亡',
+      value: '300〜400',
+      unit: '件／年',
+      note: '人口動態統計を分析した研究の推計',
+      sources: ['numaguchi'],
+    },
+    {
+      label: 'SIDSの発生率（出生1,000人あたり）',
+      value: '0.44→0.11',
+      note: '1995年→2020年',
+      sources: ['obonai2022'],
+    },
+  ],
+  keyChart: {
+    title: 'SIDSで亡くなった乳児（0歳）',
+    unit: '人',
+    bars: [
+      { label: '2023年', value: 46 },
+      { label: '2024年', value: 55 },
+      { label: '2025年', value: 59, highlight: true },
+    ],
+    caption: '全国の人口動態統計。場所（家庭・施設など）を問わない合計。',
+    sources: ['niigata', 'cfa_sids'],
+  },
+  sections: [
+    {
+      id: 'what',
+      heading: 'SIDSとは',
+      paragraphs: [
+        'こども家庭庁は、SIDSを「何の予兆や既往歴もないまま乳幼児が死に至る原因のわからない病気で、窒息などの事故とは異なります」と説明しています[cfa_sids]。ほとんどが0歳で起こり、1歳以上は全国で年に2〜3人程度です[niigata, mhlw2024]。',
+        '病気としてのSIDSと、寝具などによる窒息は別のものですが、どちらも寝ている間に起こり、仰向けに寝かせる、柔らかい寝具を使わないといった同じ対策で減らせる部分があります[aap2022]。',
+      ],
+    },
+    {
+      id: 'trend',
+      heading: '数字の移り変わり',
+      paragraphs: [
+        'SIDSの発生率は、出生1,000人あたり1995年の0.44から2020年の0.11へ大きく下がりました[obonai2022]。一方で、同じ研究は「原因不明」とされる乳児の死亡が増えていることも指摘しています[obonai2022]。SIDSの件数だけを見ると、寝ている間に起きる乳児の死亡を少なく見積もってしまう可能性があります。',
+        '人口動態統計を詳しく分析した研究では、0歳の死亡のうち年300〜400件は、死因となる明らかな病気がないまま睡眠中に起きていると推計されています[numaguchi]。',
+      ],
+      charts: [
+        {
+          title: 'SIDSによる死亡（全年齢）',
+          unit: '人',
+          bars: [
+            { label: '2019年', value: 78 },
+            { label: '2020年', value: 95 },
+            { label: '2021年', value: 81 },
+            { label: '2022年', value: 47 },
+            { label: '2023年', value: 48 },
+            { label: '2024年', value: 58, highlight: true },
+          ],
+          caption: '2022年の減少は、原因不明に分類される例が増えた時期と重なる。',
+          sources: ['sg', 'mhlw2024'],
+        },
+      ],
+      tables: [
+        {
+          caption: 'ベッド内での窒息で亡くなった子ども',
+          head: ['年', '0歳', '1歳'],
+          rows: [
+            ['2019年', '26', '3'],
+            ['2020年', '16', '0'],
+            ['2021年', '21', '1'],
+            ['2022年', '23', '0'],
+            ['2023年', '33', '1'],
+          ],
+          sources: ['sg'],
+        },
+      ],
+    },
+    {
+      id: 'evidence',
+      heading: '推奨の根拠',
+      paragraphs: [
+        '米国小児科学会（AAP）は2022年の勧告で、1歳までは毎回仰向けに寝かせる、硬く平らで傾きのない寝具を使う、柔らかい寝具を置かない、あたためすぎや頭を覆うことを避ける、母乳、たばこやニコチンを避ける、などを挙げています[aap2022]。日本の推奨とほぼ同じ内容です[cfa_sids]。',
+        'AAPは、少なくとも生後6か月までは同じ部屋で寝て、同じ寝具では寝ないことも勧めています[aap2022]。こども家庭庁の4つのポイントには、この点は含まれていません[cfa_sids]。',
+      ],
+    },
+  ],
+  sources: [
+    {
+      id: 'cfa_sids',
+      kind: 'official',
+      title: '乳幼児突然死症候群（SIDS）について',
+      publisher: 'こども家庭庁',
+      url: 'https://www.cfa.go.jp/policies/boshihoken/kenkou/sids',
+    },
+    {
+      id: 'niigata',
+      kind: 'statistics',
+      title: '乳幼児突然死症候群（SIDS）について（全国の0歳SIDS死亡数を掲載）',
+      publisher: '新潟県',
+      url: 'https://www.pref.niigata.lg.jp/sec/kenko/sids.html',
+    },
+    {
+      id: 'mhlw2024',
+      kind: 'statistics',
+      title: '令和6年 人口動態統計（確定数）第9表',
+      publisher: '厚生労働省',
+      year: '2024年',
+      url: 'https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/11_h9.pdf',
+    },
+    {
+      id: 'sg',
+      kind: 'statistics',
+      title: '乳幼児の睡眠時における事故について（人口動態調査にもとづく集計表）',
+      publisher: '製品安全協会',
+      year: '2025年',
+      url: 'https://www.sg-mark.org/wp-content/uploads/2025/07/%E5%B0%821-4%E3%80%80%E4%B9%B3%E5%B9%BC%E5%85%90%E3%81%AE%E7%9D%A1%E7%9C%A0%E6%99%82%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E4%BA%8B%E6%95%85%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf',
+    },
+    {
+      id: 'obonai2022',
+      kind: 'research',
+      title: 'SIDSおよび原因不明の乳児死亡の推移（厚生労働科学研究 分担報告）',
+      publisher: '小保内俊雅ほか',
+      year: '2022年度',
+      url: 'https://mhlw-grants.niph.go.jp/system/files/report_pdf/202207014A-buntan2-2.pdf',
+    },
+    {
+      id: 'numaguchi',
+      kind: 'research',
+      title: '乳児の睡眠関連死に関する人口動態統計の分析（こども家庭科学研究 分担報告）',
+      publisher: '沼口敦ほか',
+      year: '2024年度',
+      url: 'https://mhlw-grants.niph.go.jp/system/files/report_pdf/202427002A-buntan2-3.pdf',
+    },
+    {
+      id: 'handbook',
+      kind: 'guideline',
+      title: 'こどもの事故防止ハンドブック',
+      publisher: 'こども家庭庁',
+      year: '2026年3月',
+      url: 'https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/0ea9d385-e75d-4c16-9f35-92c09d931ef4/bc3ca7bd/20260406_policies_child-safety-actions_handbook_07.pdf',
+    },
+    {
+      id: 'aap2022',
+      kind: 'guideline',
+      title: 'Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment',
+      publisher: 'Moon RY, Carlin RF, Hand I. 米国小児科学会（AAP）, Pediatrics 150(1):e2022057990',
+      year: '2022年',
+      url: 'https://santacruzhealth.org/Portals/7/Pdfs/PublicHealth/FamilyHealth/AAP_SafeInfantSleepRecommendationa_Moon_2022.pdf',
+      note: '論文のPDF（米国サンタクルーズ郡保健局の掲載）',
+    },
+  ],
+  checked: '2026-11-30',
+};
