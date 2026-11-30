@@ -55,6 +55,12 @@ import { praise } from './praise';
 import { breastfeedingMedicine } from './breastfeeding-medicine';
 import { hip } from './hip';
 import { hygiene } from './hygiene';
+import { arsenicMercury } from './arsenic-mercury';
+import { formulaWater } from './formula-water';
+import { additives } from './additives';
+import { bicycle } from './bicycle';
+import { kickScooter } from './kick-scooter';
+import { playground } from './playground';
 
 export const topics: Topic[] = [
   sleep,
@@ -112,6 +118,12 @@ export const topics: Topic[] = [
   breastfeedingMedicine,
   hip,
   hygiene,
+  arsenicMercury,
+  formulaWater,
+  additives,
+  bicycle,
+  kickScooter,
+  playground,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
