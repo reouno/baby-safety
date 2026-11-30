@@ -4,6 +4,7 @@ export const fever: Topic = {
   slug: 'fever',
   order: 12,
   category: 'health',
+  ages: ['infant', 'toddler', 'preschool'],
   title: '発熱と受診の目安',
   description:
     '子どもの発熱で急いで受診する目安、熱性けいれんへの対応、解熱剤の考え方を、消防庁・自治体の救急ガイド、熱性けいれん診療ガイドライン、海外の指針で確認しました。熱だけで脳が傷つくという根拠はなく、解熱剤は子どもを楽にするための薬です。',

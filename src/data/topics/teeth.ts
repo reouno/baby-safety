@@ -4,6 +4,7 @@ export const teeth: Topic = {
   slug: 'cavities-fluoride',
   order: 20,
   category: 'health',
+  ages: ['infant', 'toddler', 'preschool'],
   title: '虫歯とフッ素',
   description:
     '3歳児の虫歯は1989年の55.8%から2024年度は7.3%まで減りました。フッ化物配合歯磨剤は歯が生えたら1000ppmを米粒程度、3〜5歳はグリーンピース程度が4学会の推奨です。「フッ素は危険」「大人の箸で虫歯がうつる」などの主張を根拠から確かめます。',

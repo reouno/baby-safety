@@ -43,6 +43,7 @@ export const validateTopics = (topics: Topic[]): void => {
     }
     if (t.stats.length === 0) err('stats（数字で見る）が1つもない');
     if (t.keywords.length === 0 || t.keywords.some((k) => !k.trim())) err('keywords（検索用の言い換え）が空');
+    if (t.ages.length === 0 || new Set(t.ages).size !== t.ages.length) err('ages（対象年齢）が空か重複している');
 
     // 出典の一覧
     const ids = new Set<string>();

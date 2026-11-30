@@ -129,6 +129,29 @@ export const categoryLabel: Record<Category, string> = {
   growth: '発達・育て方',
 };
 
+/** トップで絞り込みに使う対象年齢。0歳＝乳児、1〜2歳、3〜6歳（未就学） */
+export type AgeGroup = 'infant' | 'toddler' | 'preschool';
+
+export const ageGroups: AgeGroup[] = ['infant', 'toddler', 'preschool'];
+
+export const ageGroupLabel: Record<AgeGroup, string> = {
+  infant: '0歳',
+  toddler: '1〜2歳',
+  preschool: '3〜6歳',
+};
+
+/** 対象年齢の表示。続いている区分は「0〜2歳」のようにまとめる */
+export const ageRangeLabel = (ages: AgeGroup[]): string => {
+  const idx = ageGroups.map((a, i) => (ages.includes(a) ? i : -1)).filter((i) => i >= 0);
+  const from = ['0', '1', '3'];
+  const to = ['0', '2', '6'];
+  const contiguous = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  if (!contiguous) return idx.map((i) => ageGroupLabel[ageGroups[i]]).join('・');
+  const a = idx[0];
+  const b = idx.at(-1)!;
+  return a === b ? ageGroupLabel[ageGroups[a]] : `${from[a]}〜${to[b]}歳`;
+};
+
 export interface Topic {
   slug: string;
   title: string;
@@ -138,6 +161,8 @@ export interface Topic {
   verdict: string;
   confidence: Confidence;
   category: Category;
+  /** 主に当てはまる年齢。トップの年齢の絞り込みに使う */
+  ages: AgeGroup[];
   /**
    * 検索用の言い換え。タイトルや本文に出ない呼び方・略語・ひらがな表記などを入れる。
    * 例: ['乳幼児突然死症候群', 'うつぶせ寝', 'ねんね', '添い寝']

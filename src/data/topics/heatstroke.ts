@@ -4,6 +4,7 @@ export const heatstroke: Topic = {
   slug: 'heatstroke',
   order: 13,
   category: 'accident',
+  ages: ['infant', 'toddler', 'preschool'],
   title: '熱中症と車内の置き去り',
   description:
     '子どもの熱中症と車内への置き去りについて、消防庁の救急搬送統計とJAFの車内温度テストで確認しました。日なたの車内はエアコンを止めて5分で38℃、90分で53℃。2026年5〜9月に熱中症で救急搬送された乳幼児は399人でした。',

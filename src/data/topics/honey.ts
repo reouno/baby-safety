@@ -4,6 +4,7 @@ export const honey: Topic = {
   slug: 'honey-botulism',
   order: 14,
   category: 'food',
+  ages: ['infant'],
   title: 'はちみつと乳児ボツリヌス症',
   description:
     '1歳未満の赤ちゃんには、はちみつも、はちみつ入りの飲み物やお菓子も与えません。ボツリヌス菌の芽胞は普通の加熱では死なず、2017年には東京都で生後5か月の赤ちゃんが亡くなりました。厚生労働省・消費者庁・東京都の資料をもとにまとめています。',

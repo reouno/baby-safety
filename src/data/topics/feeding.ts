@@ -4,6 +4,7 @@ export const feeding: Topic = {
   slug: 'breast-vs-formula',
   order: 17,
   category: 'food',
+  ages: ['infant'],
   title: '母乳とミルク',
   description:
     '母乳とミルク（育児用ミルク）について、研究から言えることをまとめています。母乳は胃腸の感染症やSIDSを減らすことが分かっていますが、IQや肥満、アレルギーへの効果は、条件をそろえた研究では小さくなるか見られません。ミルクは安全な選択肢で、国の指針も母乳だけにこだわらない支援を求めています。',

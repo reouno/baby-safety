@@ -4,6 +4,7 @@ export const sleepTraining: Topic = {
   slug: 'sleep-training',
   order: 18,
   category: 'growth',
+  ages: ['infant', 'toddler'],
   title: '寝かしつけ・ネントレと抱き癖',
   description:
     'ネントレ（ねんねトレーニング）と「抱き癖」について、研究から言えることをまとめています。生後6か月以降の行動的な睡眠の支援は夜の目覚めを減らし、5年後まで子どもの情緒や親子関係への悪影響は見られませんでした。一方、泣いたら抱っこするのも問題なく、抱っこして歩くと泣きやみやすいことが分かっています。',

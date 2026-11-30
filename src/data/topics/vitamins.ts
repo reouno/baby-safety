@@ -4,6 +4,7 @@ export const vitamins: Topic = {
   slug: 'vitamin-k-d',
   order: 21,
   category: 'health',
+  ages: ['infant'],
   title: 'ビタミンK・ビタミンDと日光浴',
   description:
     '新生児・乳児のビタミンK欠乏性出血症を防ぐビタミンK2シロップ（3か月法）と、母乳で育つ赤ちゃんに多いビタミンD不足・くる病、日光浴は必要かについて、日本小児科学会などの提言、環境省の資料、国内の研究をもとにまとめています。',

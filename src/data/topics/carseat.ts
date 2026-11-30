@@ -11,6 +11,7 @@ export const carseat: Topic = {
     '交通事故は1〜4歳の不慮の事故死で最も多い原因です[cfa2025]。チャイルドシートを使っていない子どもの致死率は、正しく使った場合の**約5.3倍**[npa]。使用率は全体で84.0%ですが**5歳では65.7%**に下がり、正しく座れていたのは58.7%でした[npa]。',
   confidence: 'clear',
   category: 'accident',
+  ages: ['infant', 'toddler', 'preschool'],
   keywords: ['チャイルドシート', 'ジュニアシート', 'ベビーシート', '車', '自動車', '交通事故', '抱っこで乗車', '後ろ向き'],
   actions: [
     '近所への短い移動でも毎回使う[handbook]',

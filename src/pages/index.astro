@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { topics } from '../data/topics';
-import { categoryLabel, confidenceShort, type Category } from '../data/types';
+import { ageGroupLabel, ageGroups, ageRangeLabel, categoryLabel, confidenceShort, type Category } from '../data/types';
 import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
 
 const description =
@@ -43,13 +43,25 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         />
       </label>
       <div class="filters">
-        <div class="chips" role="group" aria-label="分類で絞り込む">
-          <button type="button" class="chip" data-cat="" aria-pressed="true">すべて</button>
-          {categories.map((c) => (
-            <button type="button" class="chip" data-cat={c} aria-pressed="false">
-              {categoryLabel[c]}
-            </button>
-          ))}
+        <div class="chip-groups">
+          <div class="chips" role="group" aria-label="分類で絞り込む">
+            <span class="chips-label">分類</span>
+            <button type="button" class="chip" data-cat="" aria-pressed="true">すべて</button>
+            {categories.map((c) => (
+              <button type="button" class="chip" data-cat={c} aria-pressed="false">
+                {categoryLabel[c]}
+              </button>
+            ))}
+          </div>
+          <div class="chips ages" role="group" aria-label="年齢で絞り込む">
+            <span class="chips-label">年齢</span>
+            <button type="button" class="chip" data-age="" aria-pressed="true">すべて</button>
+            {ageGroups.map((a) => (
+              <button type="button" class="chip" data-age={a} aria-pressed="false">
+                {ageGroupLabel[a]}
+              </button>
+            ))}
+          </div>
         </div>
         <label class="sort">
           並び順
@@ -72,6 +84,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
             data-conf={confRank[t.confidence]}
             data-checked={t.checked}
             data-cat={t.category}
+            data-ages={t.ages.join(' ')}
           >
             <a href={`/topics/${t.slug}/`} class="card-link">
               <div class="card-head">
@@ -82,7 +95,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
               <div class="card-foot">
                 <span class="card-more">数字と根拠を見る</span>
                 <span class="card-meta">
-                  {categoryLabel[t.category]}・確認 {fmt(t.checked)}
+                  {categoryLabel[t.category]}・{ageRangeLabel(t.ages)}・確認 {fmt(t.checked)}
                 </span>
               </div>
             </a>
@@ -105,7 +118,8 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     const list = document.getElementById('cards')!;
     const count = document.getElementById('count')!;
     const empty = document.getElementById('empty')!;
-    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    const catChips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-cat]')];
+    const ageChips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-age]')];
     const cards = [...list.querySelectorAll<HTMLLIElement>('.card')];
     tools.hidden = false;
 
@@ -119,6 +133,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         }));
 
     let cat = '';
+    let age = '';
     const num = (el: HTMLElement, k: string) => Number(el.dataset[k]);
 
     const apply = () => {
@@ -128,7 +143,10 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       const searching = tokens.length > 0 && index !== null;
 
       const shown = cards.filter((el) => {
-        const ok = (!cat || el.dataset.cat === cat) && (!searching || (scores.get(el.dataset.slug!) ?? 0) > 0);
+        const ok =
+          (!cat || el.dataset.cat === cat) &&
+          (!age || el.dataset.ages!.split(' ').includes(age)) &&
+          (!searching || (scores.get(el.dataset.slug!) ?? 0) > 0);
         el.hidden = !ok;
         return ok;
       });
@@ -143,7 +161,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       [...cards].sort(cmp[mode]).forEach((el) => list.append(el));
 
       empty.hidden = shown.length > 0;
-      count.textContent = searching || cat ? `${shown.length}件` : `${cards.length}件`;
+      count.textContent = searching || cat || age ? `${shown.length}件` : `${cards.length}件`;
 
       const url = new URL(location.href);
       if (input.value.trim()) url.searchParams.set('q', input.value.trim());
@@ -169,10 +187,17 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       }, 150);
     });
     sortSel.addEventListener('change', apply);
-    for (const chip of chips) {
+    for (const chip of catChips) {
       chip.addEventListener('click', () => {
         cat = chip.dataset.cat ?? '';
-        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        for (const c of catChips) c.setAttribute('aria-pressed', String(c === chip));
+        apply();
+      });
+    }
+    for (const chip of ageChips) {
+      chip.addEventListener('click', () => {
+        age = chip.dataset.age ?? '';
+        for (const c of ageChips) c.setAttribute('aria-pressed', String(c === chip));
         apply();
       });
     }
@@ -238,6 +263,17 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+  }
+  .chip-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .chips-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    align-self: center;
+    margin-right: 0.15rem;
   }
   .chip {
     font: inherit;

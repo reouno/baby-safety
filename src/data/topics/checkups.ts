@@ -11,6 +11,7 @@ export const checkups: Topic = {
     '1歳6か月児健診と3歳児健診は法律で市町村が実施するもので、受診率はどちらも**約96%**です[mhlw_r5, cfa_kenshin]。1か月児と5歳児の健診にも国の補助が始まり、5歳児健診では社会性の発達や言葉の遅れを確認します[cfa_kenshin, cfa_5y]。発達の月齢は**あくまで目安で個人差がある**と国のガイドも書いています[cfa_rinyu]。',
   confidence: 'clear',
   category: 'growth',
+  ages: ['infant', 'toddler', 'preschool'],
   keywords: ['乳幼児健診', '健康診査', '1歳6か月', '3歳児健診', '発達障害', '発達の遅れ', '寝返り', 'はいはい', 'ハイハイ', '歩く', '言葉', '母子手帳', '母子健康手帳'],
   actions: [
     '自治体から届く健診の案内はすべて受ける[cfa_kenshin]',

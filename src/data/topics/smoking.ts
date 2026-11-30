@@ -4,6 +4,7 @@ export const smoking: Topic = {
   slug: 'secondhand-smoke',
   order: 16,
   category: 'health',
+  ages: ['infant', 'toddler', 'preschool'],
   title: 'たばこ・受動喫煙（加熱式を含む）',
   description:
     '受動喫煙は乳幼児突然死症候群（SIDS）の原因になることが国の報告書で「確実」と判定されています。換気扇の下や別の部屋で吸っても子どもがさらされる量は減らず、家の中を全面禁煙にした家庭で減りました。加熱式たばこも害がないとは言えません。',

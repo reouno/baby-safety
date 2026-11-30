@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import BarChart from '../../components/BarChart.astro';
 import { topics } from '../../data/topics';
 import type { Topic } from '../../data/types';
-import { claimRatingLabel, confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
+import { ageRangeLabel, claimRatingLabel, confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
 import { numbering, renderCites, renderText } from '../../lib/cite';
 import { SITE_NAME } from '../../lib/site';
 
@@ -46,6 +46,8 @@ const jsonLd = {
       <p class="meta">
         <span class={`badge ${topic.confidence}`}>{confidenceShort[topic.confidence]}</span>
         <span>{confidenceLabel[topic.confidence]}</span>
+        <span class="dot" aria-hidden="true">・</span>
+        <span>対象 {ageRangeLabel(topic.ages)}</span>
         <span class="dot" aria-hidden="true">・</span>
         <span>最終確認 {checked}</span>
       </p>
