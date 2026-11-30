@@ -69,6 +69,9 @@ import { carbonMonoxide } from './carbon-monoxide';
 import { skinPool } from './skin-pool';
 import { supplements } from './supplements';
 import { coldMedicine } from './cold-medicine';
+import { englishEarlyStart } from './english-early-start';
+import { englishVideoApps } from './english-video-apps';
+import { bilingualJapanese } from './bilingual-japanese';
 
 export const topics: Topic[] = [
   sleep,
@@ -140,6 +143,9 @@ export const topics: Topic[] = [
   skinPool,
   supplements,
   coldMedicine,
+  englishEarlyStart,
+  englishVideoApps,
+  bilingualJapanese,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
