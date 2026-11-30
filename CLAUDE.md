@@ -31,7 +31,7 @@
 ## ページ構成
 
 - トップ（`src/pages/index.astro`）: トピックごとに結論カード（`summary`・確かさバッジ・分類・確認日）。上は見出しと検索ボックス、その下に分類・年齢・並び順の3つの小さな選択と「AIに聞く」ボタンだけ。AIに聞くは、検索・絞り込みなしならトップのURLを、ありなら当てはまる全トピックの題名とURLを渡す。説明文・ラベルの凡例・件数は置かない。カードは最初の20件だけ見せ、残りは「もっと見る」で開く（検索・絞り込み後も同じ）。ページ番号は付けない。
-- トピック（`src/pages/topics/[slug].astro`）: 結論 → 今日からできること → 数字（stats・主グラフ）→ 目次 → 根拠の各セクション（最後のほうに「よくある質問」「この結論の限界」）→ 出典一覧 → 免責。この順番は全トピック共通で変えない。
+- トピック（`src/pages/topics/[slug].astro`）: 結論 → 今日からできること → 数字（stats・主グラフ）→ 目次 → 根拠の各セクション（最後のほうに「よくある質問」「この結論の限界」）→ 出典一覧 → 免責 → 関連するトピック（`src/lib/related.ts` が本文のリンク・言い換え・題名・分類で自動で選ぶ）。この順番は全トピック共通で変えない。
 - `about`（このサイトについて）と `404`。
 
 ## 内容の決まり
@@ -81,7 +81,8 @@ scripts/check-links.mjs  ビルド後の内部リンク・アンカー検査と�
 2. `src/data/topics/index.ts` に import して配列に足す。
 3. `npm run build` を通す。データの不備（出典 id の誤り、出典なしの数字、使われていない出典など）はここで落ちるので、メッセージに従って直す。
 4. トップの検索で、そのトピックを探しそうな言葉（言い換え・ひらがな・略語）を何語か試してヒットするか確かめる。ヒットしなければ `keywords` に足す。
-5. スマホ幅と PC 幅で見た目を確認する。
+5. `python3 scripts/og-images.py` で共有用の画像（`public/og/<slug>.png`）を作ってコミットする。題名を変えたときも作り直す。
+6. スマホ幅と PC 幅で見た目を確認する。
 
 ## コマンド
 
@@ -94,6 +95,7 @@ scripts/check-links.mjs  ビルド後の内部リンク・アンカー検査と�
 - `main` に push すると Cloudflare Workers Builds が `npm run build` → `npx wrangler deploy` を実行し、1〜2分で https://baby-safety.surpassone.workers.dev/ に反映される。ビルドが落ちると公開されない。
 - GitHub Actions: push・PR ごとに `npm run build`（`.github/workflows/ci.yml`）。出典の外部リンク切れは週1で報告のみ（`external-links.yml`、失敗にはしない）。
 - 人気順: `worker/index.ts` がトピックページの閲覧を D1（`baby-safety-views`）に「日付・slug・回数」だけ数える。IP・Cookie・UA は保存しない。ブラウザでの通常の表示（`Sec-Fetch-Mode: navigate`）だけ数え、先読み・ボット・AI の取得は除く。`/api/popular.json` が直近30日の合計を返し、トップは人気順を選んだときだけ取りに行く。30日の合計が100回未満のうちは人気順も重要度順で並ぶ。テーブルは Worker が初回に作る。
+- SEO: 各ページに canonical・description・OGP（画像は `public/og/`）・JSON-LD（トップは WebSite、トピックは Article・BreadcrumbList・FAQPage）を出す。サイトマップは @astrojs/sitemap が作り、lastmod は各トピックの `checked`。404 は noindex。セキュリティとキャッシュのヘッダーは `public/_headers`。
 - 公開 URL を変えるときは `astro.config.mjs` の `SITE` と `public/robots.txt` を直す。
 - テストコードは書かない（静的サイトなので、型・データ検査・リンク検査で担保する）。
 - コミットメッセージは日本語で、何を変えたかを1行で。

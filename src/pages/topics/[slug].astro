@@ -7,6 +7,8 @@ import type { Topic } from '../../data/types';
 import { ageRangeLabel, claimRatingLabel, confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
 import { numbering, renderCites, renderText } from '../../lib/cite';
 import { SITE_NAME } from '../../lib/site';
+import { relatedTopics } from '../../lib/related';
+import { existsSync } from 'node:fs';
 
 export function getStaticPaths() {
   return topics.map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
@@ -28,19 +30,37 @@ const isNum = (cell: string) => /^[約\d,.\-−〜%件人万・ ]+$/.test(cell.r
 
 const plain = (s: string) => s.replace(/\[[a-z0-9_,\- ]+\]/gi, '').replace(/\*\*/g, '');
 const faqs = topic.sections.flatMap((s) => s.faqs ?? []);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const siteUrl = new URL('/', Astro.site).href;
+/** トピックごとの共有用画像（scripts/og-images.py で作る）。なければサイト共通の画像 */
+const ogPath = existsSync(`public/og/${topic.slug}.png`) ? `/og/${topic.slug}.png` : '/og/default.png';
+const related = relatedTopics(topic, topics);
+const org = { '@type': 'Organization', name: SITE_NAME, url: siteUrl };
 const article = {
   '@type': 'Article',
+  '@id': `${pageUrl}#article`,
   headline: topic.title,
   description: topic.description,
   dateModified: topic.checked,
   inLanguage: 'ja',
-  publisher: { '@type': 'Organization', name: SITE_NAME },
+  mainEntityOfPage: pageUrl,
+  image: new URL(ogPath, Astro.site).href,
+  author: org,
+  publisher: org,
+  about: topic.keywords.slice(0, 8),
   citation: topic.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
 };
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     article,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'トップ', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: topic.title, item: pageUrl },
+      ],
+    },
     ...(faqs.length
       ? [
           {
@@ -53,7 +73,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={topic.title} description={topic.description} jsonLd={jsonLd}>
+<Base title={topic.title} description={topic.description} jsonLd={jsonLd} image={ogPath} modified={topic.checked}>
   <article class="wrap">
     <nav class="crumbs" aria-label="現在地"><a href="/">トップ</a><span aria-hidden="true"> / </span>{topic.title}</nav>
 
@@ -67,7 +87,7 @@ const jsonLd = {
         <span class="dot" aria-hidden="true">・</span>
         <span>最終確認 {checked}</span>
       </p>
-      <AskAI title={topic.title} url={new URL(Astro.url.pathname, Astro.site).href} />
+      <AskAI title={topic.title} url={pageUrl} />
     </header>
 
     <section class="verdict" aria-labelledby="verdict-h">
@@ -230,6 +250,19 @@ const jsonLd = {
           href="https://github.com/reouno/baby-safety/issues">GitHubのIssue</a
         >で知らせてほしい。
       </p>
+
+      <nav class="related" aria-labelledby="related-h">
+        <h2 id="related-h">関連するトピック</h2>
+        <ul>
+          {
+            related.map((r) => (
+              <li>
+                <a href={`/topics/${r.slug}/`}>{r.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </article>
 </Base>
@@ -541,5 +574,33 @@ const jsonLd = {
     border-radius: 4px;
     font-size: 0.82rem;
     line-height: 1.75;
+  }
+  .related {
+    margin-top: 2.5rem;
+  }
+  .related h2 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .related a {
+    display: block;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .related a:hover,
+  .related a:focus-visible {
+    border-color: var(--accent);
   }
 </style>

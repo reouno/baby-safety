@@ -84,7 +84,7 @@ async function popular(db: D1Database | undefined): Promise<Response> {
   }
   return Response.json(
     { days: DAYS, total, views },
-    { headers: { 'cache-control': 'public, max-age=3600' } },
+    { headers: { 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } },
   );
 }
 
