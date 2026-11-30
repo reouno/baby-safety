@@ -17,7 +17,7 @@
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # 型チェック + dist/ に出力
+npm run build    # 型チェック + データ検査 + dist/ に出力 + 内部リンク検査
 ```
 
 ## 中身の書き方

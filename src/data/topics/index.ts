@@ -1,4 +1,5 @@
 import type { Topic } from '../types';
+import { validateTopics } from '../validate';
 import { accidents } from './accidents';
 import { allergy } from './allergy';
 import { carseat } from './carseat';
@@ -16,8 +17,5 @@ export const topics: Topic[] = [sleep, sleepDaycare, accidents, choking, drownin
   (a, b) => a.order - b.order,
 );
 
-const slugs = new Set<string>();
-for (const t of topics) {
-  if (slugs.has(t.slug)) throw new Error(`slug が重複: ${t.slug}`);
-  slugs.add(t.slug);
-}
+// 出典の参照・日付・重複などを検査し、問題があればビルドを止める
+validateTopics(topics);

@@ -1,0 +1,22 @@
+# 出典の外部リンク切れを週1で確かめる（報告のみ。官公庁サイトはボットを弾くことがあるので CI は落とさない）
+name: External links
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx astro build
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --timeout 30 --accept 200..=299,403,429 --exclude-path dist/sitemap-0.xml 'dist/**/*.html'
+          fail: false
+          jobSummary: true
