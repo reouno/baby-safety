@@ -41,6 +41,10 @@ export const speech: Topic = {
     '伸発',
     '難発',
     '吃音症',
+    'バイリンガル',
+    '2か国語',
+    '多言語',
+    '英語 子育て',
   ],
   actions: [
     '子どもが話し終わるまで待ち、言い直しを求めない。「ゆっくり」「深呼吸して」などの話し方のアドバイスもしない[cgl_t2]',
@@ -216,6 +220,32 @@ export const speech: Topic = {
       ],
     },
     {
+      id: 'faq',
+      heading: 'よくある質問',
+      faqs: [
+        {
+          q: '家庭で日本語と英語など2つ以上の言葉を使っています。言葉が遅れたり、混乱したりしませんか？',
+          a: '米国小児科学会と米国言語聴覚協会の資料は、使う言葉の数に関係なく発達の目安は同じで、合わせた語数もほぼ同じになるとし、複数の言葉を学ぶことが言葉の障害の原因になることはないとしています[aap_multi]。言葉が混ざるのはふつうのことで、多くは3歳ごろまでに使い分けられるようになります[aap_multi]。親や家族は、自分がいちばん楽に話せる言葉で話しかけるよう勧められています[aap_multi]。',
+        },
+        {
+          q: '言葉の遅れがあると言われました。2つの言葉での子育てはやめたほうがいい？',
+          a: '同じ資料は、言葉の問題があればすべての言葉に表れるとし、言葉や発達に障害のある子も複数の言葉を学べるので、複数の言葉を使うことをためらわなくてよいとしています[aap_multi]。遅れそのものは、健診の目安に当てはまるなら様子見を続けずに相談してください[ncchd_manual, aap_delay]。',
+        },
+        {
+          q: '1歳6か月児健診で「様子を見ましょう」と言われましたが、心配です。',
+          a: '米国小児科学会は、言葉の発達が心配なら評価を受けることが大切で、疑問があれば早めに医師に聞くよう勧めています[aap_delay]。遅れの原因の1つに聞こえの問題があり、医師は聞こえの検査や言語聴覚士への紹介を考えます[aap_delay]。次の健診を待たずに、保健センターや小児科に相談してかまいません[cgl_t2]。',
+        },
+        {
+          q: '保育園の先生にも、吃音のことを伝えたほうがいい？',
+          a: '研究班は保育者向けに、言い直させない、「ゆっくり」と言わない、まわりの子がまねしたら止める、といった関わり方をまとめた資料を出しています[cgl_t2]。家庭と園で同じ関わり方ができるよう、この資料を先生と共有するのも一つの方法です[cgl_t2]。',
+        },
+        {
+          q: '年長になっても吃音が続いています。小学校に上がる前にできることは？',
+          a: '就学まで1年を切っていることは、言語聴覚士に相談する目安の1つとされています[cgl_t2]。小学校の「ことばの教室」には、就学前の相談を受けるところもあります[cgl_t2]。',
+        },
+      ],
+    },
+    {
       id: 'limits',
       heading: 'この結論の限界',
       paragraphs: [
@@ -299,6 +329,14 @@ export const speech: Topic = {
       publisher: '米国小児科学会（HealthyChildren.org）',
       year: '2021年更新',
       url: 'https://healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx',
+    },
+    {
+      id: 'aap_multi',
+      kind: 'guideline',
+      title: 'Young Children Learning Multiple Languages: Parent FAQs',
+      publisher: '米国小児科学会・米国言語聴覚協会（HealthyChildren.org）',
+      year: '2025年11月更新',
+      url: 'https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/7-Myths-Facts-Bilingual-Children-Learning-Language.aspx',
     },
   ],
   checked: '2026-11-30',

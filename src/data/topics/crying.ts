@@ -12,7 +12,7 @@ export const crying: Topic = {
   confidence: 'clear',
   category: 'growth',
   ages: ['infant'],
-  keywords: ['泣き止まない', '夜泣き', '黄昏泣き', 'たそがれ泣き', '乳幼児揺さぶられ症候群', '揺さぶられっ子', 'SBS', 'イライラ', '育児ストレス', '虐待'],
+  keywords: ['泣き止まない', '夜泣き', '黄昏泣き', 'たそがれ泣き', '乳幼児揺さぶられ症候群', '揺さぶられっ子', 'SBS', 'イライラ', '育児ストレス', '虐待', '高い高い', 'あやし方'],
   actions: [
     'まず泣いている理由を確かめて、いろいろ試してみる[mhlw_cry]',
     'それでも泣きやまないときは、ベビーベッドなど安全な所に仰向けで寝かせて離れる[mhlw_cry]',
@@ -57,6 +57,28 @@ export const crying: Topic = {
         '厚生労働省の啓発動画「赤ちゃんが泣きやまない」は、泣きやませることより、親が落ち着くことを大事にしています[mhlw_cry]。つらいときは市区町村の子育て相談窓口や保健センターに相談できます。',
       ],
     },
+    {
+      id: 'faq',
+      heading: 'よくある質問',
+      faqs: [
+        {
+          q: 'あやすときに揺らしたり、高い高いをしたりするのも危ない？',
+          a: '危ないのは、頭が前後に激しく揺さぶられる状態です。首や体をしっかり支えた「高い高い」や、横抱きで揺らすといったふつうのあやし方では、揺さぶられ症候群にはならないと厚生労働省は説明しています[mhlw_sbs]。',
+        },
+        {
+          q: 'パートナーや祖父母に預けるとき、伝えておくことは？',
+          a: '厚生労働省は、保護者だけでなく赤ちゃんに関わる周りの人にも、泣きの特徴と揺さぶりの危険を知ってほしいとしています[mhlw_cry]。どうしても泣きやまないときは、安全な場所に寝かせて離れてよいことも一緒に伝えておきましょう[mhlw_cry]。',
+        },
+        {
+          q: '熱がある、吐くなど、いつもと様子が違って泣いているときは？',
+          a: '発熱や嘔吐などがあるときや心配なときは、医師に相談しましょう[mhlw_sbs]。夜間や休日で受診するか迷うときは、#8000で小児科医や看護師に電話で相談できます[handbook]。',
+        },
+        {
+          q: '一人で見ていて、もう限界です。',
+          a: '泣きやまないときは、赤ちゃんを安全な場所に寝かせ、その場を離れて自分が落ち着いてかまいません[mhlw_cry]。育児の不安は一人で抱えず、市町村の窓口や児童相談所に相談できます[mhlw_sbs]。',
+        },
+      ],
+    },
   ],
   sources: [
     {
@@ -82,6 +104,21 @@ export const crying: Topic = {
       publisher: 'こども家庭庁',
       year: '2025年9月',
       url: 'https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/3f371a7d-4ed6-4e18-ba72-dfa68a8e7289/31741624/20250909_councils_shingikai_gyakutai_boushi_hogojirei_21-houkoku_14.pdf',
+    },
+    {
+      id: 'mhlw_sbs',
+      kind: 'official',
+      title: 'DVD「赤ちゃんが泣きやまない」の紹介資料',
+      publisher: '厚生労働省',
+      url: 'https://www.mhlw.go.jp/file/04-Houdouhappyou-11901000-Koyoukintoujidoukateikyoku-Soumuka/0000030805.pdf',
+    },
+    {
+      id: 'handbook',
+      kind: 'guideline',
+      title: 'こどもの事故防止ハンドブック',
+      publisher: 'こども家庭庁',
+      year: '2026年3月',
+      url: 'https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/0ea9d385-e75d-4c16-9f35-92c09d931ef4/bc3ca7bd/20260406_policies_child-safety-actions_handbook_07.pdf',
     },
   ],
   checked: '2026-11-30',

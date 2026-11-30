@@ -76,6 +76,9 @@ export const validateTopics = (topics: Topic[]): void => {
     t.stats.forEach((s) => useIds(`stats「${s.label}」`, s.sources, true));
     if (t.keyChart) useIds(`keyChart「${t.keyChart.title}」`, t.keyChart.sources, true);
 
+    const faqCount = t.sections.reduce((n, sec) => n + (sec.faqs?.length ?? 0), 0);
+    if (faqCount === 0) err('よくある質問（条件の違いに答える Q&A）がない');
+
     const sectionIds = new Set<string>();
     for (const sec of t.sections) {
       const at = `sections.${sec.id}`;

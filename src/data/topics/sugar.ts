@@ -40,6 +40,9 @@ export const sugar: Topic = {
     '合成着色料',
     '食品添加物',
     'シュガーフリー',
+    '人工甘味料',
+    'ゼロカロリー',
+    '果汁100%',
   ],
   actions: [
     '「甘い物で興奮した」と感じても、砂糖のせいと決めつけなくてよい。親の予想が見え方を変えることもある[hoover1994, wolraich1995]',
@@ -191,6 +194,28 @@ export const sugar: Topic = {
       ],
     },
     {
+      id: 'faq',
+      heading: 'よくある質問',
+      faqs: [
+        {
+          q: 'ADHDと診断されている（疑われている）子でも、砂糖は関係ない？',
+          a: '23の試験の統合では砂糖の影響は見られませんでしたが、一部の子どもへの小さな影響は否定しきれないとされています[wolraich1995]。親が「砂糖に敏感」と考える子でも、3週間ずつ食事を変えた試験で差はありませんでした[wolraich1994]。食事を大きく変えるときは、主治医に相談します。',
+        },
+        {
+          q: '祖父母の家や保育園で、甘いおやつが多い。何を伝えればいい？',
+          a: '虫歯のリスクは、甘いおやつの「回数」が増えるほど高くなっていました[watanabe]。1日に何回・いつ食べるかを決めて、預け先にも伝えておきます。',
+        },
+        {
+          q: '果汁100%のジュースなら、砂糖と違って安心？',
+          a: 'WHOは、果汁（ジュース）に含まれる糖も「遊離糖類」として減らす対象にしています。一方、果物そのものや牛乳にもともと含まれる糖は対象外です[who_sugar]。飲み物については「白湯・果汁・麦茶は必要？」で扱っています。',
+        },
+        {
+          q: '人工甘味料に置きかえれば大丈夫？',
+          a: 'WHOは2023年の指針で、体重を管理したり病気を防いだりする目的で、砂糖以外の甘味料を使わないよう勧めています。子どもを含むすべての人が対象で、もともと糖尿病がある人は除かれています[who_nss]。小さいころから甘さそのものを減らしていくことも勧めています[who_nss]。',
+        },
+      ],
+    },
+    {
       id: 'limits',
       heading: 'この結論の限界',
       paragraphs: [
@@ -261,6 +286,15 @@ export const sugar: Topic = {
       publisher: '世界保健機関（WHO）',
       year: '2015年',
       url: 'https://who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children',
+    },
+    {
+      id: 'who_nss',
+      kind: 'guideline',
+      title: 'WHO advises not to use non-sugar sweeteners for weight control in newly released guideline',
+      publisher: '世界保健機関（WHO）',
+      year: '2023年5月',
+      url: 'https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline',
+      note: '指針の発表ページで確認（指針本文は未確認）。歯みがき剤や薬など、甘味料を含む衛生用品・医薬品は対象外',
     },
     {
       id: 'mhlw_dri',
