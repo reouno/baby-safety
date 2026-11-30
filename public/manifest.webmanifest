@@ -1,0 +1,14 @@
+{
+  "name": "乳幼児の安全データ",
+  "short_name": "乳幼児の安全",
+  "description": "0〜6歳のリスクを、公的データと研究で短くまとめる",
+  "lang": "ja",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
