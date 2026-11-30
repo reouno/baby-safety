@@ -51,6 +51,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
           <span class="visually-hidden">並び順</span>
           <select id="sort">
             <option value="order">重要度順</option>
+            <option value="popular">人気順</option>
             <option value="conf">確かな順</option>
             <option value="checked">確認日が新しい順</option>
           </select>
@@ -135,9 +136,11 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         (!searching || (scores.get(el.dataset.slug!) ?? 0) > 0);
       const mode = sortSel.value;
       const byOrder = (a: HTMLElement, b: HTMLElement) => num(a, 'order') - num(b, 'order');
+      const views = (el: HTMLElement) => popular?.[el.dataset.slug!] ?? 0;
       const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
         order: (a, b) =>
           searching ? (scores.get(b.dataset.slug!) ?? 0) - (scores.get(a.dataset.slug!) ?? 0) || byOrder(a, b) : byOrder(a, b),
+        popular: (a, b) => views(b) - views(a) || byOrder(a, b),
         conf: (a, b) => num(a, 'conf') - num(b, 'conf') || byOrder(a, b),
         checked: (a, b) => b.dataset.checked!.localeCompare(a.dataset.checked!) || byOrder(a, b),
       };
@@ -156,6 +159,21 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       else url.searchParams.delete('q');
       history.replaceState(null, '', url);
     };
+
+    // 人気順: 直近30日の閲覧数。選んだときだけ取りに行く。
+    // 閲覧数が少ないうちは順位が偶然で決まるので、使わずに重要度順で並べる
+    const MIN_TOTAL_VIEWS = 100;
+    let popular: Record<string, number> | null = null;
+    let loadingPopular: Promise<void> | null = null;
+    const loadPopular = () =>
+      (loadingPopular ??= fetch('/api/popular.json')
+        .then((r) => r.json())
+        .then((d: { total: number; views: Record<string, number> }) => {
+          popular = d.total >= MIN_TOTAL_VIEWS ? d.views : {};
+        })
+        .catch(() => {
+          popular = {};
+        }));
 
     let timer: number | undefined;
     input.addEventListener('focus', load, { once: true });
@@ -178,7 +196,10 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       expanded = true;
       apply();
     });
-    sortSel.addEventListener('change', apply);
+    sortSel.addEventListener('change', async () => {
+      if (sortSel.value === 'popular') await loadPopular();
+      apply();
+    });
     catSel.addEventListener('change', apply);
     ageSel.addEventListener('change', apply);
 

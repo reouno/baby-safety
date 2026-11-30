@@ -64,6 +64,7 @@ src/data/types.ts        トピックの型（Topic, Source, Stat …）
 src/data/validate.ts     ビルド時のデータ検査（出典の参照・日付・未使用出典など）
 src/data/topics/*.ts     トピックごとの中身（1トピック1ファイル）
 src/data/topics/index.ts トピックの登録と検査の呼び出し
+worker/index.ts          閲覧数を数える Worker（人気順用）
 src/lib/cite.ts          [id] → 注番号リンクの変換
 src/lib/site.ts          サイト名などの定数
 src/lib/search.ts        検索の正規化と点数づけ（ビルド時とブラウザで共用）
@@ -92,6 +93,7 @@ scripts/check-links.mjs  ビルド後の内部リンク・アンカー検査と�
 
 - `main` に push すると Cloudflare Workers Builds が `npm run build` → `npx wrangler deploy` を実行し、1〜2分で https://baby-safety.surpassone.workers.dev/ に反映される。ビルドが落ちると公開されない。
 - GitHub Actions: push・PR ごとに `npm run build`（`.github/workflows/ci.yml`）。出典の外部リンク切れは週1で報告のみ（`external-links.yml`、失敗にはしない）。
+- 人気順: `worker/index.ts` がトピックページの閲覧を D1（`baby-safety-views`）に「日付・slug・回数」だけ数える。IP・Cookie・UA は保存しない。ブラウザでの通常の表示（`Sec-Fetch-Mode: navigate`）だけ数え、先読み・ボット・AI の取得は除く。`/api/popular.json` が直近30日の合計を返し、トップは人気順を選んだときだけ取りに行く。30日の合計が100回未満のうちは人気順も重要度順で並ぶ。テーブルは Worker が初回に作る。
 - 公開 URL を変えるときは `astro.config.mjs` の `SITE` と `public/robots.txt` を直す。
 - テストコードは書かない（静的サイトなので、型・データ検査・リンク検査で担保する）。
 - コミットメッセージは日本語で、何を変えたかを1行で。
