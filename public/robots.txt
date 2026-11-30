@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baby-safety.pages.dev/sitemap-index.xml
+Sitemap: https://baby-safety.surpassone.workers.dev/sitemap-index.xml
