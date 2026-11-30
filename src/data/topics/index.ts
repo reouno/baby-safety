@@ -61,6 +61,8 @@ import { additives } from './additives';
 import { bicycle } from './bicycle';
 import { kickScooter } from './kick-scooter';
 import { playground } from './playground';
+import { pacifier } from './pacifier';
+import { constipation } from './constipation';
 
 export const topics: Topic[] = [
   sleep,
@@ -124,6 +126,8 @@ export const topics: Topic[] = [
   bicycle,
   kickScooter,
   playground,
+  pacifier,
+  constipation,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
