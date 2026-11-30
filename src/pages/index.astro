@@ -183,12 +183,10 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     ageSel.addEventListener('change', apply);
 
     const q0 = new URLSearchParams(location.search).get('q');
-    if (q0) {
-      input.value = q0;
-      load().then(apply);
-    } else {
-      apply();
-    }
+    // 検索語つきで開いたときも、索引を読み込むまでは最初の PAGE 件だけ見せておく
+    if (q0) input.value = q0;
+    apply();
+    if (q0) load().then(apply);
   </script>
 </Base>
 
