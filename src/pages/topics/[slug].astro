@@ -19,6 +19,8 @@ const { topic } = Astro.props;
 const nums = numbering(topic.sources);
 const t = (s: string) => renderText(s, nums);
 const c = (ids: string[]) => renderCites(ids, nums);
+/** 本文に [id] があればそれを使い、なければ末尾に出典番号をつける */
+const withCites = (body: string, ids: string[]) => (/\[[a-z0-9_,\- ]+\]/i.test(body) ? t(body) : t(body) + c(ids));
 const checked = topic.checked.replaceAll('-', '/');
 /** 数字だけのセルは右寄せにする */
 const isNum = (cell: string) => /^[約\d,.\-−〜%件人万・ ]+$/.test(cell.replace(/\[[^\]]+\]/g, ''));
@@ -150,7 +152,7 @@ const jsonLd = {
                   <li class={`claim ${cl.rating}`}>
                     <p class="claim-text">「{cl.text}」</p>
                     <p class="claim-rating">{claimRatingLabel[cl.rating]}</p>
-                    <p class="claim-body" set:html={t(cl.body) + c(cl.sources)} />
+                    <p class="claim-body" set:html={withCites(cl.body, cl.sources)} />
                   </li>
                 ))}
               </ul>
@@ -161,7 +163,7 @@ const jsonLd = {
                   <li class={`finding ${f.direction}`}>
                     <p class="finding-dir">{directionLabel[f.direction]}</p>
                     <h3>{f.title}</h3>
-                    <p set:html={t(f.body) + c(f.sources)} />
+                    <p set:html={withCites(f.body, f.sources)} />
                   </li>
                 ))}
               </ul>
