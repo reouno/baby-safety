@@ -86,6 +86,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         ))
       }
     </ul>
+    <button type="button" class="more" id="more" hidden>もっと見る</button>
     <p class="empty" id="empty" hidden>
       見つかりませんでした。まだこのトピックはないかもしれません。短い言葉や別の言い方でも試してみてください。
     </p>
@@ -102,7 +103,12 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     const catSel = document.getElementById('cat') as HTMLSelectElement;
     const ageSel = document.getElementById('age') as HTMLSelectElement;
     const cards = [...list.querySelectorAll<HTMLLIElement>('.card')];
+    const more = document.getElementById('more') as HTMLButtonElement;
     tools.hidden = false;
+
+    // 初めて見る人が長い一覧に圧倒されないよう、最初は上から PAGE 件だけ見せる
+    const PAGE = 20;
+    let expanded = false;
 
     let index: SearchEntry[] | null = null;
     let loading: Promise<void> | null = null;
@@ -123,14 +129,10 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       if (tokens.length && index) for (const e of index) scores.set(e.slug, score(e, tokens));
       const searching = tokens.length > 0 && index !== null;
 
-      const shown = cards.filter((el) => {
-        const ok =
-          (!cat || el.dataset.cat === cat) &&
-          (!age || el.dataset.ages!.split(' ').includes(age)) &&
-          (!searching || (scores.get(el.dataset.slug!) ?? 0) > 0);
-        el.hidden = !ok;
-        return ok;
-      });
+      const matches = (el: HTMLElement) =>
+        (!cat || el.dataset.cat === cat) &&
+        (!age || el.dataset.ages!.split(' ').includes(age)) &&
+        (!searching || (scores.get(el.dataset.slug!) ?? 0) > 0);
       const mode = sortSel.value;
       const byOrder = (a: HTMLElement, b: HTMLElement) => num(a, 'order') - num(b, 'order');
       const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
@@ -139,9 +141,15 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         conf: (a, b) => num(a, 'conf') - num(b, 'conf') || byOrder(a, b),
         checked: (a, b) => b.dataset.checked!.localeCompare(a.dataset.checked!) || byOrder(a, b),
       };
-      [...cards].sort(cmp[mode]).forEach((el) => list.append(el));
+      const sorted = [...cards].sort(cmp[mode]);
+      sorted.forEach((el) => list.append(el));
+      const shown = sorted.filter(matches);
+      const limit = expanded ? Infinity : PAGE;
+      sorted.forEach((el) => (el.hidden = true));
+      shown.forEach((el, i) => (el.hidden = i >= limit));
 
       empty.hidden = shown.length > 0;
+      more.hidden = shown.length <= limit;
 
       const url = new URL(location.href);
       if (input.value.trim()) url.searchParams.set('q', input.value.trim());
@@ -166,6 +174,10 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         apply();
       }, 150);
     });
+    more.addEventListener('click', () => {
+      expanded = true;
+      apply();
+    });
     sortSel.addEventListener('change', apply);
     catSel.addEventListener('change', apply);
     ageSel.addEventListener('change', apply);
@@ -181,6 +193,22 @@ const fmt = (d: string) => d.replaceAll('-', '/');
 </Base>
 
 <style>
+  .more {
+    display: block;
+    width: 100%;
+    margin: 1rem 0 0;
+    padding: 0.7rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .more[hidden] {
+    display: none;
+  }
   .filters {
     margin-top: 0.6rem;
     display: grid;
