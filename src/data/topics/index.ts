@@ -63,6 +63,9 @@ import { kickScooter } from './kick-scooter';
 import { playground } from './playground';
 import { pacifier } from './pacifier';
 import { constipation } from './constipation';
+import { daycareInjuries } from './daycare-injuries';
+import { pinching } from './pinching';
+import { carbonMonoxide } from './carbon-monoxide';
 
 export const topics: Topic[] = [
   sleep,
@@ -128,6 +131,9 @@ export const topics: Topic[] = [
   playground,
   pacifier,
   constipation,
+  daycareInjuries,
+  pinching,
+  carbonMonoxide,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
