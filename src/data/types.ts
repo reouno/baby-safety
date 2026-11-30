@@ -107,6 +107,17 @@ export interface Claim {
   sources: string[];
 }
 
+/**
+ * よくある質問1件。家庭ごとの条件の違い（ミルクか母乳か、早産、海外生まれ、きょうだい、
+ * 保育園かどうかなど）で結論が変わるか・どうすればよいかに、出典つきで短く答える。
+ */
+export interface Faq {
+  /** 親が実際に持つ疑問の形で */
+  q: string;
+  /** 1〜3文。[id] で出典を必ず書く */
+  a: string;
+}
+
 export interface Section {
   id: string;
   heading: string;
@@ -115,6 +126,7 @@ export interface Section {
   tables?: TableSpec[];
   findings?: Finding[];
   claims?: Claim[];
+  faqs?: Faq[];
   bullets?: string[];
 }
 

@@ -103,6 +103,11 @@ export const validateTopics = (topics: Topic[]): void => {
         useText(at, c.body);
         useIds(`${at} 主張「${c.text}」`, c.sources, true);
       });
+      sec.faqs?.forEach((f) => {
+        if (!f.q.trim() || !f.a.trim()) err(`${at}: よくある質問の問いか答えが空`);
+        if (citedIn(f.a).length === 0) err(`${at} 質問「${f.q}」: 答えに出典 [id] がない`);
+        useText(at, f.a);
+      });
       sec.findings?.forEach((f) => {
         useText(at, f.body);
         useIds(`${at} 研究「${f.title}」`, f.sources, true);

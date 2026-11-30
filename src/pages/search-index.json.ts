@@ -17,6 +17,7 @@ export const GET: APIRoute = () => {
         ...(s.bullets ?? []),
         ...(s.findings ?? []).flatMap((f) => [f.title, f.body]),
         ...(s.claims ?? []).map((c) => c.body),
+        ...(s.faqs ?? []).map((q) => q.a),
         ...(s.tables ?? []).flatMap((tb) => [tb.caption, ...tb.rows.flat()]),
         ...(s.charts ?? []).map((c) => c.title),
       ]),
@@ -27,7 +28,7 @@ export const GET: APIRoute = () => {
       fields: [
         f(t.title, 10),
         f(t.keywords.join(' '), 8),
-        f(t.sections.flatMap((s) => [s.heading, ...(s.claims ?? []).map((c) => c.text)]).join(' '), 5),
+        f(t.sections.flatMap((s) => [s.heading, ...(s.claims ?? []).map((c) => c.text), ...(s.faqs ?? []).map((q) => q.q)]).join(' '), 5),
         f(`${t.summary} ${categoryLabel[t.category]}`, 4),
         f(body.join(' '), 1),
       ],

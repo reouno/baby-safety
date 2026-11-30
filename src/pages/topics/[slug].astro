@@ -25,8 +25,9 @@ const checked = topic.checked.replaceAll('-', '/');
 /** 数字だけのセルは右寄せにする */
 const isNum = (cell: string) => /^[約\d,.\-−〜%件人万・ ]+$/.test(cell.replace(/\[[^\]]+\]/g, ''));
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const plain = (s: string) => s.replace(/\[[a-z0-9_,\- ]+\]/gi, '').replace(/\*\*/g, '');
+const faqs = topic.sections.flatMap((s) => s.faqs ?? []);
+const article = {
   '@type': 'Article',
   headline: topic.title,
   description: topic.description,
@@ -34,6 +35,20 @@ const jsonLd = {
   inLanguage: 'ja',
   publisher: { '@type': 'Organization', name: SITE_NAME },
   citation: topic.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    article,
+    ...(faqs.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+          },
+        ]
+      : []),
+  ],
 };
 ---
 
@@ -158,6 +173,19 @@ const jsonLd = {
                   </li>
                 ))}
               </ul>
+            )}
+            {s.faqs && (
+              <div class="faqs">
+                {s.faqs.map((f) => (
+                  <div class="faq">
+                    <h3>
+                      <span class="faq-mark" aria-hidden="true">Q</span>
+                      {f.q}
+                    </h3>
+                    <p set:html={t(f.a)} />
+                  </div>
+                ))}
+              </div>
             )}
             {s.findings && (
               <ul class="findings">
@@ -373,6 +401,33 @@ const jsonLd = {
     font-size: 0.8rem;
     color: var(--muted);
     line-height: 1.6;
+  }
+  .faqs {
+    margin-top: 0.5rem;
+  }
+  .faq {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq:last-child {
+    border-bottom: none;
+  }
+  .faq h3 {
+    font-size: 1rem;
+    line-height: 1.6;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .faq-mark {
+    flex: none;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .faq p {
+    margin-top: 0.35rem;
+    padding-left: 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
   }
   .claims {
     list-style: none;
