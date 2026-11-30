@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const earlyEducation: Topic = {
   slug: 'early-education',
-  order: 32,
+  order: 48,
   category: 'growth',
   ages: ['infant', 'toddler', 'preschool'],
   title: '早期教育と「3歳までに脳が決まる」',

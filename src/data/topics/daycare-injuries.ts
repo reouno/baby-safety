@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const daycareInjuries: Topic = {
   slug: 'daycare-injuries',
-  order: 39,
+  order: 36,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '保育園・幼稚園・認定こども園でのけが',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const ironMilk: Topic = {
   slug: 'iron-deficiency-cow-milk',
-  order: 51,
+  order: 53,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: '離乳期の鉄不足と牛乳',

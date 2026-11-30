@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const gastroenteritis: Topic = {
   slug: 'vomiting-diarrhea',
-  order: 29,
+  order: 20,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '下痢・嘔吐と水分補給',

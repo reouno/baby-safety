@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const rsv: Topic = {
   slug: 'rsv-prevention',
-  order: 62,
+  order: 21,
   category: 'health',
   ages: ['infant'],
   title: 'RSウイルスの予防と重症化のサイン',

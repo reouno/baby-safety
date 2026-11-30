@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const bilingualJapanese: Topic = {
   slug: 'bilingual-japanese',
-  order: 71,
+  order: 64,
   category: 'growth',
   ages: ['toddler', 'preschool'],
   title: 'バイリンガル育児で日本語が弱くなる？（セミリンガル・英語保育園・家庭での言葉の使い分け）',

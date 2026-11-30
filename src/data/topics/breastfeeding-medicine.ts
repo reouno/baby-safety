@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const breastfeedingMedicine: Topic = {
   slug: 'medicine-while-breastfeeding',
-  order: 58,
+  order: 40,
   category: 'health',
   ages: ['infant'],
   title: '授乳中の薬・お酒・カフェイン',

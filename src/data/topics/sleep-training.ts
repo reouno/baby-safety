@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const sleepTraining: Topic = {
   slug: 'sleep-training',
-  order: 18,
+  order: 39,
   category: 'growth',
   ages: ['infant', 'toddler'],
   title: '寝かしつけ・ネントレと抱き癖',

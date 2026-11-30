@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const electric: Topic = {
   slug: 'electric-shock',
-  order: 43,
+  order: 41,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '感電・コンセント（ヘアピンや鍵を差す、延長コード、充電器）',

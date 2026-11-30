@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const supplements: Topic = {
   slug: 'kids-supplements',
-  order: 61,
+  order: 67,
   category: 'food',
   ages: ['toddler', 'preschool'],
   title: '子ども向けサプリ（身長・DHA・マルチビタミン・グミ）は必要？',

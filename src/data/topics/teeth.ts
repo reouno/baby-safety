@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const teeth: Topic = {
   slug: 'cavities-fluoride',
-  order: 20,
+  order: 46,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '虫歯とフッ素',

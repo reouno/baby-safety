@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const falls: Topic = {
   slug: 'falls',
-  order: 23,
+  order: 7,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: '転落（ベッド・ソファ・窓・ベランダ）',

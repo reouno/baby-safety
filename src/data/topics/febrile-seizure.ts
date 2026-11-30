@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const febrileSeizure: Topic = {
   slug: 'febrile-seizure',
-  order: 27,
+  order: 19,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '熱性けいれん',

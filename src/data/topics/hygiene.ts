@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const hygiene: Topic = {
   slug: 'hygiene-hypothesis-pets',
-  order: 68,
+  order: 70,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '「清潔すぎるとアレルギーになる」？（衛生仮説とペット）',

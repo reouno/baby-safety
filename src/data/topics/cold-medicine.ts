@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const coldMedicine: Topic = {
   slug: 'cold-antibiotics-cough-medicine',
-  order: 47,
+  order: 37,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'かぜに抗生物質・咳止め・鼻水の薬は効く？',

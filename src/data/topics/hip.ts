@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const hip: Topic = {
   slug: 'hip-dysplasia',
-  order: 67,
+  order: 45,
   category: 'health',
   ages: ['infant'],
   title: '赤ちゃんの股関節脱臼と抱っこ・おくるみ',

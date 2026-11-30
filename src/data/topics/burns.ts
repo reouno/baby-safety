@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const burns: Topic = {
   slug: 'burns',
-  order: 25,
+  order: 13,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'やけど（ケトル・炊飯器・ストーブ・低温やけど）',

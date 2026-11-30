@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const eczema: Topic = {
   slug: 'eczema-steroids',
-  order: 28,
+  order: 35,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '乳児湿疹・アトピーとステロイド',

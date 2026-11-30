@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const developmentalCauses: Topic = {
   slug: 'developmental-disorders-causes',
-  order: 31,
+  order: 47,
   category: 'growth',
   ages: ['toddler', 'preschool'],
   title: '発達障害の原因は育て方？',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const myopia: Topic = {
   slug: 'myopia-outdoor-play',
-  order: 66,
+  order: 72,
   category: 'health',
   ages: ['toddler', 'preschool'],
   title: '近視と外遊び',

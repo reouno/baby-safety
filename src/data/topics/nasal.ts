@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const nasal: Topic = {
   slug: 'nasal-suction-otitis',
-  order: 49,
+  order: 52,
   category: 'health',
   ages: ['infant', 'toddler'],
   title: '鼻水・鼻吸いと中耳炎',

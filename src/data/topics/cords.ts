@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const cords: Topic = {
   slug: 'cords-entrapment',
-  order: 36,
+  order: 24,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'ひも・コードの首への絡まりと閉じ込め（ブラインド・ドラム式洗濯機など）',

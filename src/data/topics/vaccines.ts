@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const vaccines: Topic = {
   slug: 'vaccines',
-  order: 6,
+  order: 10,
   title: '予防接種と感染症',
   description:
     '乳幼児の定期予防接種は生後2か月から。Hibワクチン導入後に5歳未満のHib髄膜炎は98%減った。麻しんは2025年に265件と再び増えており、MRワクチン2回の接種が大切だ。厚生労働省などの資料にもとづいてまとめている。',

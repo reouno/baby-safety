@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const headInjury: Topic = {
   slug: 'head-injury',
-  order: 26,
+  order: 15,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: '頭を打ったとき',

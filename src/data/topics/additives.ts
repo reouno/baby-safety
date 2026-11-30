@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const additives: Topic = {
   slug: 'additives-chemicals-baby-food',
-  order: 50,
+  order: 57,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: '食品添加物・市販のベビーフード・「経皮毒」は危ない？',

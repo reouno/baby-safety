@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const vitamins: Topic = {
   slug: 'vitamin-k-d',
-  order: 21,
+  order: 22,
   category: 'health',
   ages: ['infant'],
   title: 'ビタミンK・ビタミンDと日光浴',

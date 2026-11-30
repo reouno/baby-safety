@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const fever: Topic = {
   slug: 'fever',
-  order: 12,
+  order: 11,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '発熱と受診の目安',

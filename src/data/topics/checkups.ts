@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const checkups: Topic = {
   slug: 'checkups',
-  order: 9,
+  order: 38,
   title: '健診と発達の目安',
   description:
     '乳幼児健診の種類と受診率、発達の目安の考え方。1歳6か月児健診と3歳児健診は母子保健法で市町村に実施が義務づけられ、受診率は96%台。発達の月齢は目安で個人差がある。',

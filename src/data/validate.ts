@@ -29,6 +29,7 @@ export const validateTopics = (topics: Topic[]): void => {
     if (!SLUG.test(t.slug)) err(`slug は小文字英数字とハイフンのみ: ${t.slug}`);
     if (slugs.has(t.slug)) err('slug が重複');
     slugs.add(t.slug);
+    if (!Number.isInteger(t.order) || t.order < 1) err(`order は1以上の整数にする: ${t.order}`);
     if (orders.has(t.order)) err(`order が重複: ${t.order}`);
     orders.add(t.order);
 

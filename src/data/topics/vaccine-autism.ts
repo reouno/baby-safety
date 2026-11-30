@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const vaccineAutism: Topic = {
   slug: 'vaccine-autism',
-  order: 30,
+  order: 31,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'ワクチンと自閉症',

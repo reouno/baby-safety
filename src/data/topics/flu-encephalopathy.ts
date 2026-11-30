@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const fluEncephalopathy: Topic = {
   slug: 'influenza-encephalopathy',
-  order: 38,
+  order: 30,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'インフルエンザ脳症と異常行動',

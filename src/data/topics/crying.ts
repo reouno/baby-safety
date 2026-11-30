@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const crying: Topic = {
   slug: 'crying-shaking',
-  order: 7,
+  order: 9,
   title: '泣きやまない・揺さぶり',
   description:
     '赤ちゃんが泣きやまないときの対応と、乳幼児揺さぶられ症候群（虐待による頭部外傷）のデータ。泣くのは誰のせいでもなく、どうしても泣きやまなければ安全な場所に寝かせて離れてよい、と厚生労働省は伝えている。',

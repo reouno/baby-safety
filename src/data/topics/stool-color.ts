@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const stoolColor: Topic = {
   slug: 'stool-color-biliary-atresia',
-  order: 35,
+  order: 23,
   category: 'health',
   ages: ['infant'],
   title: 'うんちの色と胆道閉鎖症（便色カード）',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const bicycle: Topic = {
   slug: 'bicycle-child-seat',
-  order: 37,
+  order: 26,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '子ども乗せ自転車とヘルメット',

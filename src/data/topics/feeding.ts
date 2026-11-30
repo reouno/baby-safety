@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const feeding: Topic = {
   slug: 'breast-vs-formula',
-  order: 17,
+  order: 34,
   category: 'food',
   ages: ['infant'],
   title: '母乳とミルク',

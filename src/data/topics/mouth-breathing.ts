@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const mouthBreathing: Topic = {
   slug: 'mouth-breathing',
-  order: 65,
+  order: 71,
   category: 'health',
   ages: ['toddler', 'preschool'],
   title: '口呼吸・いびきとマウステープ',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const pacifier: Topic = {
   slug: 'pacifier-thumb-sucking',
-  order: 53,
+  order: 68,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'おしゃぶり・指しゃぶりと歯並び',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const traffic: Topic = {
   slug: 'pedestrian-traffic',
-  order: 22,
+  order: 6,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '歩行中の交通事故・飛び出し・駐車場',

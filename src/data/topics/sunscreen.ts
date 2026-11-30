@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const sunscreen: Topic = {
   slug: 'sunscreen-insect-repellent',
-  order: 48,
+  order: 55,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '子どもの日焼け止めと虫よけ',

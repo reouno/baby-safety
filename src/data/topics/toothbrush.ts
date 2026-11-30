@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const toothbrush: Topic = {
   slug: 'toothbrush-throat-injury',
-  order: 41,
+  order: 27,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '歯ブラシ・箸などをくわえたまま転ぶ喉突き事故',

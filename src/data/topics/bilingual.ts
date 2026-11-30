@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const bilingual: Topic = {
   slug: 'bilingual-english',
-  order: 54,
+  order: 61,
   category: 'growth',
   ages: ['infant', 'toddler', 'preschool'],
   title: '英語の早期教育とバイリンガル',

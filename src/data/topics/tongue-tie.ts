@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const tongueTie: Topic = {
   slug: 'tongue-tie',
-  order: 57,
+  order: 69,
   category: 'health',
   ages: ['infant'],
   title: '舌小帯短縮症は切るべき？',

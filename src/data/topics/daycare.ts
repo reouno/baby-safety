@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const daycare: Topic = {
   slug: 'daycare-development',
-  order: 10,
+  order: 49,
   title: '保育園と発達・愛着',
   description:
     '保育園に通うことが子どもの愛着や発達に悪影響を与えるか。米国の大規模追跡研究と日本の研究から見ると、保育そのものによる害の根拠は弱く、家庭の要因の影響のほうが大きい。日本では一部の家庭の子どもで保育園がプラスに働いた研究がある。',

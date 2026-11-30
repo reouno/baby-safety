@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const formulaWater: Topic = {
   slug: 'formula-water',
-  order: 64,
+  order: 54,
   category: 'food',
   ages: ['infant'],
   title: 'ミルクを作る水（水道水・ミネラルウォーター・PFAS）',

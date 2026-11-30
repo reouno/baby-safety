@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const heatstroke: Topic = {
   slug: 'heatstroke',
-  order: 13,
+  order: 8,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: '熱中症と車内の置き去り',
