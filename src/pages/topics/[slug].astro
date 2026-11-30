@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import BarChart from '../../components/BarChart.astro';
 import { topics } from '../../data/topics';
 import type { Topic } from '../../data/types';
-import { confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
+import { claimRatingLabel, confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
 import { numbering, renderCites, renderText } from '../../lib/cite';
 import { SITE_NAME } from '../../lib/site';
 
@@ -144,6 +144,17 @@ const jsonLd = {
                 {tb.note && <p class="table-note" set:html={t(tb.note)} />}
               </div>
             ))}
+            {s.claims && (
+              <ul class="claims">
+                {s.claims.map((cl) => (
+                  <li class={`claim ${cl.rating}`}>
+                    <p class="claim-text">「{cl.text}」</p>
+                    <p class="claim-rating">{claimRatingLabel[cl.rating]}</p>
+                    <p class="claim-body" set:html={t(cl.body) + c(cl.sources)} />
+                  </li>
+                ))}
+              </ul>
+            )}
             {s.findings && (
               <ul class="findings">
                 {s.findings.map((f) => (
@@ -359,6 +370,48 @@ const jsonLd = {
     color: var(--muted);
     line-height: 1.6;
   }
+  .claims {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .claim {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+  }
+  .claim-text {
+    font-weight: 700;
+  }
+  .claim-rating {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.05rem 0.5rem;
+    border-radius: 3px;
+    border: 1px solid currentColor;
+  }
+  .claim.supported .claim-rating {
+    color: var(--clear);
+  }
+  .claim.partly .claim-rating {
+    color: var(--likely);
+  }
+  .claim.unsupported .claim-rating {
+    color: var(--unclear);
+  }
+  .claim.contradicted .claim-rating {
+    color: var(--against);
+  }
+  .claim-body {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
   .findings {
     list-style: none;
     padding: 0;
@@ -377,7 +430,7 @@ const jsonLd = {
     border-left-color: var(--clear);
   }
   .finding.against {
-    border-left-color: #a04a2c;
+    border-left-color: var(--against);
   }
   .finding.mixed {
     border-left-color: var(--unclear);

@@ -42,6 +42,7 @@ export const validateTopics = (topics: Topic[]): void => {
       if (!v.trim()) err(`${name} が空`);
     }
     if (t.stats.length === 0) err('stats（数字で見る）が1つもない');
+    if (t.keywords.length === 0 || t.keywords.some((k) => !k.trim())) err('keywords（検索用の言い換え）が空');
 
     // 出典の一覧
     const ids = new Set<string>();
@@ -95,6 +96,11 @@ export const validateTopics = (topics: Topic[]): void => {
           r.forEach((cell) => useText(at, cell));
         });
         if (tb.note) useText(at, tb.note);
+      });
+      sec.claims?.forEach((c) => {
+        if (!c.text.trim()) err(`${at}: 主張の文が空`);
+        useText(at, c.body);
+        useIds(`${at} 主張「${c.text}」`, c.sources, true);
       });
       sec.findings?.forEach((f) => {
         useText(at, f.body);

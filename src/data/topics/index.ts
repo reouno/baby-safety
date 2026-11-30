@@ -2,20 +2,51 @@ import type { Topic } from '../types';
 import { validateTopics } from '../validate';
 import { accidents } from './accidents';
 import { allergy } from './allergy';
+import { babyGear } from './baby-gear';
 import { carseat } from './carseat';
 import { checkups } from './checkups';
 import { choking } from './choking';
 import { crying } from './crying';
 import { daycare } from './daycare';
 import { drowning } from './drowning';
+import { feeding } from './feeding';
+import { fever } from './fever';
+import { headShape } from './head-shape';
+import { heatstroke } from './heatstroke';
+import { honey } from './honey';
 import { screen } from './screen';
 import { sleep } from './sleep';
 import { sleepDaycare } from './sleep-daycare';
+import { sleepTraining } from './sleep-training';
+import { smoking } from './smoking';
+import { teeth } from './teeth';
 import { vaccines } from './vaccines';
+import { vitamins } from './vitamins';
 
-export const topics: Topic[] = [sleep, sleepDaycare, accidents, choking, drowning, carseat, vaccines, crying, screen, checkups, daycare, allergy].sort(
-  (a, b) => a.order - b.order,
-);
+export const topics: Topic[] = [
+  sleep,
+  sleepDaycare,
+  accidents,
+  choking,
+  drowning,
+  carseat,
+  vaccines,
+  crying,
+  screen,
+  checkups,
+  daycare,
+  allergy,
+  fever,
+  heatstroke,
+  honey,
+  babyGear,
+  feeding,
+  sleepTraining,
+  headShape,
+  vitamins,
+  smoking,
+  teeth,
+].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
 validateTopics(topics);

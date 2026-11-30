@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { topics } from '../data/topics';
-import { confidenceShort } from '../data/types';
+import { categoryLabel, confidenceShort, type Category } from '../data/types';
 import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
 
 const description =
   '乳幼児（0〜6歳・未就学児）の睡眠、事故、感染症、発達などのリスクを、こども家庭庁や厚生労働省の統計と研究にもとづいて、トピックごとに短い結論でまとめています。';
 
 const latest = topics.map((t) => t.checked).sort().at(-1);
+const confRank = { clear: 0, likely: 1, unclear: 2 } as const;
+const categories = (Object.keys(categoryLabel) as Category[]).filter((c) => topics.some((t) => t.category === c));
+const fmt = (d: string) => d.replaceAll('-', '/');
 ---
 
 <Base description={description} jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, description }}>
@@ -15,8 +18,9 @@ const latest = topics.map((t) => t.checked).sort().at(-1);
     <div class="wrap">
       <h1>{SITE_TAGLINE}</h1>
       <p class="lead">
-        各トピックの「いま言えること」を一枚ずつ並べています。結論の確かさも3段階で示し、詳しい数字と出典は各ページにあります。
+        各トピックの「いま言えること」を一枚ずつ並べています。結論の確かさも3段階で示し、詳しい数字と出典は各ページにあります。SNSなどでよく聞く「〜すべき」「〜は危ない」も、根拠から言えるかどうかを確かめています。
       </p>
+      <p class="byline">全てClaudeが調査・実装しています。</p>
       <ul class="legend" aria-label="結論の確かさの見方">
         <li><span class="badge clear">はっきり</span>公的統計や研究がそろっている</li>
         <li><span class="badge likely">おおむね</span>方向は一致、程度に幅がある</li>
@@ -27,24 +31,160 @@ const latest = topics.map((t) => t.checked).sort().at(-1);
 
   <section id="topics" class="wrap">
     <h2 class="visually-hidden">トピック一覧</h2>
-    <ul class="cards">
+    <div class="tools" id="tools" hidden>
+      <label class="search">
+        <span class="visually-hidden">トピックを検索</span>
+        <input
+          id="q"
+          type="search"
+          placeholder="キーワードで探す（例：はちみつ、熱、昼寝）"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+      </label>
+      <div class="filters">
+        <div class="chips" role="group" aria-label="分類で絞り込む">
+          <button type="button" class="chip" data-cat="" aria-pressed="true">すべて</button>
+          {categories.map((c) => (
+            <button type="button" class="chip" data-cat={c} aria-pressed="false">
+              {categoryLabel[c]}
+            </button>
+          ))}
+        </div>
+        <label class="sort">
+          並び順
+          <select id="sort">
+            <option value="order">おすすめ</option>
+            <option value="conf">確かさ</option>
+            <option value="checked">確認日が新しい</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <ul class="cards" id="cards">
       {
         topics.map((t) => (
-          <li class="card">
+          <li
+            class="card"
+            data-slug={t.slug}
+            data-order={t.order}
+            data-conf={confRank[t.confidence]}
+            data-checked={t.checked}
+            data-cat={t.category}
+          >
             <a href={`/topics/${t.slug}/`} class="card-link">
               <div class="card-head">
                 <h3>{t.title}</h3>
                 <span class={`badge ${t.confidence}`}>{confidenceShort[t.confidence]}</span>
               </div>
               <p class="card-summary">{t.summary}</p>
-              <span class="card-more">数字と根拠を見る</span>
+              <div class="card-foot">
+                <span class="card-more">数字と根拠を見る</span>
+                <span class="card-meta">
+                  {categoryLabel[t.category]}・確認 {fmt(t.checked)}
+                </span>
+              </div>
             </a>
           </li>
         ))
       }
     </ul>
-    {latest && <p class="updated">最終確認：{latest.replaceAll('-', '/')}</p>}
+    <p class="empty" id="empty" hidden>
+      見つかりませんでした。言い方を変えるか（例：「ミルク」→「授乳」）、短い言葉で試してみてください。
+    </p>
+    {latest && <p class="updated">最終確認：{fmt(latest)}</p>}
   </section>
+
+  <script>
+    import { score, tokenize, type SearchEntry } from '../lib/search';
+
+    const tools = document.getElementById('tools')!;
+    const input = document.getElementById('q') as HTMLInputElement;
+    const sortSel = document.getElementById('sort') as HTMLSelectElement;
+    const list = document.getElementById('cards')!;
+    const count = document.getElementById('count')!;
+    const empty = document.getElementById('empty')!;
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    const cards = [...list.querySelectorAll<HTMLLIElement>('.card')];
+    tools.hidden = false;
+
+    let index: SearchEntry[] | null = null;
+    let loading: Promise<void> | null = null;
+    const load = () =>
+      (loading ??= fetch('/search-index.json')
+        .then((r) => r.json())
+        .then((d: SearchEntry[]) => {
+          index = d;
+        }));
+
+    let cat = '';
+    const num = (el: HTMLElement, k: string) => Number(el.dataset[k]);
+
+    const apply = () => {
+      const tokens = tokenize(input.value);
+      const scores = new Map<string, number>();
+      if (tokens.length && index) for (const e of index) scores.set(e.slug, score(e, tokens));
+      const searching = tokens.length > 0 && index !== null;
+
+      const shown = cards.filter((el) => {
+        const ok = (!cat || el.dataset.cat === cat) && (!searching || (scores.get(el.dataset.slug!) ?? 0) > 0);
+        el.hidden = !ok;
+        return ok;
+      });
+      const mode = sortSel.value;
+      const byOrder = (a: HTMLElement, b: HTMLElement) => num(a, 'order') - num(b, 'order');
+      const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        order: (a, b) =>
+          searching ? (scores.get(b.dataset.slug!) ?? 0) - (scores.get(a.dataset.slug!) ?? 0) || byOrder(a, b) : byOrder(a, b),
+        conf: (a, b) => num(a, 'conf') - num(b, 'conf') || byOrder(a, b),
+        checked: (a, b) => b.dataset.checked!.localeCompare(a.dataset.checked!) || byOrder(a, b),
+      };
+      [...cards].sort(cmp[mode]).forEach((el) => list.append(el));
+
+      empty.hidden = shown.length > 0;
+      count.textContent = searching || cat ? `${shown.length}件` : `${cards.length}件`;
+
+      const url = new URL(location.href);
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+
+    let timer: number | undefined;
+    input.addEventListener('focus', load, { once: true });
+    // 日本語入力の変換中（ひらがなの途中）は絞り込まず、確定してから反映する
+    let composing = false;
+    input.addEventListener('compositionstart', () => (composing = true));
+    input.addEventListener('compositionend', () => {
+      composing = false;
+      input.dispatchEvent(new Event('input'));
+    });
+    input.addEventListener('input', () => {
+      if (composing) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(async () => {
+        await load();
+        apply();
+      }, 150);
+    });
+    sortSel.addEventListener('change', apply);
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        cat = chip.dataset.cat ?? '';
+        for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+        apply();
+      });
+    }
+
+    const q0 = new URLSearchParams(location.search).get('q');
+    if (q0) {
+      input.value = q0;
+      load().then(apply);
+    } else {
+      apply();
+    }
+  </script>
 </Base>
 
 <style>
@@ -59,6 +199,91 @@ const latest = topics.map((t) => t.checked).sort().at(-1);
     margin-top: 0.85rem;
     max-width: var(--max);
     color: var(--muted);
+  }
+  .byline {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .tools {
+    margin-bottom: 1.1rem;
+  }
+  .tools[hidden] {
+    display: none;
+  }
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .search input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .filters {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chips {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    max-width: 100%;
+  }
+  .chip {
+    font: inherit;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+  .sort {
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .sort select {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .count {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .empty {
+    padding: 1.25rem 0;
+    color: var(--muted);
+  }
+  .card[hidden] {
+    display: none;
   }
   .legend {
     list-style: none;
@@ -123,8 +348,19 @@ const latest = topics.map((t) => t.checked).sort().at(-1);
     line-height: 1.75;
     flex: 1;
   }
-  .card-more {
+  .card-foot {
     margin-top: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .card-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .card-more {
     font-size: 0.82rem;
     color: var(--accent-ink);
     font-weight: 700;

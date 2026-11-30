@@ -1,0 +1,227 @@
+import type { Topic } from '../types';
+
+export const smoking: Topic = {
+  slug: 'secondhand-smoke',
+  order: 16,
+  category: 'health',
+  title: 'たばこ・受動喫煙（加熱式を含む）',
+  description:
+    '受動喫煙は乳幼児突然死症候群（SIDS）の原因になることが国の報告書で「確実」と判定されています。換気扇の下や別の部屋で吸っても子どもがさらされる量は減らず、家の中を全面禁煙にした家庭で減りました。加熱式たばこも害がないとは言えません。',
+  summary:
+    '受動喫煙はSIDSの原因になる。換気扇の下や別室では防げない。加熱式も「害がない」根拠はない。子どものそばの大人は禁煙がいちばん。',
+  verdict:
+    '国の報告書は、受動喫煙が**SIDS（乳幼児突然死症候群）と子どもの喘息の原因になる**ことを「確実」と判定しています[ehn_report]。英国の調査では、換気や別の部屋で吸うなどの工夫では赤ちゃんの体内のニコチン成分は減らず、**家の中を全面禁煙**にした家庭でだけ減りました[blackburn]。加熱式たばこも、紙巻より健康への影響が少ないという根拠はないとされています[mhlw_htp]。',
+  confidence: 'clear',
+  keywords: [
+    '副流煙',
+    '間接喫煙',
+    'タバコ',
+    '煙草',
+    '加熱式タバコ',
+    'アイコス',
+    '電子たばこ',
+    'ベランダ喫煙',
+    'ホタル族',
+    'サードハンドスモーク',
+    '残留受動喫煙',
+    '乳幼児突然死症候群',
+    'ぜんそく',
+    '禁煙',
+    'ニコチン',
+  ],
+  actions: [
+    '子どもに関わる大人は、たばこをやめるのが基本[cfa_sids]',
+    '妊娠中は本人も周りの人も吸わない。妊婦の受動喫煙も生まれた後のSIDSのリスクになる[cfa_sids]',
+    '吸う人がいるなら、家の中では一切吸わない。換気扇の下や別の部屋では効果が乏しい[blackburn, jyudo]',
+    '加熱式たばこも紙巻と同じように、子どものそばでは使わない[mhlw_htp]',
+  ],
+  stats: [
+    {
+      label: '受動喫煙による国内の年間死亡（推計）',
+      value: '約1万5千',
+      unit: '人',
+      note: '肺がん・心疾患・脳卒中・SIDSの合計（全年齢）',
+      sources: ['ehn_passive'],
+    },
+    {
+      label: 'うちSIDS（推計）',
+      value: '約70',
+      unit: '人/年',
+      note: '推計73人（幅14〜108人）',
+      sources: ['grant2015'],
+    },
+    {
+      label: '家の中を全面禁煙にした家庭の乳児の尿中ニコチン成分',
+      value: '約2.6分の1',
+      note: '全面禁煙でない家庭と比べた調整後の値。英国の314家庭',
+      sources: ['blackburn'],
+    },
+    {
+      label: '喫煙者のいる家庭の空気中ニコチン濃度',
+      value: '60倍以上',
+      note: '喫煙者のいない家庭と比べて',
+      sources: ['jyudo'],
+    },
+  ],
+  sections: [
+    {
+      id: 'effects',
+      heading: '子どもへの影響',
+      paragraphs: [
+        '2016年の国の報告書（喫煙の健康影響に関する検討会報告書）は、研究をもとに受動喫煙と病気の関係を4段階で判定しました[ehn_report]。子どもではSIDSと喘息の既往が、いちばん強い「レベル1（因果関係を推定するのに十分）」です[ehn_report]。',
+        'こども家庭庁も、赤ちゃんのそばにいる人がたばこを吸うとSIDSの発症率が高くなるとしています[cfa_sids]。SIDS全体の対策は「睡眠中の事故とSIDS」のページにまとめています。',
+        '受動喫煙による国内の死亡は年間約1万5千人と推計されています[ehn_passive]。このうちSIDSは推計73人（幅14〜108人）でした[grant2015]。',
+      ],
+      tables: [
+        {
+          caption: '受動喫煙と子どもの病気（2016年の国の報告書の判定）',
+          head: ['判定', '病気・症状'],
+          rows: [
+            ['レベル1：因果関係を推定するのに十分', 'SIDS、喘息の既往'],
+            ['レベル2：因果関係が示唆されるが十分ではない', '喘息の発症・重症化、呼吸機能の低下、中耳の病気（中耳炎など）、虫歯'],
+          ],
+          sources: ['ehn_report', 'ehn_passive'],
+        },
+      ],
+    },
+    {
+      id: 'where',
+      heading: '換気扇の下・別の部屋・ベランダ',
+      paragraphs: [
+        '厚生労働省は、換気や空気清浄機で受動喫煙を防ぐのは非常に難しいとしています[jyudo]。煙の出る量が2倍になれば濃度も2倍になりますが、換気で除く速さを2倍にしても濃度は半分にしかなりません[jyudo]。',
+        '英国で乳児のいる喫煙家庭314軒を調べた研究では、家の中を全面禁煙にした家庭の乳児は、尿中のニコチン成分（コチニン）が、全面禁煙でない家庭と比べて調整後で約2.6分の1でした[blackburn]。一方、赤ちゃんと同じ部屋で吸わない、吸った後に換気する、などの「ゆるい工夫」では、何もしない家庭と差がありませんでした[blackburn]。',
+        'この研究には喫煙者のいない家庭が含まれておらず、外で吸えばゼロになるかは分かりません。大人が家の中で吸わなくても、乳幼児の毛髪からニコチンが見つかったという報告があります[mhlw2008]。',
+      ],
+    },
+    {
+      id: 'heated',
+      heading: '加熱式たばこ',
+      paragraphs: [
+        '加熱式たばこには紙巻と同じくらいのニコチンが含まれ、出るエアロゾル（蒸気）から発がん物質を含む有害物質が見つかっています[mhlw_htp]。周りの人の体からニコチンや発がん物質の代謝物が見つかったという報告もあります[mhlw_htp]。',
+        '発売からの年月が短く、長く使ったときの健康影響はまだ分かっていません[ehn_htp]。国の委員会資料（2026年7月）は、加熱式が紙巻より健康への影響が少ないという根拠は現時点でないとしています[mhlw_htp]。子どもに限った研究は、この資料には書かれていませんでした。',
+      ],
+    },
+    {
+      id: 'thirdhand',
+      heading: '三次喫煙（残った成分）',
+      paragraphs: [
+        '三次喫煙は、たばこを消した後に残る化学物質を吸い込むことで、残留受動喫煙、サードハンド・スモークとも呼ばれます[ehn_thirdhand]。煙のニコチンが部屋の表面やほこりに付くことが分かっています[jyudo]。',
+        '子どもの健康にどのくらい影響するかを数字で示した国の資料は、今回の確認では見つかりませんでした。',
+      ],
+    },
+    {
+      id: 'claims',
+      heading: 'よく聞く主張は本当？',
+      claims: [
+        {
+          text: '加熱式たばこなら煙が出ないので、子どもに害はない',
+          rating: 'unsupported',
+          body: '加熱式のエアロゾルからも有害物質が見つかり、周りの人の体からニコチンなどの代謝物が検出された報告があります[mhlw_htp]。長期の影響はまだ分かっておらず[ehn_htp]、紙巻より害が少ないという根拠も今はありません[mhlw_htp]。「害はない」と言える根拠はありません。',
+          sources: ['mhlw_htp', 'ehn_htp'],
+        },
+        {
+          text: '換気扇の下で吸えば、子どもには影響しない',
+          rating: 'contradicted',
+          body: '換気で受動喫煙を防ぐのは非常に難しいとされています[jyudo]。英国の研究でも、換気や別室などの工夫では乳児の尿中ニコチン成分は減らず、家の中を全面禁煙にしたときだけ減りました[blackburn]。',
+          sources: ['jyudo', 'blackburn'],
+        },
+        {
+          text: 'ベランダや外で吸えば、子どもへの影響はゼロ',
+          rating: 'partly',
+          body: '家の中で吸わないことで、子どもがさらされる量ははっきり減ります[blackburn]。ただ、大人が家の中で吸わなくても乳幼児の毛髪からニコチンが見つかった報告があり[mhlw2008]、服や部屋に残る成分の問題もあります[ehn_thirdhand]。「ゼロ」とは言えず、いちばん確実なのは禁煙です[cfa_sids]。',
+          sources: ['blackburn', 'mhlw2008', 'ehn_thirdhand', 'cfa_sids'],
+        },
+      ],
+    },
+    {
+      id: 'related',
+      heading: 'ほかのページとの関係',
+      paragraphs: [
+        'たばこや吸い殻の誤飲は「食べ物の窒息・誤飲」のページ、受動喫煙と虫歯の関係は「虫歯とフッ素」のページにまとめています。',
+      ],
+    },
+  ],
+  sources: [
+    {
+      id: 'ehn_report',
+      kind: 'official',
+      title: 'e-ヘルスネット：「喫煙と健康 喫煙の健康影響に関する検討会報告書」の概要',
+      publisher: '厚生労働省',
+      year: '2016年報告',
+      url: 'https://kennet.mhlw.go.jp/information/information/tobacco/t-09-01.html',
+    },
+    {
+      id: 'ehn_passive',
+      kind: 'official',
+      title: 'e-ヘルスネット：受動喫煙 - 他人の喫煙の影響',
+      publisher: '厚生労働省',
+      year: '2021年8月更新',
+      url: 'https://kennet.mhlw.go.jp/information/information/tobacco/t-02-005.html',
+    },
+    {
+      id: 'grant2015',
+      kind: 'research',
+      title: '受動喫煙と肺がんについての包括的評価および受動喫煙起因死亡数の推計',
+      publisher: '厚生労働科学研究費補助金 研究報告書',
+      year: '2015年度',
+      url: 'https://mhlw-grants.niph.go.jp/system/files/2015/153031/201508017A_upload/201508017A0004.pdf',
+      note: 'PDFの文字の抽出が崩れており、表の読み取りには不確かさが残る（本文では「約70」）',
+    },
+    {
+      id: 'cfa_sids',
+      kind: 'official',
+      title: '乳幼児突然死症候群（SIDS）について',
+      publisher: 'こども家庭庁',
+      url: 'https://www.cfa.go.jp/policies/boshihoken/kenkou/sids',
+    },
+    {
+      id: 'jyudo',
+      kind: 'official',
+      title: 'なくそう！望まない受動喫煙。子育て世代のみなさまへ',
+      publisher: '厚生労働省',
+      url: 'https://jyudokitsuen.mhlw.go.jp/people/kosodate',
+    },
+    {
+      id: 'blackburn',
+      kind: 'research',
+      title: 'Effect of strategies to reduce exposure of infants to environmental tobacco smoke in the home: cross sectional survey',
+      publisher: 'Blackburn C, et al. BMJ',
+      year: '2003年',
+      url: 'https://wrap.warwick.ac.uk/4302/',
+      note: '英国の喫煙家庭314軒。喫煙者のいない家庭との比較はない',
+    },
+    {
+      id: 'mhlw2008',
+      kind: 'official',
+      title: '間接喫煙から子どもを守るには（審議会資料）',
+      publisher: '厚生労働省',
+      year: '2008年10月',
+      url: 'https://www.mhlw.go.jp/shingi/2008/10/dl/s1024-9n_0016.pdf',
+      note: '海外の研究の紹介。発行元の詳細は資料に記載なし',
+    },
+    {
+      id: 'mhlw_htp',
+      kind: 'official',
+      title: 'たばこの健康影響に関する現時点の見解（第8回 受動喫煙対策専門委員会 資料4）',
+      publisher: '厚生労働省',
+      year: '2026年7月',
+      url: 'https://www.mhlw.go.jp/content/10904750/001724427.pdf',
+    },
+    {
+      id: 'ehn_htp',
+      kind: 'official',
+      title: 'e-ヘルスネット：加熱式たばこの健康影響',
+      publisher: '厚生労働省',
+      year: '2021年8月更新',
+      url: 'https://kennet.mhlw.go.jp/information/information/tobacco/t-02-008.html',
+    },
+    {
+      id: 'ehn_thirdhand',
+      kind: 'official',
+      title: 'e-ヘルスネット：三次喫煙',
+      publisher: '厚生労働省',
+      url: 'https://kennet.mhlw.go.jp/information/information/keywords/thirdhand-smoke.html',
+    },
+  ],
+  checked: '2026-11-30',
+};

@@ -87,6 +87,26 @@ export const directionLabel: Record<Finding['direction'], string> = {
   mixed: 'どちらとも言えない',
 };
 
+/** よく聞く主張の判定 */
+export type ClaimRating = 'supported' | 'partly' | 'unsupported' | 'contradicted';
+
+export const claimRatingLabel: Record<ClaimRating, string> = {
+  supported: '根拠あり',
+  partly: '一部は正しい',
+  unsupported: '根拠がない・弱い',
+  contradicted: '根拠は逆を示す',
+};
+
+/** SNS などでよく聞く主張1件と、根拠から言えること */
+export interface Claim {
+  /** 主張そのもの（「〜すべき」「〜は危ない」など、世間で言われている形で） */
+  text: string;
+  rating: ClaimRating;
+  /** 判定の理由。[id] で出典を書く */
+  body: string;
+  sources: string[];
+}
+
 export interface Section {
   id: string;
   heading: string;
@@ -94,8 +114,20 @@ export interface Section {
   charts?: ChartSpec[];
   tables?: TableSpec[];
   findings?: Finding[];
+  claims?: Claim[];
   bullets?: string[];
 }
+
+/** トップで絞り込みに使う分類 */
+export type Category = 'sleep' | 'accident' | 'health' | 'food' | 'growth';
+
+export const categoryLabel: Record<Category, string> = {
+  sleep: '睡眠',
+  accident: '事故・けが',
+  health: '病気・予防',
+  food: '食事・栄養',
+  growth: '発達・育て方',
+};
 
 export interface Topic {
   slug: string;
@@ -105,6 +137,12 @@ export interface Topic {
   /** トピックページ冒頭の結論。2〜4文 */
   verdict: string;
   confidence: Confidence;
+  category: Category;
+  /**
+   * 検索用の言い換え。タイトルや本文に出ない呼び方・略語・ひらがな表記などを入れる。
+   * 例: ['乳幼児突然死症候群', 'うつぶせ寝', 'ねんね', '添い寝']
+   */
+  keywords: string[];
   /** 今日からできること */
   actions: string[];
   /** 冒頭ダッシュボードの数字 */
