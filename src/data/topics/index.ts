@@ -22,6 +22,20 @@ import { smoking } from './smoking';
 import { teeth } from './teeth';
 import { vaccines } from './vaccines';
 import { vitamins } from './vitamins';
+import { burns } from './burns';
+import { earlyEducation } from './early-education';
+import { eczema } from './eczema';
+import { falls } from './falls';
+import { febrileSeizure } from './febrile-seizure';
+import { gastroenteritis } from './gastroenteritis';
+import { headInjury } from './head-injury';
+import { poisoning } from './poisoning';
+import { punishment } from './punishment';
+import { stoolColor } from './stool-color';
+import { sugar } from './sugar';
+import { traffic } from './traffic';
+import { vaccineAutism } from './vaccine-autism';
+import { developmentalCauses } from './developmental-causes';
 
 export const topics: Topic[] = [
   sleep,
@@ -46,6 +60,20 @@ export const topics: Topic[] = [
   vitamins,
   smoking,
   teeth,
+  traffic,
+  falls,
+  poisoning,
+  burns,
+  headInjury,
+  febrileSeizure,
+  eczema,
+  gastroenteritis,
+  vaccineAutism,
+  developmentalCauses,
+  earlyEducation,
+  sugar,
+  punishment,
+  stoolColor,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
