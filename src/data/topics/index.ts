@@ -36,6 +36,25 @@ import { sugar } from './sugar';
 import { traffic } from './traffic';
 import { vaccineAutism } from './vaccine-autism';
 import { developmentalCauses } from './developmental-causes';
+import { cords } from './cords';
+import { toothbrush } from './toothbrush';
+import { electric } from './electric';
+import { ironMilk } from './iron-milk';
+import { waterJuice } from './water-juice';
+import { nasal } from './nasal';
+import { mouthBreathing } from './mouth-breathing';
+import { tongueTie } from './tongue-tie';
+import { fluEncephalopathy } from './flu-encephalopathy';
+import { rsv } from './rsv';
+import { disaster } from './disaster';
+import { sunscreen } from './sunscreen';
+import { myopia } from './myopia';
+import { speech } from './speech';
+import { bilingual } from './bilingual';
+import { praise } from './praise';
+import { breastfeedingMedicine } from './breastfeeding-medicine';
+import { hip } from './hip';
+import { hygiene } from './hygiene';
 
 export const topics: Topic[] = [
   sleep,
@@ -74,6 +93,25 @@ export const topics: Topic[] = [
   sugar,
   punishment,
   stoolColor,
+  cords,
+  toothbrush,
+  electric,
+  ironMilk,
+  waterJuice,
+  nasal,
+  mouthBreathing,
+  tongueTie,
+  fluEncephalopathy,
+  rsv,
+  disaster,
+  sunscreen,
+  myopia,
+  speech,
+  bilingual,
+  praise,
+  breastfeedingMedicine,
+  hip,
+  hygiene,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める
