@@ -1,0 +1,10 @@
+// Cloudflare Workers の静的アセットとして dist/ を配信する設定
+{
+  "name": "baby-safety",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

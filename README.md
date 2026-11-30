@@ -10,7 +10,7 @@
 
 - [Astro](https://astro.build/) + TypeScript、全ページ静的生成（SSG）
 - クライアント側の JavaScript なし（グラフもビルド時に HTML/CSS で描画）
-- デプロイ先：Cloudflare Pages（無料枠）
+- デプロイ先：Cloudflare Workers（静的アセット、無料枠）
 
 ## 開発
 
@@ -31,13 +31,14 @@ npm run build    # 型チェック + dist/ に出力
 - `sections[].findings`：研究結果。`direction` で結論を支える・逆向き・どちらとも言えない、を明示
 - `sources`：出典。公的統計・公的機関・指針・研究の4種類
 
-## Cloudflare Pages へのデプロイ
+## Cloudflare へのデプロイ
 
-1. Cloudflare ダッシュボード → Workers & Pages → Create → Pages → Connect to Git
-2. このリポジトリを選ぶ
-3. Framework preset: Astro / Build command: `npm run build` / Build output directory: `dist`
-4. 環境変数 `NODE_VERSION` = `22`
-5. 独自ドメインを付けたら `astro.config.mjs` の `SITE`（または環境変数 `SITE_URL`）と `public/robots.txt` を更新
+Workers の静的アセットとして `dist/` を配信する（設定は `wrangler.jsonc`）。
+
+1. Cloudflare ダッシュボード → Workers & Pages → 作成 → このリポジトリを選ぶ
+2. プロジェクト名: `baby-safety`（`wrangler.jsonc` の `name` と同じにする）
+3. ビルドコマンド: `npm run build` / デプロイコマンド: `npx wrangler deploy`
+4. 公開URLや独自ドメインが決まったら `astro.config.mjs` の `SITE`（または環境変数 `SITE_URL`）と `public/robots.txt` を更新
 
 ## 免責
 
