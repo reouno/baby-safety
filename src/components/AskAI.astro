@@ -1,0 +1,118 @@
+---
+// ページのURLを添えて、生成AIのチャット画面を開くボタン。
+// ・ChatGPT と Claude は ?q= で入力欄に入れた状態で開く（サービス側の仕様が変わって入らないこともある）
+// ・Gemini は URL で入力欄に入れる方法が公開されていないため、トップ画面を開くだけ
+// ・どのボタンも、押したときに質問文をクリップボードにコピーする。入っていなければ貼り付ければよい
+// ・https のリンクなので、スマホでアプリが入っていれば OS がアプリで開くことがある（アプリに入力済みで渡るかはサービス次第）
+import { siClaude, siGooglegemini } from 'simple-icons';
+
+interface Props {
+  title: string;
+  url: string;
+}
+const { title, url } = Astro.props;
+const prompt = `「${title}」\n${url}\n\nこのページの内容をふまえて質問します。\n`;
+const q = encodeURIComponent(prompt);
+const services = [
+  { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}`, path: null, color: '#000000' },
+  { name: 'Claude', href: `https://claude.ai/new?q=${q}`, path: siClaude.path, color: `#${siClaude.hex}` },
+  { name: 'Gemini', href: 'https://gemini.google.com/app', path: siGooglegemini.path, color: `#${siGooglegemini.hex}` },
+];
+---
+
+<div class="ask-ai" data-prompt={prompt}>
+  <span class="ask-label">AIに聞く</span>
+  {
+    services.map((s) => (
+      <a
+        class="ask-btn"
+        href={s.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${s.name}でこのページについて聞く（新しいタブ）`}
+        title={s.name}
+        style={`--brand:${s.color}`}
+      >
+        {s.path ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={s.path} />
+          </svg>
+        ) : (
+          <span class="ask-text" aria-hidden="true">GPT</span>
+        )}
+      </a>
+    ))
+  }
+  <span class="ask-toast" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ask-ai').forEach((box) => {
+    const prompt = box.dataset.prompt ?? '';
+    const toast = box.querySelector<HTMLElement>('.ask-toast');
+    box.querySelectorAll('a.ask-btn').forEach((a) => {
+      a.addEventListener('click', () => {
+        navigator.clipboard
+          ?.writeText(prompt)
+          .then(() => {
+            if (!toast) return;
+            toast.textContent = '質問文をコピーしました。入力欄が空なら貼り付けてください';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+          })
+          .catch(() => {});
+      });
+    });
+  });
+</script>
+
+<style>
+  .ask-ai {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .ask-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-right: 0.15rem;
+  }
+  .ask-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .ask-btn:hover,
+  .ask-btn:focus-visible {
+    border-color: var(--brand);
+  }
+  .ask-btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: currentColor;
+  }
+  .ask-text {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .ask-toast {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--muted);
+    min-height: 0;
+    display: none;
+  }
+  .ask-toast.show {
+    display: block;
+  }
+</style>

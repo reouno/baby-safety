@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BarChart from '../../components/BarChart.astro';
+import AskAI from '../../components/AskAI.astro';
 import { topics } from '../../data/topics';
 import type { Topic } from '../../data/types';
 import { ageRangeLabel, claimRatingLabel, confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
@@ -66,6 +67,7 @@ const jsonLd = {
         <span class="dot" aria-hidden="true">・</span>
         <span>最終確認 {checked}</span>
       </p>
+      <AskAI title={topic.title} url={new URL(Astro.url.pathname, Astro.site).href} />
     </header>
 
     <section class="verdict" aria-labelledby="verdict-h">
