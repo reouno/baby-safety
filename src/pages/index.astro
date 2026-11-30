@@ -7,7 +7,6 @@ import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
 const description =
   '乳幼児（0〜6歳・未就学児）の睡眠、事故、感染症、発達などのリスクを、こども家庭庁や厚生労働省の統計と研究にもとづいて、トピックごとに短い結論でまとめています。';
 
-const latest = topics.map((t) => t.checked).sort().at(-1);
 const confRank = { clear: 0, likely: 1, unclear: 2 } as const;
 const categories = (Object.keys(categoryLabel) as Category[]).filter((c) => topics.some((t) => t.category === c));
 const fmt = (d: string) => d.replaceAll('-', '/');
@@ -17,15 +16,6 @@ const fmt = (d: string) => d.replaceAll('-', '/');
   <section class="hero">
     <div class="wrap">
       <h1>{SITE_TAGLINE}</h1>
-      <p class="lead">
-        各トピックの「いま言えること」を一枚ずつ並べています。結論の確かさも3段階で示し、詳しい数字と出典は各ページにあります。SNSなどでよく聞く「〜すべき」「〜は危ない」も、根拠から言えるかどうかを確かめています。
-      </p>
-      <p class="byline">全てClaudeが調査・実装しています。</p>
-      <ul class="legend" aria-label="結論の確かさの見方">
-        <li><span class="badge clear">はっきり</span>公的統計や研究がそろっている</li>
-        <li><span class="badge likely">おおむね</span>方向は一致、程度に幅がある</li>
-        <li><span class="badge unclear">結論なし</span>研究が割れている・データ不足</li>
-      </ul>
     </div>
   </section>
 
@@ -43,36 +33,29 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         />
       </label>
       <div class="filters">
-        <div class="chip-groups">
-          <div class="chips" role="group" aria-label="分類で絞り込む">
-            <span class="chips-label">分類</span>
-            <button type="button" class="chip" data-cat="" aria-pressed="true">すべて</button>
-            {categories.map((c) => (
-              <button type="button" class="chip" data-cat={c} aria-pressed="false">
-                {categoryLabel[c]}
-              </button>
-            ))}
-          </div>
-          <div class="chips ages" role="group" aria-label="年齢で絞り込む">
-            <span class="chips-label">年齢</span>
-            <button type="button" class="chip" data-age="" aria-pressed="true">すべて</button>
-            {ageGroups.map((a) => (
-              <button type="button" class="chip" data-age={a} aria-pressed="false">
-                {ageGroupLabel[a]}
-              </button>
-            ))}
-          </div>
-        </div>
-        <label class="sort">
-          並び順
+        <label>
+          <span class="visually-hidden">分類</span>
+          <select id="cat">
+            <option value="">すべての分類</option>
+            {categories.map((c) => <option value={c}>{categoryLabel[c]}</option>)}
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">年齢</span>
+          <select id="age">
+            <option value="">すべての年齢</option>
+            {ageGroups.map((a) => <option value={a}>{ageGroupLabel[a]}</option>)}
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">並び順</span>
           <select id="sort">
-            <option value="order">おすすめ</option>
-            <option value="conf">確かさ</option>
-            <option value="checked">確認日が新しい</option>
+            <option value="order">おすすめ順</option>
+            <option value="conf">確かな順</option>
+            <option value="checked">確認日が新しい順</option>
           </select>
         </label>
       </div>
-      <p class="count" id="count" aria-live="polite"></p>
     </div>
     <ul class="cards" id="cards">
       {
@@ -106,7 +89,6 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     <p class="empty" id="empty" hidden>
       見つかりませんでした。まだこのトピックはないかもしれません。短い言葉や別の言い方でも試してみてください。
     </p>
-    {latest && <p class="updated">最終確認：{fmt(latest)}</p>}
   </section>
 
   <script>
@@ -116,10 +98,9 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     const input = document.getElementById('q') as HTMLInputElement;
     const sortSel = document.getElementById('sort') as HTMLSelectElement;
     const list = document.getElementById('cards')!;
-    const count = document.getElementById('count')!;
     const empty = document.getElementById('empty')!;
-    const catChips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-cat]')];
-    const ageChips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-age]')];
+    const catSel = document.getElementById('cat') as HTMLSelectElement;
+    const ageSel = document.getElementById('age') as HTMLSelectElement;
     const cards = [...list.querySelectorAll<HTMLLIElement>('.card')];
     tools.hidden = false;
 
@@ -132,12 +113,12 @@ const fmt = (d: string) => d.replaceAll('-', '/');
           index = d;
         }));
 
-    let cat = '';
-    let age = '';
     const num = (el: HTMLElement, k: string) => Number(el.dataset[k]);
 
     const apply = () => {
       const tokens = tokenize(input.value);
+      const cat = catSel.value;
+      const age = ageSel.value;
       const scores = new Map<string, number>();
       if (tokens.length && index) for (const e of index) scores.set(e.slug, score(e, tokens));
       const searching = tokens.length > 0 && index !== null;
@@ -161,7 +142,6 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       [...cards].sort(cmp[mode]).forEach((el) => list.append(el));
 
       empty.hidden = shown.length > 0;
-      count.textContent = searching || cat || age ? `${shown.length}件` : `${cards.length}件`;
 
       const url = new URL(location.href);
       if (input.value.trim()) url.searchParams.set('q', input.value.trim());
@@ -187,20 +167,8 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       }, 150);
     });
     sortSel.addEventListener('change', apply);
-    for (const chip of catChips) {
-      chip.addEventListener('click', () => {
-        cat = chip.dataset.cat ?? '';
-        for (const c of catChips) c.setAttribute('aria-pressed', String(c === chip));
-        apply();
-      });
-    }
-    for (const chip of ageChips) {
-      chip.addEventListener('click', () => {
-        age = chip.dataset.age ?? '';
-        for (const c of ageChips) c.setAttribute('aria-pressed', String(c === chip));
-        apply();
-      });
-    }
+    catSel.addEventListener('change', apply);
+    ageSel.addEventListener('change', apply);
 
     const q0 = new URLSearchParams(location.search).get('q');
     if (q0) {
@@ -213,22 +181,34 @@ const fmt = (d: string) => d.replaceAll('-', '/');
 </Base>
 
 <style>
+  .filters {
+    margin-top: 0.6rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  @media (min-width: 40rem) {
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+    }
+  }
+  .filters select {
+    width: 100%;
+    font: inherit;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+  }
   .hero {
-    padding: 2.25rem 0 1.75rem;
+    padding: 1.75rem 0 1.1rem;
   }
   h1 {
     font-size: clamp(1.4rem, 5.2vw, 2rem);
     max-width: 22em;
-  }
-  .lead {
-    margin-top: 0.85rem;
-    max-width: var(--max);
-    color: var(--muted);
-  }
-  .byline {
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--muted);
   }
   .tools {
     margin-bottom: 1.1rem;
@@ -251,88 +231,12 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     outline-offset: 1px;
     border-color: var(--accent);
   }
-  .filters {
-    margin-top: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .chip-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .chips-label {
-    font-size: 0.8rem;
-    color: var(--muted);
-    align-self: center;
-    margin-right: 0.15rem;
-  }
-  .chip {
-    font: inherit;
-    font-size: 0.82rem;
-    white-space: nowrap;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .chip[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--surface);
-  }
-  .sort {
-    font-size: 0.82rem;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .sort select {
-    font: inherit;
-    font-size: 0.85rem;
-    padding: 0.25rem 0.4rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--surface);
-    color: var(--ink);
-  }
-  .count {
-    margin-top: 0.6rem;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
   .empty {
     padding: 1.25rem 0;
     color: var(--muted);
   }
   .card[hidden] {
     display: none;
-  }
-  .legend {
-    list-style: none;
-    padding: 0;
-    margin-top: 1.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
   }
   .cards {
     list-style: none;
@@ -401,10 +305,5 @@ const fmt = (d: string) => d.replaceAll('-', '/');
   }
   .card-more::after {
     content: ' →';
-  }
-  .updated {
-    margin-top: 1.25rem;
-    font-size: 0.8rem;
-    color: var(--muted);
   }
 </style>
