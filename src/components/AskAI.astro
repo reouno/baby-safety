@@ -4,19 +4,24 @@
 // ・Gemini は URL で入力欄に入れる方法が公開されていないため、トップ画面を開くだけ
 // ・どのボタンも、押したときに質問文をクリップボードにコピーする。入っていなければ貼り付ければよい
 // ・https のリンクなので、スマホでアプリが入っていれば OS がアプリで開くことがある（アプリに入力済みで渡るかはサービス次第）
+// ・質問文は押した時点の data-prompt から作る。トップでは検索・絞り込みに合わせてページ側の JS が書き換える
+// ・質問文が長すぎて URL に入らないときは、入力なしで開いてコピーだけにする
 import { siClaude, siGooglegemini } from 'simple-icons';
 
 interface Props {
   title: string;
   url: string;
+  /** page: このページについて聞く / site: サイト全体について聞く */
+  scope?: 'page' | 'site';
 }
-const { title, url } = Astro.props;
-const prompt = `「${title}」\n${url}\n\nこのページの内容をふまえて質問する。\n`;
+const { title, url, scope = 'page' } = Astro.props;
+const what = scope === 'site' ? 'このサイト' : 'このページ';
+const prompt = `「${title}」\n${url}\n\n${what}の内容をふまえて質問する。\n`;
 const q = encodeURIComponent(prompt);
 const services = [
-  { name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}`, path: null, color: '#000000' },
-  { name: 'Claude', href: `https://claude.ai/new?q=${q}`, path: siClaude.path, color: `#${siClaude.hex}` },
-  { name: 'Gemini', href: 'https://gemini.google.com/app', path: siGooglegemini.path, color: `#${siGooglegemini.hex}` },
+  { name: 'ChatGPT', base: 'https://chatgpt.com/?q=', plain: 'https://chatgpt.com/', path: null, color: '#000000' },
+  { name: 'Claude', base: 'https://claude.ai/new?q=', plain: 'https://claude.ai/new', path: siClaude.path, color: `#${siClaude.hex}` },
+  { name: 'Gemini', base: '', plain: 'https://gemini.google.com/app', path: siGooglegemini.path, color: `#${siGooglegemini.hex}` },
 ];
 ---
 
@@ -26,10 +31,12 @@ const services = [
     services.map((s) => (
       <a
         class="ask-btn"
-        href={s.href}
+        href={s.base ? s.base + q : s.plain}
+        data-base={s.base}
+        data-plain={s.plain}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${s.name}でこのページについて聞く（新しいタブ）`}
+        aria-label={`${s.name}で${what}について聞く（新しいタブ）`}
         title={s.name}
         style={`--brand:${s.color}`}
       >
@@ -47,16 +54,23 @@ const services = [
 </div>
 
 <script>
+  // これより長い URL はサービス側で受け付けないことがあるので、入力なしで開く
+  const MAX_URL = 6000;
   document.querySelectorAll<HTMLElement>('.ask-ai').forEach((box) => {
-    const prompt = box.dataset.prompt ?? '';
     const toast = box.querySelector<HTMLElement>('.ask-toast');
-    box.querySelectorAll('a.ask-btn').forEach((a) => {
+    box.querySelectorAll<HTMLAnchorElement>('a.ask-btn').forEach((a) => {
       a.addEventListener('click', () => {
+        const prompt = box.dataset.prompt ?? '';
+        const base = a.dataset.base ?? '';
+        const full = base + encodeURIComponent(prompt);
+        const filled = base !== '' && full.length <= MAX_URL;
+        // クリックの既定動作（新しいタブで開く）より前に、押した時点の質問文でリンク先を作り直す
+        a.href = filled ? full : (a.dataset.plain ?? a.href);
         navigator.clipboard
           ?.writeText(prompt)
           .then(() => {
             if (!toast) return;
-            toast.textContent = '質問文をコピーした。入力欄が空なら貼り付ける';
+            toast.textContent = filled ? '質問文をコピーした。入力欄が空なら貼り付ける' : '質問文をコピーした。入力欄に貼り付ける';
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 4000);
           })

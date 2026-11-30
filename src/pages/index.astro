@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AskAI from '../components/AskAI.astro';
 import { topics } from '../data/topics';
 import { ageGroupLabel, ageGroups, ageRangeLabel, categoryLabel, confidenceShort, type Category } from '../data/types';
 import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
@@ -58,6 +59,9 @@ const fmt = (d: string) => d.replaceAll('-', '/');
         </label>
       </div>
     </div>
+    <div class="ask-top" id="ask-top" hidden>
+      <AskAI title={SITE_NAME} url={new URL('/', Astro.site).href} scope="site" />
+    </div>
     <ul class="cards" id="cards">
       {
         topics.map((t) => (
@@ -95,6 +99,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
 
   <script>
     import { score, tokenize, type SearchEntry } from '../lib/search';
+    import { SITE_NAME } from '../lib/site';
 
     const tools = document.getElementById('tools')!;
     const input = document.getElementById('q') as HTMLInputElement;
@@ -105,7 +110,11 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     const ageSel = document.getElementById('age') as HTMLSelectElement;
     const cards = [...list.querySelectorAll<HTMLLIElement>('.card')];
     const more = document.getElementById('more') as HTMLButtonElement;
+    const askTop = document.getElementById('ask-top')!;
+    const ask = askTop.querySelector<HTMLElement>('.ask-ai')!;
+    const sitePrompt = ask.dataset.prompt ?? '';
     tools.hidden = false;
+    askTop.hidden = false;
 
     // 初めて見る人が長い一覧に圧倒されないよう、最初は上から PAGE 件だけ見せる
     const PAGE = 20;
@@ -150,6 +159,21 @@ const fmt = (d: string) => d.replaceAll('-', '/');
       const limit = expanded ? Infinity : PAGE;
       sorted.forEach((el) => (el.hidden = true));
       shown.forEach((el, i) => (el.hidden = i >= limit));
+
+      // AIに聞く: 何も絞り込んでいなければサイト全体、絞り込んでいれば当てはまるトピックを全部（20件の表示制限に関係なく）渡す
+      const conds = [
+        searching ? `「${input.value.trim()}」` : '',
+        cat ? catSel.selectedOptions[0]!.text : '',
+        age ? ageSel.selectedOptions[0]!.text : '',
+      ].filter(Boolean);
+      ask.dataset.prompt =
+        conds.length && shown.length
+          ? `「${SITE_NAME}」で${conds.join('・')}に当てはまるトピック\n\n` +
+            shown
+              .map((el) => `${el.querySelector('h3')!.textContent}\n${new URL(`/topics/${el.dataset.slug}/`, location.origin).href}`)
+              .join('\n\n') +
+            '\n\nこれらのページの内容をふまえて質問する。\n'
+          : sitePrompt;
 
       empty.hidden = shown.length > 0;
       more.hidden = shown.length <= limit;
@@ -259,6 +283,15 @@ const fmt = (d: string) => d.replaceAll('-', '/');
   }
   .tools {
     margin-bottom: 1.1rem;
+  }
+  .ask-top {
+    margin: -0.25rem 0 1rem;
+  }
+  .ask-top[hidden] {
+    display: none;
+  }
+  .ask-top :global(.ask-ai) {
+    margin-top: 0;
   }
   .tools[hidden] {
     display: none;
