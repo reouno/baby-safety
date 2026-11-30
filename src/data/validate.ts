@@ -123,6 +123,6 @@ export const validateTopics = (topics: Topic[]): void => {
   }
 
   if (errors.length) {
-    throw new Error(`トピックのデータに問題があります（${errors.length}件）:\n- ${errors.join('\n- ')}`);
+    throw new Error(`トピックのデータに問題がある（${errors.length}件）:\n- ${errors.join('\n- ')}`);
   }
 };

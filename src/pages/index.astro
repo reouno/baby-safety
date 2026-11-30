@@ -5,7 +5,7 @@ import { ageGroupLabel, ageGroups, ageRangeLabel, categoryLabel, confidenceShort
 import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
 
 const description =
-  '乳幼児（0〜6歳・未就学児）の睡眠、事故、感染症、発達などのリスクを、こども家庭庁や厚生労働省の統計と研究にもとづいて、トピックごとに短い結論でまとめています。';
+  '乳幼児（0〜6歳・未就学児）の睡眠、事故、感染症、発達などのリスクを、こども家庭庁や厚生労働省の統計と研究にもとづいて、トピックごとに短い結論でまとめている。';
 
 const confRank = { clear: 0, likely: 1, unclear: 2 } as const;
 const categories = (Object.keys(categoryLabel) as Category[]).filter((c) => topics.some((t) => t.category === c));
@@ -88,7 +88,7 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     </ul>
     <button type="button" class="more" id="more" hidden>もっと見る</button>
     <p class="empty" id="empty" hidden>
-      見つかりませんでした。まだこのトピックはないかもしれません。短い言葉や別の言い方でも試してみてください。
+      見つからなかった。まだこのトピックはないかもしれない。短い言葉や別の言い方でも試してほしい。
     </p>
   </section>
 
