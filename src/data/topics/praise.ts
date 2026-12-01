@@ -9,9 +9,9 @@ export const praise: Topic = {
   description:
     '「すごいね・頭がいいねとほめるとダメ」「能力ではなく努力をほめるべき」「ほめすぎると、ほめないとやらなくなる」「タイムアウトは心を傷つける」といった話を、研究から確かめた。能力ほめが悪いという元の実験は追試ではっきり再現されず、成長マインドセットの介入の効果も小さかった。具体的にほめる、物のごほうびに頼りすぎない、決めたルールで落ち着いて対応する、が無理のない線だ。',
   summary:
-    '「すごいね」とほめるのがダメという根拠は弱く、努力ほめで成績が上がる効果も小さい。言葉でほめるのは問題ないが、物のごほうびの約束は意欲を下げうる。',
+    '「すごいね」とほめるのがダメという根拠は弱く、能力は伸ばせると教える取り組みで成績が上がる効果も小さい。言葉でほめるのは問題ないが、好きでやっていることに物のごほうびを約束すると意欲が下がりうる。',
   verdict:
-    '「頭がいいね」とほめると失敗に弱くなるという有名な実験[mueller1998]は、より大きな追試ではほぼ再現されなかった[li2019]。「努力をほめて成長マインドセットを育てる」介入の効果も、全体では**ごく小さい**ものだった[sisk2018, macnamara2023, yeager2019]。言葉でほめることが子どものやる気を下げる根拠はない一方、**物のごほうびを前もって約束する**とやる気が下がることは多くの実験で示されている[deci1999]。米国小児科学会は、良い行動を**具体的にほめる**ことと、ルールを破ったときの短いタイムアウトを勧めている[aap_discipline]。',
+    '「頭がいいね」とほめると失敗に弱くなるという有名な実験[mueller1998]は、中国の9〜13歳を対象にした一連の追試ではほぼ再現されなかった[li2019]。5〜6歳の小さな実験では、人柄をほめたあとにつまずきに弱い反応が増えたが[kamins1999]、結果は分かれている。能力は伸ばせると教える授業や教材（成長マインドセット介入）の成績への効果も、全体では**ごく小さい**ものだった[sisk2018, macnamara2023]。効果が見込まれる生徒に絞ると小さな効果を見た試験や統合もある[yeager2019, burnette2023]。言葉でほめることが子どものやる気を下げる根拠はない一方、**好きでやっていること**に**物のごほうびを前もって約束する**とやる気が下がることは多くの実験で示されている[deci1999]。米国小児科学会と厚生労働省の資料は、良い行動を**具体的にほめる**ことを勧めている[aap_discipline, mhlw_guide]。米国小児科学会は、ルールを破ったときの短いタイムアウトも勧めている[aap_discipline]。',
   confidence: 'likely',
   keywords: [
     'ほめる',
@@ -48,35 +48,35 @@ export const praise: Topic = {
     'イヤイヤ期',
   ],
   actions: [
-    '良い行動に気づいたら、何が良かったかを具体的に言ってほめる（「おもちゃを片づけられたね」など）[aap_discipline]',
+    '良い行動に気づいたら、何が良かったかを具体的に、できればすぐにほめる（「おもちゃを片づけられたね」「靴をそろえて脱いでいるね」など）。結果だけでなく、がんばりや今できていることにも目を向ける[aap_discipline, mhlw_guide]',
     '「すごいね」と言ってしまっても気にしすぎなくてよい。能力ほめの害は追試ではっきりしなかった[li2019]',
     '好きでやっていることに、物のごほうびを前もって約束するのは控えめにする[deci1999]',
     'ルールを破ったら、短い言葉で、感情を抑えて伝える。タイムアウトの目安は年齢1歳につき約1分[aap_discipline]',
-    'タイムアウトは、親がイライラしているときやおもちゃのある場所で使わない。勧められたやり方に沿うほど、子どもの状態が良い関係だった[roach2024]',
+    'タイムアウトは怒りにまかせず、落ち着いて一貫したやり方で行う。おもちゃなど気が散るものがある場所は避ける。勧められたやり方に沿うほど、子どもの状態が良い関係だった[roach2024]',
     '叩く・怒鳴るのは避ける（「叩く・怒鳴るしつけの影響」参照）[aap_discipline]',
   ],
   stats: [
     {
       label: '成長マインドセット介入の成績への効果',
       value: '0.05',
-      note: '効果の大きさ（d）。63研究の統合。質の高い研究に絞ると0.02で差なし',
+      note: '効果の大きさ（d）。63研究（約9万8千人）の統合。質の高い6研究に絞ると0.02で差なし',
       sources: ['macnamara2023'],
     },
     {
       label: '米国の全国試験で、成績の低い生徒の成績の伸び',
       value: '0.10',
       unit: '点',
-      note: '評定平均（GPA）の差。米国の9年生（中学3年相当）約1万2千人',
+      note: '評定平均（GPA）の差。米国の9年生（中学3年相当）約1万2千人のうち、校内で成績が中央値以下だった約6,300人',
       sources: ['yeager2019'],
     },
     {
       label: '物のごほうびを約束したときの、やる気への影響',
       value: '−0.36',
-      note: '効果の大きさ（d）。92研究。マイナスはやる気が下がる方向',
+      note: '効果の大きさ（d）。92研究。もともと興味をもてる課題での結果。マイナスはやる気が下がる方向',
       sources: ['deci1999'],
     },
     {
-      label: 'タイムアウトを使っている親',
+      label: 'タイムアウトを使ったことがある親',
       value: '72.4',
       unit: '%',
       note: 'オーストラリア、6〜8歳の子の親474人',
@@ -92,8 +92,8 @@ export const praise: Topic = {
       { label: '質の高い研究に絞った統合', value: 0.02, display: '0.02（差なし）', highlight: true },
     ],
     caption:
-      '成績への効果を、ばらつきの大きさで割った値（標準化した効果の大きさ）で比べたもの。対象は主に小学校高学年〜高校生で、幼児の研究ではない。',
-    sources: ['yeager2019', 'macnamara2023'],
+      '成績への効果を、ばらつきの大きさで割った値（標準化した効果の大きさ）で比べたもの。いずれも能力は伸ばせると教える授業や教材の効果で、親のほめ方を比べたものではない。統合した研究の対象は小学生から大学生まで、米国の試験は9年生だ。',
+    sources: ['yeager2019', 'macnamara2023', 'macnamara2023r'],
   },
   sections: [
     {
@@ -101,7 +101,7 @@ export const praise: Topic = {
       heading: '「能力より努力をほめる」説はどこまで確かか',
       paragraphs: [
         'この説のもとになったのは、1998年の6つの実験だ。小学5年生を「頭がいいね」とほめると、「よくがんばったね」とほめた子より、失敗のあとに粘りや楽しさが下がり、成績も落ち、能力は変わらないと考えやすくなった[mueller1998]。そこから、能力は伸ばせると考える「成長マインドセット」を育てる教育が広まった。',
-        'その後の追試や、多くの研究をまとめた分析では、効果は当初より小さく、条件によっては見られなかった[li2019, sisk2018, macnamara2023]。なお、研究の多くは小学校高学年以上が対象で、0〜6歳の子のほめ方を直接くじで比べた研究は今回確認できていない。',
+        'その後の追試や、多くの研究をまとめた分析では、効果は当初より小さく、条件によっては見られなかった[li2019, sisk2018, macnamara2023]。ただし、これらの統合が調べたのは、能力は伸ばせると教える授業や教材（成長マインドセット介入）の効果で、親や先生のほめ方そのものではない[sisk2018, macnamara2023]。0〜6歳では、5〜6歳の小さな実験と[kamins1999]、1〜3歳での親のほめ方を追った観察研究がある[gunderson2013]。',
       ],
       findings: [
         {
@@ -111,9 +111,21 @@ export const praise: Topic = {
           sources: ['mueller1998'],
         },
         {
+          direction: 'supports',
+          title: '5〜6歳の実験：人柄をほめたあと、つまずきに弱くなった（1999年）',
+          body: 'ごっこ遊び（ロールプレイ）の形で課題をした5〜6歳の子に、人柄・結果・やり方のどれかについてほめたり批判したりした。人柄へのほめ言葉や批判のあとは、やり方へのほめ言葉や批判のあとより、つまずいたときに自分を責めるなどの「無力な」反応が、すべての指標で多かった。67人と64人の2つの小さな研究だ。',
+          sources: ['kamins1999'],
+        },
+        {
+          direction: 'supports',
+          title: '1〜3歳の親のほめ方と、7〜8歳の考え方（観察研究）',
+          body: '53組の親子で、子どもが生後14〜38か月のときに家庭で親が自然にかけたほめ言葉を調べ、7〜8歳まで追った。努力をほめる言葉が多いほど、能力は伸ばせると考える傾向が強かった。一方、人柄や生まれつきの性質をほめる言葉は、のちの「能力は変わらない」という考えとは関係していなかった。くじで分けた実験ではないので、因果は分からない。',
+          sources: ['gunderson2013'],
+        },
+        {
           direction: 'against',
-          title: '中国の9〜13歳624人の追試では、ほぼ再現されなかった',
-          body: '元の実験に近い形で行った研究では、失敗のあとの中くらいの難しさの問題の成績にだけわずかな差（p=.049）が出たが、8つのやる気や考え方の指標には差がなかった。条件を厳しくした2つの研究でも、マインドセットの働きかけは易しい問題・難しい問題のどちらの成績も変えなかった。子ども自身のマインドセットも、失敗からの立ち直りや学期中の成績の伸びと関係していなかった。',
+          title: '中国の9〜13歳を対象にした一連の追試（合計624人）では、ほぼ再現されなかった',
+          body: '元の実験に近い形で行った研究では、失敗のあとの中くらいの難しさの問題の成績にだけわずかな差（p=.049）が出たが、8つのやる気や考え方の指標には差がなかった。条件を厳しくした2つの研究では、マインドセットの働きかけは、中くらいの難しさの問題でもより難しい問題でも効果がなかった。子ども自身のマインドセットも失敗からの立ち直りと関係せず、唯一の例外は研究2のより難しい問題で、予測と逆向きの関係だった（p=.007）。学期中の成績の伸びとも関係していなかった。',
           sources: ['li2019'],
         },
         {
@@ -125,14 +137,20 @@ export const praise: Topic = {
         {
           direction: 'mixed',
           title: '米国の全国試験：成績の低い生徒で、小さいが確かな効果',
-          body: '65校の約1万2千人をくじで分けた試験では、短いオンライン教材で、成績の低い生徒の評定平均（GPA）が0.10点上がった。仲間が挑戦をよしとする学校ほど効果が大きくなっていた。',
+          body: '65校の約1万2千人をくじで分けた試験では、1時間足らずのオンライン教材で、校内で成績が中央値以下だった約6,300人の評定平均（GPA）が0.10点上がった（標準化した効果は0.11）。著者らは、成績の低い生徒では、よく検証された中で最も効果の大きい思春期向けの取り組みの効果の、かなりの部分に届いたとしている。仲間が挑戦をよしとする学校ほど効果が大きくなっていた。',
           sources: ['yeager2019'],
         },
         {
           direction: 'against',
           title: '63研究の統合：質の高い研究に絞ると効果は見られなかった',
-          body: '全体の効果は0.05とごく小さく、研究の進め方の基準を満たす研究に絞ると0.02で、差はなかった。出版の偏りも見られ、見かけの効果は研究デザインや報告の問題によるものと考えられるとしている。',
+          body: '63研究（約9万8千人）の全体の効果は0.05とごく小さく、出版の偏りを補正すると有意でなくなった。研究の進め方の基準を満たす6研究（約1万4千人）に絞ると0.02で、差はなかった。肯定的な結果を報告すると金銭的な利益がある著者の研究ほど、効果が大きく出ていた。著者らは、見かけの効果は研究デザインや報告の問題、偏りによるものと考えられるとしている。',
           sources: ['macnamara2023'],
+        },
+        {
+          direction: 'mixed',
+          title: '別の統合：効果が見込まれる生徒に絞ると小さな効果（2023年）',
+          body: 'くじで分けた介入の53の集団（標本）を統合した。効果が見込まれる生徒に絞り、実施の質が高い条件では、成績への効果は0.14（95%信頼区間0.06〜0.22）、心の健康への効果は0.32だった。ただし、今後の介入で見込まれる成績への効果の幅（予測区間）は−0.08〜0.35と広く、効果が出ない場合も含む[burnette2023]。上の63研究の統合とは評価が分かれていて、別の研究者たちは、そのデータを別の方法で解析し直し、学業でつまずく危険のある生徒には有意な効果があると主張している（元の著者は、データの扱いが変わっていると反論している）[macnamara2023r]。',
+          sources: ['burnette2023', 'macnamara2023r'],
         },
       ],
     },
@@ -140,7 +158,7 @@ export const praise: Topic = {
       id: 'reward',
       heading: 'ほめ言葉と、物のごほうび',
       paragraphs: [
-        '128の実験をまとめた分析では、物のごほうびを前もって約束すると、好きでやっていたことへの自発的なやる気が下がった（d=−0.36）[deci1999]。',
+        '128の実験をまとめた分析では、退屈な課題を除いた、もともと興味をもてる課題で、物のごほうびを前もって約束すると、自発的なやる気が下がった（92研究、d=−0.36）[deci1999]。物のごほうびによる低下は、大学生より子どもで大きい傾向があった[deci1999]。',
         '一方、言葉でほめること（良かったという声かけ）は、大学生ではやる気を上げ（d=0.43）、子どもでは上げも下げもしなかった（d=0.11、7研究で差なし）[deci1999]。ほめ言葉でやる気がなくなる、という根拠はこの分析からは出てこない。',
       ],
     },
@@ -151,39 +169,40 @@ export const praise: Topic = {
         {
           text: '「すごいね」「頭がいいね」とほめると、失敗に弱い子になる',
           rating: 'unsupported',
-          body: 'もとになった1998年の実験では、能力ほめのあと失敗に弱くなった[mueller1998]。しかし、より大きな追試（9〜13歳624人）では、やる気や考え方の指標に差がなく、ほぼ再現されなかった[li2019]。また幼児での確かめはなされていない。口ぐせのように「すごいね」と言っても、それだけで害があるとまでは言えない。',
-          sources: ['mueller1998', 'li2019'],
+          body: 'もとになった1998年の実験では、能力ほめのあと失敗に弱くなった[mueller1998]。5〜6歳の小さな実験でも、人柄をほめたあとにつまずきに弱い反応が増えた[kamins1999]。しかし、中国の9〜13歳を対象にした一連の追試（合計624人）では、やる気や考え方の指標に差がなく、ほぼ再現されなかった[li2019]。1〜3歳での親のほめ方を追った観察研究でも、人柄や性質をほめる言葉は、のちの「能力は変わらない」という考え方とは関係していなかった[gunderson2013]。結果は分かれていて、口ぐせのように「すごいね」と言っても、それだけで害があるとまでは言えない。',
+          sources: ['mueller1998', 'kamins1999', 'li2019', 'gunderson2013'],
         },
         {
           text: '努力をほめれば成長マインドセットが育ち、伸びる子になる',
           rating: 'partly',
-          body: '成績の低い生徒では小さな効果が見られた試験がある[yeager2019]。しかし全体では効果はごく小さく[sisk2018]、質の高い研究に絞ると差はなかった[macnamara2023]。マインドセットと失敗からの立ち直りに関係がなかった研究もある[li2019]。何をがんばったかを具体的にほめること自体は、米国小児科学会も勧めている[aap_discipline]。',
-          sources: ['yeager2019', 'sisk2018', 'macnamara2023', 'li2019', 'aap_discipline'],
+          body: '1〜3歳で努力をほめる言葉が多かった家庭の子は、7〜8歳で能力は伸ばせると考えやすかったという観察研究がある[gunderson2013]。ただし、能力は伸ばせると教える授業や教材の成績への効果は、成績の低い生徒で小さな効果が見られた試験があるものの[yeager2019]、全体ではごく小さく[sisk2018]、質の高い研究に絞ると差はなかった[macnamara2023]。効果が見込まれる生徒に絞れば小さな効果があるとする統合もあり、評価は分かれている[burnette2023]。マインドセットと失敗からの立ち直りに関係がなかった研究もある[li2019]。何をがんばったかを具体的にほめること自体は、米国小児科学会と厚生労働省の資料も勧めている[aap_discipline, mhlw_guide]。',
+          sources: ['gunderson2013', 'yeager2019', 'sisk2018', 'macnamara2023', 'burnette2023', 'li2019', 'aap_discipline', 'mhlw_guide'],
         },
         {
           text: 'ほめすぎると、ほめられないとやらない子になる',
           rating: 'partly',
-          body: '言葉でほめることは、子どものやる気を下げていなかった[deci1999]。下がったのは、物のごほうびを前もって約束した場合だ（d=−0.36）[deci1999]。シールやおやつで「やったらあげる」を続ける場合は、この結果が当てはまる可能性がある。',
+          body: '言葉でほめることは、子どものやる気を下げていなかった[deci1999]。下がったのは、もともと興味をもてることに、物のごほうびを前もって約束した場合だ（d=−0.36）[deci1999]。シールやおやつで「やったらあげる」を続ける場合は、この結果が当てはまる可能性がある。',
           sources: ['deci1999'],
         },
         {
           text: 'タイムアウトは子どもの心を傷つけ、愛着を損なう',
           rating: 'unsupported',
-          body: '米国小児科学会は、ルールを破ったときのしつけとしてタイムアウトを勧めている[aap_discipline]。オーストラリアの親474人の調査では、決められたやり方に沿ったタイムアウトほど、子どもの不安などの症状や不安定な愛着が少ない関係だった。逆境を経験した子にも合わないという結果はなかった[roach2024]。ただし一時点の調査で因果は言えず、親がイライラしているとき・おもちゃのある場所など、勧められないやり方も多く見られた[roach2024]。',
+          body: '米国小児科学会は、ルールを破ったときのしつけとしてタイムアウトを勧めている[aap_discipline]。オーストラリアの6〜8歳の子の親474人の調査では、決められたやり方に沿ったタイムアウトほど、不安定な愛着が少ない関係だった。不安などの症状が少ない関係は、逆境の少ない子でだけ見られた。逆境を経験した子に合わないという結果はなかった[roach2024]。ただし一時点の調査で因果は言えず、不安がっている子に使う・おもちゃのある場所で行うなど、勧められないやり方も多く見られた[roach2024]。',
           sources: ['aap_discipline', 'roach2024'],
         },
       ],
     },
     {
       id: 'how',
-      heading: '米国小児科学会が勧めるやり方',
+      heading: '米国小児科学会と厚生労働省が勧めるやり方',
       bullets: [
         '良い行動やがんばった試みに気づいて、具体的にほめる。大人の注目がいちばん強い手段[aap_discipline]',
+        '厚生労働省の資料も、何が良いのかを具体的にほめると伝わりやすく、すぐにほめるのがいちばん効果的としている（例:「靴をそろえて脱いでいるね」）。気持ちを切り替えにくいときは、散歩に出るなど場面を切り替えて注意の向きを変える方法を挙げている[mhlw_guide]',
         'タイムアウトは、決めたルールが破られたときに使う。まず「やめないとタイムアウト」と予告する[aap_discipline]',
         '何がいけなかったかを、なるべく少ない言葉と感情で伝え、その場から離す[aap_discipline]',
         '長さの目安は年齢1歳につき約1分。3歳以上なら「落ち着いたら戻っておいで」と本人に任せる方法もある[aap_discipline]',
         '叩く、怒鳴る、恥をかかせる、食事など必要なものを取り上げる、は避ける[aap_discipline]',
-        '親が不安なときに使う、おもちゃや気が散るものがある場所で行う、といった勧められていない使い方は、オーストラリアの調査でそれぞれ約3割・約5割の親に見られた[roach2024]',
+        '子どもが不安がっているときに使う（約3割）、おもちゃや気が散るものがある場所で行う（約5割）、といった勧められていない使い方が、オーストラリアの調査で見られた。親が怒りや敵意をもって行うものは、専門家はタイムアウトとみなさないとされる[roach2024]',
       ],
     },
     {
@@ -200,7 +219,7 @@ export const praise: Topic = {
         },
         {
           q: 'トイレトレーニングなどで、シールのごほうび表を使っても大丈夫？',
-          a: '物のごほうびでやる気が下がるという分析が主に調べたのは、子どもがもともと面白いと感じている活動だ[deci1999]。まだ自分からはしないことにシールを使う場合の影響は、このページで確認した研究からは分からない。言葉でほめることは、子どものやる気を下げていなかった[deci1999]。',
+          a: '物のごほうびでやる気が下がるという分析が主に調べたのは、子どもがもともと面白いと感じている活動だ[deci1999]。まだ自分からはしないことにシールを使う場合は、このページでは扱っていない。言葉でほめることは、子どものやる気を下げていなかった[deci1999]。',
         },
       ],
     },
@@ -208,9 +227,9 @@ export const praise: Topic = {
       id: 'limits',
       heading: 'この結論の限界',
       paragraphs: [
-        'ほめ方の研究の多くは小学校高学年以上が対象で、0〜6歳での研究は今回確認できていない。1〜3歳での親のほめ方と、のちのマインドセットの関係を見た研究があることは把握しているが、本文を読めなかったため使っていない。',
-        '1998年の実験は要旨のみ、2018年のメタ分析は要旨のみ（著者名・掲載誌の表示なし）、2023年のメタ分析は同じ著者による返答論文の中のまとめを読んでいる[mueller1998, sisk2018, macnamara2023]。タイムアウトの調査は6〜8歳の子の親の一時点の自己申告で、因果は分からない[roach2024]。',
-        '日本の公的資料でほめ方・タイムアウトを扱ったものは、今回読めた範囲にはなかった。親向けのプログラム（ペアレント・トレーニングなど）と相談先は「叩く・怒鳴るしつけの影響」で扱っている。',
+        'ほめ方の研究の多くは小学生以上が対象だ。このページの出典にある0〜6歳の研究は、5〜6歳の小さな実験（ごっこ遊びの形）と、53組の親子の観察研究の2つで[kamins1999, gunderson2013]、0〜6歳のほめ方をくじで分けて比べた大きな試験はこのページの出典にはない。',
+        '成長マインドセット介入の効果は、統合の方法によって評価が分かれていて、研究者のあいだで議論が続いている[macnamara2023, burnette2023, macnamara2023r]。タイムアウトの調査は6〜8歳の子の親の一時点の自己申告で、因果は分からない[roach2024]。',
+        '日本の厚生労働省の資料は、具体的にほめることや場面を切り替えることを勧めているが、タイムアウトという方法は扱っていない[mhlw_guide]。親向けのプログラム（ペアレント・トレーニングなど）と相談先は「叩く・怒鳴るしつけの影響」で扱っている。',
       ],
     },
   ],
@@ -221,8 +240,7 @@ export const praise: Topic = {
       title: "Praise for intelligence can undermine children's motivation and performance",
       publisher: 'Mueller CM, Dweck CS. Journal of Personality and Social Psychology 75(1):33–52',
       year: '1998年',
-      url: 'https://europepmc.org/article/MED/9686450',
-      note: 'Europe PMC の書誌データで要旨を確認（本文は未読）',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/9686450/',
     },
     {
       id: 'li2019',
@@ -232,16 +250,15 @@ export const praise: Topic = {
       publisher: 'Li Y, Bates TC. Journal of Experimental Psychology: General 148(9):1640–1655',
       year: '2019年',
       url: 'https://westminsterresearch.westminster.ac.uk/item/v62v1/you-can-t-change-your-basic-ability-but-you-work-at-things-and-that-s-how-we-get-hard-things-done-testing-the-role-of-growth-mindset-on-response-to-setbacks-educational-attainment-and-cognitive',
-      note: 'ウェストミンスター大学のリポジトリで要旨を確認',
+      note: 'ウェストミンスター大学のリポジトリ掲載',
     },
     {
       id: 'sisk2018',
       kind: 'research',
       title: 'To What Extent and Under Which Circumstances Are Growth Mind-Sets Important to Academic Achievement? Two Meta-Analyses',
-      publisher: 'SAGE Journals（DOI 10.1177/0956797617739704）',
+      publisher: 'Sisk VF, Burgoyne AP, Sun J, Butler JL, Macnamara BN. Psychological Science 29(4):549–571',
       year: '2018年',
-      url: 'https://journals.sagepub.com/doi/10.1177/0956797617739704',
-      note: '要旨のみ確認。ページに著者名・掲載誌の表示はなく、効果の数値も要旨にない',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/29505339/',
     },
     {
       id: 'yeager2019',
@@ -255,17 +272,50 @@ export const praise: Topic = {
       id: 'macnamara2023',
       kind: 'research',
       title:
+        "Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices",
+      publisher: 'Macnamara BN, Burgoyne AP. Psychological Bulletin 149(3–4):133–173',
+      year: '2023年',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/36326645/',
+    },
+    {
+      id: 'macnamara2023r',
+      kind: 'research',
+      title:
         'A spotlight on bias in the growth mindset intervention literature: A reply to commentaries that contextualize the discussion (Oyserman, 2023; Yan & Schuetze, 2023) and illustrate the conclusion (Tipton et al., 2023)',
       publisher: 'Macnamara BN, Burgoyne AP. Psychological Bulletin 149(3–4):242–258',
       year: '2023年',
       url: 'https://hhs.purdue.edu/skill-learning-and-performance-lab/wp-content/uploads/sites/43/2024/08/2023-90931-004.pdf',
-      note: '同じ著者のメタ分析（Psychological Bulletin 2023年、63研究）の結果を、この返答論文の中のまとめで確認',
+      note: '上のメタ分析への論評に、同じ著者が答えた論文',
+    },
+    {
+      id: 'burnette2023',
+      kind: 'research',
+      title: 'A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work?',
+      publisher: 'Burnette JL, Billingsley J, Banks GC, Knouse LE, Hoyt CL, Pollack JM, Simon S. Psychological Bulletin 149(3–4):174–205',
+      year: '2023年',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/36227318/',
+    },
+    {
+      id: 'kamins1999',
+      kind: 'research',
+      title: 'Person versus process praise and criticism: implications for contingent self-worth and coping',
+      publisher: 'Kamins ML, Dweck CS. Developmental Psychology 35(3):835–847',
+      year: '1999年',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/10380873/',
+    },
+    {
+      id: 'gunderson2013',
+      kind: 'research',
+      title: "Parent praise to 1- to 3-year-olds predicts children's motivational frameworks 5 years later",
+      publisher: 'Gunderson EA, Gripshover SJ, Romero C, Dweck CS, Goldin-Meadow S, Levine SC. Child Development 84(5):1526–1541',
+      year: '2013年',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/23397904/',
     },
     {
       id: 'deci1999',
       kind: 'research',
       title: 'A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation',
-      publisher: 'Deci EL, Koestner R, Ryan RM. Psychological Bulletin 125(6)',
+      publisher: 'Deci EL, Koestner R, Ryan RM. Psychological Bulletin 125(6):627–668',
       year: '1999年',
       url: 'https://leeds-faculty.colorado.edu/dahe7472/deci%201999.pdf',
       note: 'コロラド大学の教員ページ掲載のPDF',
@@ -275,8 +325,8 @@ export const praise: Topic = {
       kind: 'research',
       title:
         'Time-out under scrutiny: examining the relationships among the discipline strategy time-out, child well-being and attachment and exposure to adversity',
-      publisher: 'Roach A, McLean R, Mendoza Diaz A, Hawes D, Dadds M（DOI 10.1192/bjp.2024.228）',
-      year: '2024年',
+      publisher: 'Roach A, McLean R, Mendoza Diaz A, Hawes D, Dadds M. The British Journal of Psychiatry 227(2):538–544（DOI 10.1192/bjp.2024.228）',
+      year: '2025年（オンライン公開は2024年12月）',
       url: 'https://www.cambridge.org/core/product/979BF190B7E433C6BEFFA25A2245BABF/core-reader',
     },
     {
@@ -287,6 +337,14 @@ export const praise: Topic = {
       year: '2018年',
       url: 'https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx',
     },
+    {
+      id: 'mhlw_guide',
+      kind: 'guideline',
+      title: '体罰等によらない子育てのために ～みんなで育児を支える社会に～',
+      publisher: '厚生労働省 体罰等によらない子育ての推進に関する検討会',
+      year: '2020年2月',
+      url: 'https://www.mhlw.go.jp/content/000598146.pdf',
+    },
   ],
-  checked: '2026-11-30',
+  checked: '2026-12-01',
 };
