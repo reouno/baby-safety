@@ -267,7 +267,7 @@ export const childAllowance: Topic = {
       publisher: 'e-Gov法令検索（デジタル庁）',
       year: '2026年12月確認',
       url: 'https://laws.e-gov.go.jp/law/346AC0000000073',
-      note: '現行の条文（令和6年度以降の附則を含む版）をe-Gov法令APIで確認。第2・6・8・15・16条を参照',
+      note: '現行の条文（令和6年度以降の附則を含む版）。第2・6・8・15・16条を参照',
     },
   ],
   checked: '2026-12-01',

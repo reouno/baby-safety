@@ -331,7 +331,7 @@ export const burns: Topic = {
       publisher: 'Annals of Emergency Medicine 75(1)',
       year: '2020年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/31474480/',
-      note: 'リンク先は論文の要旨',
+      note: 'このページの記述は論文の要旨による',
     },
     {
       id: 'huang2024',
@@ -340,7 +340,7 @@ export const burns: Topic = {
       publisher: 'Huang YNほか・Journal of Burn Care & Research 45(6)',
       year: '2024年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/38605441/',
-      note: 'リンク先は論文の要旨。9件のランダム化比較試験のまとめ',
+      note: 'このページの記述は論文の要旨による。9件のランダム化比較試験のまとめ',
     },
   ],
   checked: '2026-12-01',

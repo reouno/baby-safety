@@ -292,7 +292,7 @@ export const childAccountGifts: Topic = {
       publisher: '国税庁（税務訴訟資料として公開）',
       year: '2014年',
       url: 'https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2014/pdf/12466.pdf',
-      note: '請求棄却、控訴。控訴後の結果は未確認',
+      note: '請求棄却、控訴。控訴後の結果はこのページでは扱っていない',
     },
     {
       id: 'mof_nisa2',
