@@ -13,7 +13,7 @@ export interface FactCheck {
 }
 
 export const factchecks: Record<string, FactCheck> = {
-  'accidents': { date: '2026-12-01', hash: '0c80283fcbd045', status: 'legacy', note: '' },
+  'accidents': { date: '2026-12-01', hash: '074dae8c2acb33', status: 'reviewed', note: 'こども家庭庁の事故集計（2018〜2022年・2020〜2024年）と事故防止ハンドブックで、年齢別の死因・人数・割合・推移と対策を照合' },
   'additives-chemicals-baby-food': { date: '2026-12-01', hash: '1d52a5e7961e42', status: 'legacy', note: '' },
   'arsenic-mercury': { date: '2026-12-01', hash: '1f37794c202064', status: 'legacy', note: '' },
   'baby-gear': { date: '2026-12-01', hash: '146734eeca0697', status: 'legacy', note: '' },
@@ -30,7 +30,7 @@ export const factchecks: Record<string, FactCheck> = {
   'child-allowance': { date: '2026-12-01', hash: '13354e00c6bbb1', status: 'reviewed', note: '児童手当法（e-Gov）とこども家庭庁の案内で、支給額・所得制限撤廃・支給月・15日特例・申請期限を照合' },
   'child-medical-insurance': { date: '2026-12-01', hash: '0a6d4e10512e29', status: 'reviewed', note: 'こども医療費助成、高額療養費、小児慢性特定疾病、差額ベッド（中医協資料）の数字を公的資料で照合' },
   'childbirth-costs': { date: '2026-12-01', hash: '11b3369f863431', status: 'reviewed', note: '出産育児一時金・妊婦のための支援給付・出産手当金（協会けんぽ）・医療費控除・出産なびを公的資料で照合' },
-  'choking': { date: '2026-12-01', hash: '144cf35a8633ea', status: 'legacy', note: '' },
+  'choking': { date: '2026-12-01', hash: '0689e2105d7432', status: 'reviewed', note: '消費者庁の子ども安全メール・注意喚起、こども家庭庁の事故防止ハンドブックと事故集計で、窒息・誤飲の数字、豆・ナッツの年齢、対処法、出典の題名を照合' },
   'cold-antibiotics-cough-medicine': { date: '2026-12-01', hash: '0768e3a233cc7a', status: 'legacy', note: '' },
   'constipation': { date: '2026-12-01', hash: '13f6243bb5d47a', status: 'legacy', note: '' },
   'cords-entrapment': { date: '2026-12-01', hash: '0e800e509b5523', status: 'legacy', note: '' },
@@ -39,7 +39,7 @@ export const factchecks: Record<string, FactCheck> = {
   'daycare-development': { date: '2026-12-01', hash: '18948c76b62d35', status: 'legacy', note: '' },
   'daycare-injuries': { date: '2026-12-01', hash: '12f0404b292e06', status: 'legacy', note: '' },
   'developmental-disorders-causes': { date: '2026-12-01', hash: '01249bb74bf0a1', status: 'legacy', note: '' },
-  'drowning': { date: '2026-12-01', hash: '0fe1690f5ee8c9', status: 'legacy', note: '' },
+  'drowning': { date: '2026-12-01', hash: '1b758ac2194742', status: 'reviewed', note: '消費者庁の溺水の注意喚起、こども家庭庁の事故集計（2018〜2022年・2020〜2024年）とハンドブックで、年齢別の場所、死亡数、対策、出典の題名を照合' },
   'early-education': { date: '2026-12-01', hash: '1a65d9742d7355', status: 'legacy', note: '' },
   'eczema-steroids': { date: '2026-12-01', hash: '0cf617f6583bb0', status: 'legacy', note: '' },
   'education-costs': { date: '2026-12-01', hash: '1ab7b4678117e3', status: 'reviewed', note: '文科省（学習費調査・国立大学の授業料標準額・給食費支援）とこども家庭庁の資料で金額と条件を照合' },
@@ -81,7 +81,7 @@ export const factchecks: Record<string, FactCheck> = {
   'screen-time': { date: '2026-12-01', hash: '080fdc351b9f31', status: 'legacy', note: '' },
   'secondhand-smoke': { date: '2026-12-01', hash: '010bcbdc1bc767', status: 'legacy', note: '' },
   'sleep-daycare-vs-home': { date: '2026-12-01', hash: '10052ac4504c30', status: 'legacy', note: '' },
-  'sleep-sids': { date: '2026-12-01', hash: '1ca31be6f7fbc2', status: 'legacy', note: '' },
+  'sleep-sids': { date: '2026-12-01', hash: '00346df5ee815a', status: 'reviewed', note: 'こども家庭庁のSIDSページ、新潟県の表、人口動態統計 第9表（令和6年）、製品安全協会の資料、厚労科研・こども家庭科研の報告書、AAP 2022、事故防止ハンドブックで数字・推移・題名を照合。2025年確定数は未反映' },
   'sleep-training': { date: '2026-12-01', hash: '1ad672b989ef3f', status: 'legacy', note: '' },
   'speech-delay-stuttering': { date: '2026-12-01', hash: '0c4502c3075e0a', status: 'legacy', note: '' },
   'stool-color-biliary-atresia': { date: '2026-12-01', hash: '188bf964aab0c9', status: 'legacy', note: '' },
