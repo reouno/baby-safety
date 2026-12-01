@@ -15,7 +15,7 @@ export interface FactCheck {
 export const factchecks: Record<string, FactCheck> = {
   'accidents': { date: '2026-12-01', hash: '074dae8c2acb33', status: 'reviewed', note: 'こども家庭庁の事故集計（2018〜2022年・2020〜2024年）と事故防止ハンドブックで、年齢別の死因・人数・割合・推移と対策を照合' },
   'additives-chemicals-baby-food': { date: '2026-12-01', hash: '1d52a5e7961e42', status: 'legacy', note: '' },
-  'arsenic-mercury': { date: '2026-12-01', hash: '1f37794c202064', status: 'legacy', note: '' },
+  'arsenic-mercury': { date: '2026-12-01', hash: '062402e8c78a39', status: 'reviewed', note: '独立レビュー後に修正・再確認（米国の米シリアル上限の向き、出典の題、玄米の記述、アイルランドの勧めの強さ、作業の言葉を削除）' },
   'baby-gear': { date: '2026-12-01', hash: '1488e9ab8e440b', status: 'reviewed', note: '独立レビューで、ベビーカー事故の内訳の範囲、おむつ交換台のアンケート、84%の定義と計算、題を直し、再照合済み' },
   'bicycle-child-seat': { date: '2026-12-01', hash: '0ed1f47d31b057', status: 'reviewed', note: '東京消防庁の同じPDFの中身が令和7年版に替わったため、数字を令和7年版に更新し、独立レビューで照合・再確認' },
   'bilingual-english': { date: '2026-12-01', hash: '0f21c399c2d604', status: 'legacy', note: '' },
@@ -86,7 +86,7 @@ export const factchecks: Record<string, FactCheck> = {
   'speech-delay-stuttering': { date: '2026-12-01', hash: '113cf91d0a75df', status: 'reviewed', note: '独立レビュー後に修正・再確認（有症率の幅、言葉の遅れの追跡研究の対象、育て方と環境要因の書き方を修正）' },
   'stool-color-biliary-atresia': { date: '2026-12-01', hash: '09af3c18f4c94b', status: 'reviewed', note: '独立レビューで、便の色の説明（うすい黄色〜クリーム色）、迷ったときの番号の選び方、手術時期の時点と新しい資料、頻度の出典などを直し、再照合済み。#8000の出典を厚生労働省「子どもの症状は♯8000」に差し替え' },
   'sugar-hyperactivity': { date: '2026-12-01', hash: '1dc246be38da46', status: 'legacy', note: '' },
-  'sunscreen-insect-repellent': { date: '2026-12-01', hash: '19195b5f968caf', status: 'legacy', note: '' },
+  'sunscreen-insect-repellent': { date: '2026-12-01', hash: '1ccf0a35209f17', status: 'reviewed', note: '独立レビュー後に修正・再確認（試験の人数、吸収の判定、受診の書き方、AAPの6か月未満、塗り直しの出典、作業の言葉を削除）' },
   'tongue-tie': { date: '2026-12-01', hash: '1840e63825a0f6', status: 'legacy', note: '' },
   'toothbrush-throat-injury': { date: '2026-12-01', hash: '18ef8ff9ceab3c', status: 'reviewed', note: '独立レビューで東京都協議会資料・消費者庁（Vol.629・555・注意喚起）・国民生活センター・東京消防庁・論文と照合。件数の範囲、仕上げ用歯ブラシ、事例の経過、年齢、出典の題を直し、限界を足し、119番と#8000に出典を付け、再照合で確認' },
   'us-citizen-child-money': { date: '2026-12-01', hash: '19841914ea0432', status: 'reviewed', note: 'IRS（Pub 501・i8621・Rev. Proc. 2025-32ほか）、外務省・法務省、国税庁・金融庁で申告義務・PFIC・国籍・こどもNISAを照合。作業の都合の言い回しを読者向けの言い方に直した（中身は変えていない）。言い回しの直しを別の確認役が照合' },
