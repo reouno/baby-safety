@@ -49,7 +49,7 @@ export const factchecks: Record<string, FactCheck> = {
   'english-video-apps': { date: '2026-12-01', hash: '1c5e26ba0c1da8', status: 'legacy', note: '' },
   'falls': { date: '2026-12-01', hash: '0024d42347ede0', status: 'reviewed', note: '東京消防庁の令和7年救急搬送データに合わせて人数・順位・中等症以上の割合を更新し、出典を照合し直した' },
   'family-tax-deductions': { date: '2026-12-01', hash: '0a26de12b088e6', status: 'reviewed', note: '国税庁タックスアンサー・Q&A、総務省、大田区、厚労省資料で扶養・医療費控除・ひとり親控除・住民税非課税・出産給付の見直しを照合' },
-  'febrile-seizure': { date: '2026-12-01', hash: '14b5f328aba13b', status: 'legacy', note: '' },
+  'febrile-seizure': { date: '2026-12-01', hash: '146f54c7e52a52', status: 'reviewed', note: '熱性けいれん診療ガイドライン2023・日本小児科学会Q&A・AAP・コクラン・京大の発表資料・消防庁と福岡県の救急の目安と照合。予防接種、重積の割合、119番の目安、家族歴の数字を直した' },
   'fever': { date: '2026-12-01', hash: '04e754f20ae037', status: 'reviewed', note: '独立レビューで#8000令和6年度概要版・消防庁・福岡県ガイドブック・学会指針・NICE・AAPと照合。#8000を最新版に差し替え、けいれんの区分と言い足しを直し、再照合で確認' },
   'finger-pinching-escalator': { date: '2026-12-01', hash: '04cc99811ecbda', status: 'legacy', note: '' },
   'food-allergy': { date: '2026-12-01', hash: '17909096c145a1', status: 'legacy', note: '' },
@@ -93,6 +93,6 @@ export const factchecks: Record<string, FactCheck> = {
   'vaccine-autism': { date: '2026-12-01', hash: '0cd579eca559eb', status: 'legacy', note: '' },
   'vaccines': { date: '2026-12-01', hash: '1c6b5c45df4def', status: 'reviewed', note: '独立レビューで厚生労働省・JIHSの麻しん速報・MR接種状況・研究班報告と照合。麻しんと接種率を最新に更新し、題・RSの説明・逆向きの結果を直し、再照合で確認' },
   'vitamin-k-d': { date: '2026-12-01', hash: '09c3fe5e430d8c', status: 'legacy', note: '' },
-  'vomiting-diarrhea': { date: '2026-12-01', hash: '17a7fd7ffbe276', status: 'legacy', note: '' },
+  'vomiting-diarrhea': { date: '2026-12-01', hash: '19e76b76ffa904', status: 'reviewed', note: '小児急性胃腸炎診療ガイドライン2017・NICE・厚労省のノロとロタの資料・消費者庁・添付文書・消防庁・栃木県の冊子と照合。回数の基準、119番と受診の区分、ロペラミドの年齢別の理由、乳製品の判定を直した' },
   'water-juice-barley-tea': { date: '2026-12-01', hash: '1580829c8285d8', status: 'legacy', note: '' },
 };
