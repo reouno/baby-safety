@@ -214,7 +214,7 @@ export const fever: Topic = {
       publisher: 'Sullivan JE, Farrar HC ほか. 米国小児科学会（AAP）, Pediatrics 127(3):580-587',
       year: '2011年',
       url: 'https://pure.psu.edu/en/publications/clinical-report-fever-and-antipyretic-use-in-children/',
-      note: '米国小児科学会の臨床報告（clinical report）。DOI 10.1542/peds.2010-3852。出版元のページは開けなかったため、要旨はペンシルベニア州立大学の研究データベースで確認した',
+      note: '米国小児科学会の臨床報告（clinical report）。DOI 10.1542/peds.2010-3852。リンク先はペンシルベニア州立大学の研究データベースの要旨',
     },
     {
       id: 'mhlw8000',
