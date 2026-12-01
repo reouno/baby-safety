@@ -171,7 +171,7 @@ export const honey: Topic = {
     {
       id: 'mhlw_honey',
       kind: 'official',
-      title: 'ハチミツを与えるのは1歳を過ぎてから。',
+      title: 'ハチミツを与えるのは１歳を過ぎてから。',
       publisher: '厚生労働省',
       url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000161461.html',
     },
