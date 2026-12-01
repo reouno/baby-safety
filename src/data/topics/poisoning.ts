@@ -256,7 +256,7 @@ export const poisoning: Topic = {
     {
       id: 'jpic_tel',
       kind: 'organization',
-      title: '中毒110番・電話サービス（一般専用）',
+      title: '中毒１１０番・電話サ－ビス (一般専用)',
       publisher: '日本中毒情報センター',
       url: 'https://www.j-poison-ic.jp/110serviece/service-guide-genelal/',
     },

@@ -66,7 +66,7 @@ export const pacifier: Topic = {
       label: '中耳炎の減少（おしゃぶりの使い方を助言した群）',
       value: '29',
       unit: '%',
-      note: 'フィンランドの試験。おしゃぶりの常用が35%（比較群48%）に減った',
+      note: 'フィンランドの試験。おしゃぶりの常用は助言した群35%、比較群48%',
       sources: ['niemela'],
     },
   ],
@@ -75,7 +75,7 @@ export const pacifier: Topic = {
       id: 'japan',
       heading: '日本の小児科・小児歯科の目安',
       paragraphs: [
-        '小児科と小児歯科の団体の委員が集まる「小児科と小児歯科の保健検討委員会」は、2005年に「おしゃぶりについての考え方」、2006年に「指しゃぶりについての考え方」を出している[jspd_views]。今回確認した範囲では、これより新しい同じ委員会の見解は見つからなかった。',
+        '小児科と小児歯科の団体の委員が集まる「小児科と小児歯科の保健検討委員会」は、2005年に「おしゃぶりについての考え方」、2006年に「指しゃぶりについての考え方」を出している[jspd_views]。',
         'おしゃぶりについては「できるだけ使用しない方がよい」としたうえで、使う場合の注意をまとめている。おしゃぶりの使用は3歳になると急に減るが、奥の乳歯が生えそろう2歳半、さらに3歳過ぎまで使っているとかみ合わせの異常が残ると説明している[jspd_views]。',
         '指しゃぶりは、おなかの中にいるころから見られる自然な行為だ。遊びが広がると減っていき、多くは5歳を過ぎるとほとんどなくなる[jspd_views]。続けると出っ歯や開咬（奥歯をかんでも前歯が閉じない）、交叉咬合（上下の歯のかみ合わせが横にずれる）が起こることがあり、舌の癖や口呼吸、発音のしにくさにつながりやすいとされる[jspd_views]。',
       ],
@@ -104,10 +104,16 @@ export const pacifier: Topic = {
           sources: ['schmid2018'],
         },
         {
-          direction: 'mixed',
-          title: 'やめた後に自然に治るかは、はっきりしない',
-          body: '同じまとめでは、やめた後に開咬が自然に治るかを確かめた質の高い研究はほとんどなかった。米国小児科学会は、永久歯の前歯が生える前にやめれば、かみ合わせは自然に戻ることが多いと説明している。',
+          direction: 'supports',
+          title: 'やめると開咬が自然に治ることが多い（研究は少ない）',
+          body: '同じまとめが取り上げた研究では、しゃぶる癖をやめた30人のうち23人で開咬が自然に治った。ただし、癖のない子でも17人のうち6人で治っていた。米国小児科学会は、永久歯の前歯が生える前にやめれば、かみ合わせは自然に戻ることが多いと説明している。',
           sources: ['schmid2018', 'aap_thumb'],
+        },
+        {
+          direction: 'supports',
+          title: 'おしゃぶりを使う子は開咬が多い（12研究のメタ分析、2026年）',
+          body: '2026年のメタ分析（12研究）では、開咬のある子の割合は、おしゃぶりを使う子で平均47.8%、使わない子で9.1%だった（オッズ比7.39）。交叉咬合も、おしゃぶりを使う子で多かった（23.0%と6.9%）。ただし、根拠の確かさの格付けは示されていない。',
+          sources: ['faryad2026'],
         },
         {
           direction: 'mixed',
@@ -158,8 +164,8 @@ export const pacifier: Topic = {
         {
           text: 'おしゃぶりを使うと中耳炎になりやすい',
           rating: 'supported',
-          body: 'おしゃぶりの常用を減らすよう助言した試験で、急性中耳炎が29%減った[niemela]。常用している子では中耳炎が33%多かったと報告されている[niemela]。試験は1つで、効果の大きさはこの試験の条件での数字だ。',
-          sources: ['niemela'],
+          body: 'おしゃぶりの常用を減らすよう助言した群では、助言しなかった群より急性中耳炎が29%少なかった[niemela]。常用している子では中耳炎が33%多かったと報告されている[niemela]。試験は1つで、効果の大きさはこの試験の条件での数字だ。米国の総説も、米国小児科学会が中耳炎を減らすために生後6か月〜1歳の間にやめていくことを勧めていると紹介している[aafp2025]。',
+          sources: ['niemela', 'aafp2025'],
         },
         {
           text: 'おしゃぶりは鼻呼吸やあごの発達を促す',
@@ -193,7 +199,7 @@ export const pacifier: Topic = {
         '口の中やかみ合わせの変化に気づいたら、小児科や小児歯科で相談する。歯科で装置を使う方法もある[aap_thumb, borrie2015]',
       ],
       paragraphs: [
-        'やめさせる方法を比べた試験のまとめ（6試験・252人）では、口の中に入れる装置と、ほめる・ごほうびなどの心理的な方法に効果が見られたが、研究は古く小さく、根拠の質は低いとされている[borrie2015]。対象は主に2歳半以上の指しゃぶりで、おしゃぶりのやめ方を調べた試験はなかった[borrie2015]。',
+        'やめさせる方法を比べた試験のまとめ（6試験・252人）では、口の中に入れる装置と、ほめる・ごほうびや、指しゃぶりを続けることの影響を説明するなどの心理的な方法に効果が見られたが、研究は古く小さく、根拠の質は低いとされている[borrie2015]。対象は2歳半〜18歳の指しゃぶりで、おしゃぶりのやめ方を調べた試験はなかった[borrie2015]。',
       ],
     },
     {
@@ -202,7 +208,7 @@ export const pacifier: Topic = {
       faqs: [
         {
           q: '寝るときだけおしゃぶりを使っている。2歳を過ぎても、寝るときだけなら大丈夫？',
-          a: '日本の委員会は、1歳を過ぎたら常用をやめ、遅くとも2歳半までにやめることを勧め、2歳半や3歳過ぎまで使っているとかみ合わせの異常が残ると説明している[jspd_views]。寝るときだけなら別に考えてよい、とする記載は今回確認した資料には見当たらなかった。',
+          a: '日本の委員会は、1歳を過ぎたら常用をやめ、遅くとも2歳半までにやめることを勧め、2歳半や3歳過ぎまで使っているとかみ合わせの異常が残ると説明している[jspd_views]。寝るときだけなら別に考えてよい、とする記載は、このページの出典にはない。',
         },
         {
           q: '4〜5歳になっても指しゃぶりが続いている。',
@@ -210,7 +216,7 @@ export const pacifier: Topic = {
         },
         {
           q: 'すでに出っ歯や開咬ぎみになってきた。もう手遅れ？',
-          a: '日本の委員会は、2歳頃までにやめればかみ合わせは改善しやすいとし[jspd_views]、米国小児科学会も、永久歯の前歯が生える前にやめれば自然に戻ることが多いとしている[aap_thumb]。ただ、やめた後に自然に治るかを確かめた質の高い研究は少ないため[schmid2018]、気になるときは小児歯科で相談する。',
+          a: '日本の委員会は、2歳頃までにやめればかみ合わせは改善しやすいとし[jspd_views]、米国小児科学会も、永久歯の前歯が生える前にやめれば自然に戻ることが多いとしている[aap_thumb]。ただ、研究の数は少なく、全体として根拠の質は高くないため[schmid2018]、気になるときは小児歯科で相談する。',
         },
         {
           q: '海外の病院で、寝るときのおしゃぶりをSIDS予防に勧められた。嫌がる子にも使うべき？',
@@ -222,8 +228,8 @@ export const pacifier: Topic = {
       id: 'limits',
       heading: 'この結論の限界',
       paragraphs: [
-        '日本の委員会の見解は2005〜2006年のもので、今回確認した範囲では改訂版は見つからなかった[jspd_views]。中耳炎の試験は、論文の原文ではなく米国家庭医学会誌の要約で確認した[niemela]。おしゃぶりとSIDSの関係を示したメタ分析の原文は今回読めなかったため、数字は載せていない。',
-        '「何歳までなら影響が少ない」という年齢は、観察研究と専門家の意見にもとづく目安だ[jspd_views, schmid2018]。そのため「おおむね」としている。',
+        '日本の委員会の見解は2005〜2006年のものだ[jspd_views]。中耳炎の試験は、米国家庭医学会誌の要約にもとづく[niemela]。おしゃぶりとSIDSの関係の大きさ（何倍か）は、このページでは扱っていない。',
+        '「何歳までなら影響が少ない」という年齢は、観察研究と専門家の意見にもとづく目安だ[jspd_views, schmid2018]。米国の総説は、生後6か月〜1歳の間に、ほめるなどしてやめていくことを勧めており、日本の目安より早い[aafp2025]。そのため「おおむね」としている。',
       ],
     },
   ],
@@ -244,20 +250,19 @@ export const pacifier: Topic = {
       publisher: 'Moon RY, Carlin RF, Hand I; 米国小児科学会. Pediatrics 150(1):e2022057990',
       year: '2022年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/35726558/',
-      note: '要旨のみ確認',
     },
     {
       id: 'aap_safesleep',
-      kind: 'guideline',
-      title: 'A Parent’s Guide to Safe Sleep',
+      kind: 'organization',
+      title: 'How to Keep Your Sleeping Baby Safe: AAP Policy Explained',
       publisher: '米国小児科学会（HealthyChildren.org）',
       year: '2026年9月更新',
       url: 'https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx',
     },
     {
       id: 'aap_thumb',
-      kind: 'guideline',
-      title: 'Pacifiers and Thumb Sucking',
+      kind: 'organization',
+      title: 'Baby Pacifiers & Thumb Sucking: What Parents Need to Know',
       publisher: '米国小児科学会（HealthyChildren.org）',
       year: '2026年1月更新',
       url: 'https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Pacifiers-and-Thumb-Sucking.aspx',
@@ -265,7 +270,7 @@ export const pacifier: Topic = {
     {
       id: 'cfa_sids',
       kind: 'official',
-      title: '乳幼児突然死症候群（SIDS）について',
+      title: '赤ちゃんが安全に眠れるように ～1歳未満の赤ちゃんを育てるみなさまへ～',
       publisher: 'こども家庭庁',
       url: 'https://www.cfa.go.jp/policies/boshihoken/kenkou/sids',
     },
@@ -289,20 +294,20 @@ export const pacifier: Topic = {
     {
       id: 'cochrane_bf',
       kind: 'research',
-      title: 'おしゃぶりの使用と母乳育児の期間（コクラン・レビュー CD007202）',
-      publisher: 'Jaafar SH, Ho JJ, Jahanfar S, Angolkar M. Cochrane Database of Systematic Reviews 2016, Issue 8',
+      title: 'Effect of restricted pacifier use in breastfeeding term infants for increasing duration of breastfeeding',
+      publisher: 'Jaafar SH, Ho JJ, Jahanfar S, Angolkar M. Cochrane Database of Systematic Reviews 2016, Issue 8: CD007202',
       year: '2016年',
-      url: 'https://www.cochrane.org/evidence/CD007202_effect-restricted-pacifier-use-duration-breastfeeding-full-term-infants',
-      note: 'コクランの平易な要約ページで確認',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8520760',
+      note: 'コクラン・レビュー',
     },
     {
       id: 'niemela',
       kind: 'research',
-      title: 'Pacifier as a risk factor for acute otitis media: a randomized, controlled trial of parental counseling（Niemelä M, et al. Pediatrics 106:483–488, 2000 の要約）',
-      publisher: '米国家庭医学会誌（American Family Physician）Tips from Other Journals',
+      title: 'Counseling Parents About Pacifier Use in Infants',
+      publisher: '米国家庭医学会誌（American Family Physician）63(5):947–948',
       year: '2001年',
       url: 'https://www.aafp.org/afp/2001/0301/p947a',
-      note: 'フィンランドの14の乳児健診施設、484人。原文は未確認',
+      note: 'Niemelä M, et al. Pacifier as a risk factor for acute otitis media: a randomized, controlled trial of parental counseling. Pediatrics 2000;106:483–488 の要約。フィンランドの14の乳児健診施設、484人',
     },
     {
       id: 'borrie2015',
@@ -310,9 +315,18 @@ export const pacifier: Topic = {
       title: 'Interventions for the cessation of non-nutritive sucking habits in children',
       publisher: 'Borrie FRP, Bearn DR, Innes NPT, Iheozor-Ejiofor Z. Cochrane Database of Systematic Reviews 2015, Issue 3',
       year: '2015年',
-      url: 'https://www.cochrane.org/evidence/CD008694_interventions-stopping-dummy-or-finger-or-thumb-sucking-children',
-      note: 'コクランの平易な要約ページで確認',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8482062',
+      note: 'コクラン・レビュー',
+    },
+    {
+      id: 'faryad2026',
+      kind: 'research',
+      title: 'The Role of Digit- and Pacifier-Sucking Habits on Malocclusion Development in Children: Anterior Open Bite and Posterior Crossbite—A Systematic Review & Meta-Analysis',
+      publisher: 'Faryad A, Muwaquet Rodriguez S, Hijazi Alsadi T. Dentistry Journal 14(1):55',
+      year: '2026年',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12839743/',
+      note: '12研究のメタ分析',
     },
   ],
-  checked: '2026-11-30',
+  checked: '2026-12-01',
 };
