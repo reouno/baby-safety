@@ -10,7 +10,7 @@ export const vaccineAutism: Topic = {
     '「ワクチンで自閉症になる」という説を、研究から確かめた。もとになった1998年の論文（12人）は2010年に撤回され、デンマークの65万人の研究や125万人超をまとめた分析でも関連は見られていない。日本でMMRワクチンが中止されたのは、自閉症ではなく無菌性髄膜炎のためだ。',
   summary: 'ワクチンで自閉症になるという説は、もとの論文が撤回され、数十万〜百万人規模の研究でも関連は見られていない。',
   verdict:
-    'MMRワクチン（麻しん・おたふくかぜ・風しん）が自閉症に関係するとした1998年の論文は12人の子どもの報告で、2010年に掲載誌が全面撤回した[wakefield, lancet2010]。その後、デンマークの65万人の研究[hviid2019]や、125万人超をまとめた分析[taylor2014]で、**ワクチンと自閉症の関連は見られていない**。水銀を含む保存剤やアルミニウムについても同じだ[taylor2014, andersson2025]。日本ではMMRをやめた後も、自閉症の診断は増え続けた[honda2005]。',
+    'MMRワクチン（麻しん・おたふくかぜ・風しん）と自閉症の関係を示唆した1998年の論文は、比較する群のない12人の子どもの報告で、症状が出たきっかけをMMRと結びつけたのは12人中8人の親の話だった。この論文は2010年に掲載誌が全面撤回した[wakefield, lancet2010]。その後、デンマークの65万人の研究[hviid2019]や、125万人超をまとめた分析[taylor2014]で、**ワクチンと自閉症の関連は見られていない**。水銀を含む保存剤やアルミニウムについても同じだ[taylor2014, andersson2025]。日本ではMMRをやめた後も、自閉症の診断は増え続けた[honda2005]。',
   confidence: 'clear',
   keywords: [
     'ワクチン 自閉症',
@@ -36,8 +36,8 @@ export const vaccineAutism: Topic = {
   ],
   actions: [
     '予防接種は予定どおり受ける。自閉症を心配して遅らせたり減らしたりする根拠はない[hviid2019, taylor2014]',
-    '心配があれば、かかりつけの小児科で相談する。同時接種にするか日を分けるかも相談できる[nakano2017]',
-    '接種のあと高い熱や気になる様子があれば受診する。迷うときは#8000、急ぐときは119',
+    '心配があれば、かかりつけの小児科で相談する。日本小児科学会は、複数のワクチンを同時に接種しても、それぞれの副反応が増えることはないとしている[nakano2017]',
+    '接種のあとに気になる様子があり、受診するか迷うときは#8000に相談し[mhlw8000]、緊急性が高いと感じたら迷わず119番する[mhlw119]',
     '発達で気になることは、健診や保健センターで相談する（「健診と発達の目安」「発達障害の原因は育て方？」も参照）',
   ],
   stats: [
@@ -81,7 +81,7 @@ export const vaccineAutism: Topic = {
       { label: '5研究のまとめ（2014年）', value: 125.6, display: '125.6万人' },
     ],
     caption:
-      '1998年の論文以外は、いずれもワクチンと自閉症の関連を見いだしていない。2014年のまとめは5つのコホート研究の合計で、2002年のデンマークの研究などを含む。',
+      '1998年の論文は比較する群のない12人の報告。ほかの研究はいずれもワクチンと自閉症の関連を見いだしていない。2014年のまとめの人数は5つのコホート研究の合計。',
     sources: ['wakefield', 'madsen2002', 'hviid2019', 'andersson2025', 'taylor2014'],
   },
   sections: [
@@ -109,19 +109,19 @@ export const vaccineAutism: Topic = {
         {
           direction: 'supports',
           title: 'MMR：2002年の研究でも差なし（デンマーク、53.7万人）',
-          body: '1991〜1998年生まれの子で、接種した子の自閉症のなりやすさは0.92倍（95%信頼区間0.68〜1.24）だった。接種した年齢や、接種からの期間とも関係がなかった。',
+          body: '1991〜1998年生まれの子で、接種した子のなりやすさは、自閉性障害が0.92倍（95%信頼区間0.68〜1.24）、その他の自閉スペクトラム症が0.83倍（0.65〜1.07）で、どちらも差はなかった。接種した年齢や、接種からの期間とも関係がなかった。',
           sources: ['madsen2002'],
         },
         {
           direction: 'supports',
           title: '研究のまとめ：ワクチン・MMR・水銀のいずれも関連なし',
-          body: '5つのコホート研究（125万人超）と5つの症例対照研究（約9,900人）をまとめた分析だ。ワクチン全体と自閉症のオッズ比は0.99、MMRは0.84、チメロサール（水銀を含む保存剤）は1.00で、どれも関連は見られなかった。',
+          body: '5つのコホート研究（125万人超）と5つの症例対照研究（約9,900人）をまとめた分析だ。コホート研究では、ワクチン全体と自閉症のオッズ比は0.99、MMRは0.84、チメロサール（水銀を含む保存剤）は1.00で、どれも関連は見られなかった。症例対照研究をまとめた値（0.90と0.85）でも、自閉症は増えていなかった。',
           sources: ['taylor2014'],
         },
         {
           direction: 'supports',
           title: '日本（横浜市）：MMRをやめても自閉症は増え続けた',
-          body: '横浜市港北区で1988〜1996年に生まれた子を7歳まで調べた研究だ。MMRの接種は1993年以降ゼロになったが、自閉症の累積の発生は増え続け、1993年生まれから特に大きく増えた。著者は、MMRは自閉症の主な原因とは考えにくいとしている。',
+          body: '横浜市港北区で1988〜1996年に生まれた子を7歳まで調べた研究だ。横浜市のMMRの接種率は1988〜1992年生まれで下がり、1993年以降は1回も接種されなかった。それでも7歳までの自閉症の累積の発生は1988〜1996年生まれで増え続け、1993年生まれから特に大きく増えた。著者は、MMRは自閉症の主な原因とは考えにくいとしている。',
           sources: ['honda2005'],
         },
         {
@@ -139,7 +139,7 @@ export const vaccineAutism: Topic = {
         {
           direction: 'against',
           title: '改訂された米国CDCのページが挙げる点',
-          body: '2025年11月に改訂されたCDCのページは、B型肝炎ワクチンについて親の回答をもとに自閉症が約3倍とした2010年の横断研究や、上のデンマークの研究の補足表でアスペルガー症候群に限ると増加が見られたことを挙げている。ただし同じページで、B型肝炎の研究は米国の機関（AHRQ）が根拠不十分と判断したとも書いている。デンマークの研究の主な結果では、自閉スペクトラム症全体は増えていない。',
+          body: '2025年11月に改訂されたCDCのページは、生後1か月以内にB型肝炎ワクチンを受けた子で、親が自閉症と報告するリスクが約3倍だったとする横断研究を挙げている。また、上のアルミニウムの研究（122.4万人）の補足図で、2007〜2018年生まれに限ると、アスペルガー症候群が1mgあたり1.67倍だったことも挙げている。ただし同じページで、B型肝炎の研究について米国の機関（AHRQ）は関連の根拠が不十分と判断したとも書いている。アルミニウムの論文の主な解析では、アスペルガー症候群は1.13倍（95%信頼区間0.89〜1.44）で差はなく、自閉スペクトラム症全体も増えていない。',
           sources: ['cdc_autism', 'andersson2025'],
         },
       ],
@@ -148,9 +148,9 @@ export const vaccineAutism: Topic = {
       id: 'japan-mmr',
       heading: '日本でMMRをやめた理由',
       paragraphs: [
-        '日本では1989年4月から、麻しんの定期接種の希望者にMMRワクチンが使われた[mhlw_mumps2026]。ところが接種後の**無菌性髄膜炎**（ウイルスによる髄膜の炎症）が想定より多く、1989年4月〜1990年10月の集計では約1,200人に1人だった[mhlw_mumps2026]。そのため1993年にMMRの接種は見合わされた[mhlw_mumps2026]。',
-        '問題になったのは、おたふくかぜの成分による無菌性髄膜炎だ[niid_mumps]。当時の統一株MMRのおたふくかぜ成分は占部AM9株だった[niid_mumps]。**自閉症とは別の問題**で、MMRをやめた後も自閉症の診断は増え続けた[honda2005]。',
-        'その後、麻しんと風しんはMRワクチンで定期接種になっている。おたふくかぜワクチンは定期接種ではなく、国が定期接種にするかを検討している。2026年5月には、別の株を使った新しいMMRワクチンが承認された[mhlw_mumps2026]。予防接種の予定は「予防接種と感染症」で扱っている。',
+        '日本では1989年4月から、麻しんの定期接種の希望者にMMRワクチンが使われた[mhlw_mumps2026]。ところが接種後の**無菌性髄膜炎**（ウイルスによる髄膜の炎症）が多く、1989年4月〜1990年10月の集計では約1,200人に1人だった[mhlw_mumps2026]。そのため1993年にMMRの接種は見合わされた[mhlw_mumps2026]。',
+        '問題になったのは、おたふくかぜの成分による無菌性髄膜炎だ[niid_mumps]。最初の統一株MMRのおたふくかぜ成分は占部AM9株（Urabe-AM9株）だった[niid_mumps]。その後、各社が独自の株を使うMMRに替えたが、北里（Hoshino-L32株）と武田（Torii株）のMMRでも、無菌性髄膜炎の頻度に大きな改善はなかった[niid_mumps]。無菌性髄膜炎は、ほかの成分と混ぜたためではなく、おたふくかぜワクチンそのものによって起こることが確かめられている[niid_mumps]。**自閉症とは別の問題**で、MMRをやめた後も自閉症の診断は増え続けた[honda2005]。',
+        'いま麻しんと風しんは、MRワクチンの定期接種として、1歳の1年間と小学校入学前の1年間の2回受ける[mhlw_mr_vaccine]。おたふくかぜワクチンは定期接種ではなく、国が定期接種にするかを検討している[mhlw_mumps2026]。2026年5月には、新しいMMRワクチンが承認された[mhlw_mumps2026]。予防接種の予定は「予防接種と感染症」で扱っている。',
       ],
     },
     {
@@ -166,19 +166,19 @@ export const vaccineAutism: Topic = {
         {
           text: 'ワクチンに入っている水銀（チメロサール）が自閉症の原因',
           rating: 'contradicted',
-          body: 'まとめの分析で、チメロサールと自閉症のオッズ比は1.00だった[taylor2014]。米国では2001年までに、インフルエンザを除く子どもの定期接種ワクチンから除くか減らしたが、その後も自閉症の診断は増え続けた[cdc_thimerosal]。厚生労働省の資料も、最近の疫学研究では発達障害との関連は示されていないとしている[mhlw_thimerosal]。',
+          body: 'まとめの分析で、コホート研究のチメロサールと自閉症のオッズ比は1.00だった[taylor2014]。米国では2001年までに、インフルエンザを除く子どもの定期接種ワクチンから除くか減らしたが、その後も自閉症の診断は増え続けた[cdc_thimerosal]。厚生労働省の資料も、最近の疫学研究では発達障害との関連は示されていないとしている[mhlw_thimerosal]。',
           sources: ['taylor2014', 'cdc_thimerosal', 'mhlw_thimerosal'],
         },
         {
           text: 'ワクチンのアルミニウムが脳にたまって自閉症を増やす',
           rating: 'unsupported',
-          body: '122.4万人の研究で、2歳までのアルミニウムの量が多い子ほど自閉スペクトラム症が多い、という結果は見られなかった[andersson2025]。補足表の一部の分類で増加があったと指摘する意見もあるが[cdc_autism]、主な結果は変わっていない[andersson2025]。',
+          body: '122.4万人の研究で、2歳までのアルミニウムの量が多い子ほど自閉スペクトラム症が多い、という結果は見られなかった[andersson2025]。改訂されたCDCのページは、この研究の補足の解析の一部（2007〜2018年生まれのアスペルガー症候群）で増加があったと指摘しているが[cdc_autism]、論文の主な解析では、アスペルガー症候群も1.13倍（95%信頼区間0.89〜1.44）で差はなかった[andersson2025]。',
           sources: ['andersson2025', 'cdc_autism'],
         },
         {
           text: '一度にたくさん打つ（同時接種）と免疫に負担がかかり、自閉症になる',
           rating: 'unsupported',
-          body: 'ワクチンで受けた抗原の合計は、自閉症の子とそうでない子で同じだった[cdc_studies]。日本小児科学会は、同時接種でそれぞれのワクチンの副反応が増えることはないとしている。一方で、同時に打つ本数が多いほど発熱が増える傾向を示した日本の研究もある[nakano2017]。心配なら日を分けることも相談できる。',
+          body: 'ワクチンで受けた抗原の合計は、自閉症の子とそうでない子で同じだった[cdc_studies]。日本小児科学会は、複数のワクチンを同時に接種しても、それぞれの副反応が増えることはないとしている[nakano2017]。一方で、同時に打つ本数が多いほど発熱が増える傾向を示した日本の研究もある[nakano2017]。',
           sources: ['cdc_studies', 'nakano2017'],
         },
         {
@@ -189,8 +189,8 @@ export const vaccineAutism: Topic = {
         },
         {
           text: 'アメリカのCDCも、ワクチンで自閉症になることを認めた',
-          rating: 'partly',
-          body: '2025年11月にCDCのページが改訂され、「ワクチンは自閉症を起こさない」は根拠にもとづく主張ではない、と書かれたのは事実だ[cdc_autism]。ただしページの書き方は「研究は可能性を否定できていない」というもので、同じページでもMMRについては関連がないとする評価を紹介している[cdc_autism]。米国小児科学会など約45団体は、25年以上の研究で関連は一貫して見つかっていないとして、この改訂に反対する声明を出した[joint2025]。',
+          rating: 'unsupported',
+          body: '2025年11月にCDCのページが改訂され、「ワクチンは自閉症を起こさない」は根拠にもとづく主張ではない、と書かれたのは事実だ[cdc_autism]。ただしページの書き方は「研究は可能性を否定できていない」というもので、同じページでもMMRについては関連がないとする評価を紹介している[cdc_autism]。米国小児科学会など46団体は、25年以上の研究で関連は一貫して見つかっていないとして、この改訂に反対する声明を出した[joint2025]。',
           sources: ['cdc_autism', 'joint2025'],
         },
       ],
@@ -209,7 +209,7 @@ export const vaccineAutism: Topic = {
         },
         {
           q: '海外でMMRを受けた（受ける予定）。日本で中止されたワクチンだけど大丈夫？',
-          a: '日本でMMRが見合わされたのは、当時のワクチンのおたふくかぜの成分（占部AM9株）による無菌性髄膜炎が理由で、自閉症ではない[niid_mumps, mhlw_mumps2026]。自閉症との関係は、海外でMMRを受けた数十万人規模の研究で調べられていて、関連は見られていない[madsen2002, hviid2019]。',
+          a: '日本でMMRが見合わされたのは、おたふくかぜワクチンの成分による無菌性髄膜炎が理由で、自閉症ではない[niid_mumps, mhlw_mumps2026]。自閉症との関係は、海外でMMRを受けた数十万人規模の研究で調べられていて、関連は見られていない[madsen2002, hviid2019]。',
         },
       ],
     },
@@ -218,7 +218,7 @@ export const vaccineAutism: Topic = {
       heading: 'この結論の限界',
       paragraphs: [
         '研究で「影響がまったくない」ことを証明することはできない。ただ、65.7万人の研究では、信頼区間の上限が1.02だった[hviid2019]。接種で自閉症が大きく増えるのであれば、この規模の研究で見つかるはずだ。',
-        '横浜市の研究は要旨のみを確認し、年ごとの具体的な数字は確認していない[honda2005]。2014年のまとめと2002年の研究は要旨で、ランセットの撤回告知は出版社のサイトが開けなかったため転載された本文で確認した。日本で、ワクチンと自閉症の関係を数十万人規模で調べた研究は今回見つけられなかった。',
+        '日本の研究は横浜市の1つの区の調査で、生まれ年ごとの自閉症の発生と市のMMRの接種率の変化を並べて見たものだ。接種した子としなかった子を比べたものではなく、デンマークの研究のように国の登録データで数十万人を追ったものでもない[honda2005]。',
       ],
     },
   ],
@@ -230,7 +230,6 @@ export const vaccineAutism: Topic = {
       publisher: 'Wakefield AJ, et al. Lancet 351:637–641',
       year: '1998年（2004年に解釈の撤回、2010年に全面撤回）',
       url: 'https://pubmed.ncbi.nlm.nih.gov/9500320/',
-      note: '要旨（12人、うち11人が男児）と撤回の記録はEurope PMCの書誌情報で確認',
     },
     {
       id: 'lancet2010',
@@ -239,7 +238,6 @@ export const vaccineAutism: Topic = {
       publisher: 'The Editors of The Lancet. Lancet 375:445',
       year: '2010年',
       url: 'https://doi.org/10.1016/S0140-6736(10)60175-4',
-      note: '出版社のサイトは開けず、告知の本文は転載されたPDFで確認',
     },
     {
       id: 'madsen2002',
@@ -248,7 +246,6 @@ export const vaccineAutism: Topic = {
       publisher: 'Madsen KM, et al. New England Journal of Medicine 347:1477–1482',
       year: '2002年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/12421889/',
-      note: '要旨で確認',
     },
     {
       id: 'hviid2019',
@@ -257,7 +254,6 @@ export const vaccineAutism: Topic = {
       publisher: 'Hviid A, et al. Annals of Internal Medicine 170(8):513–520',
       year: '2019年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/30831578/',
-      note: '要旨で確認',
     },
     {
       id: 'taylor2014',
@@ -266,7 +262,6 @@ export const vaccineAutism: Topic = {
       publisher: 'Taylor LE, Swerdfeger AL, Eslick GD. Vaccine 32(29):3623–3629',
       year: '2014年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/24814559/',
-      note: '要旨をEurope PMCで確認',
     },
     {
       id: 'honda2005',
@@ -275,16 +270,15 @@ export const vaccineAutism: Topic = {
       publisher: 'Honda H, Shimizu Y, Rutter M. Journal of Child Psychology and Psychiatry 46(6):572–579',
       year: '2005年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/15877763/',
-      note: '要旨のみ確認。横浜市港北区の1988〜1996年生まれが対象',
+      note: '横浜市港北区の1988〜1996年生まれが対象',
     },
     {
       id: 'andersson2025',
       kind: 'research',
       title: 'Aluminum-Adsorbed Vaccines and Chronic Diseases in Childhood: A Nationwide Cohort Study',
-      publisher: 'Andersson NW, Svalgaard IB, Hoffmann SS, Hviid A. Annals of Internal Medicine 178(10)',
+      publisher: 'Andersson NW, Svalgaard IB, Hoffmann SS, Hviid A. Annals of Internal Medicine 178(10):1369–1377',
       year: '2025年',
-      url: 'https://www.med.upenn.edu/cstr/assets/user-content/Fall%202025/Aluminum-Adsorbed%20Vaccines%20and%20Chronic%20Diseases%20in%20Childhood.pdf',
-      note: 'ペンシルベニア大学のサイトに掲載された論文PDFで確認（doi:10.7326/ANNALS-25-00997）',
+      url: 'https://doi.org/10.7326/ANNALS-25-00997',
     },
     {
       id: 'cdc_studies',
@@ -311,12 +305,12 @@ export const vaccineAutism: Topic = {
     },
     {
       id: 'nakano2017',
-      kind: 'guideline',
-      title: '同時接種と接種間隔について（予防接種基本方針部会 ヒアリング資料）',
-      publisher: '中野貴司（川崎医科大学）、厚生科学審議会 予防接種・ワクチン分科会 予防接種基本方針部会',
-      year: '2017年',
+      kind: 'official',
+      title: '「同時接種・接種間隔」について',
+      publisher: '中野貴司（川崎医科大学小児科）、第18回 厚生科学審議会 予防接種・ワクチン分科会 予防接種基本方針部会 参考資料4',
+      year: '2017年4月27日',
       url: 'https://www.mhlw.go.jp/content/10906000/000588386.pdf',
-      note: '日本小児科学会の「予防接種の同時接種に対する考え方」と国内の研究を紹介',
+      note: '日本小児科学会の同時接種の考え方と、同時接種後の発熱を調べた国内の研究を紹介',
     },
     {
       id: 'niid_mumps',
@@ -345,12 +339,33 @@ export const vaccineAutism: Topic = {
     },
     {
       id: 'joint2025',
-      kind: 'guideline',
+      kind: 'organization',
       title: 'Statement from Leading Medical, Health and Patient Advocacy Groups on CDC Autism Website Changes',
-      publisher: '米国小児科学会・米国医師会など約45団体の共同声明（米国内科学会掲載）',
+      publisher: '米国小児科学会・米国医師会など46団体の共同声明（米国内科学会掲載）',
       year: '2025年',
       url: 'https://www.acponline.org/sites/default/files/acp-policy-library/statements/joint_statement_on_cdc_website_changes_vaccines_autism_2025.pdf',
     },
+    {
+      id: 'mhlw_mr_vaccine',
+      kind: 'official',
+      title: 'MRワクチン',
+      publisher: '厚生労働省',
+      url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/mr',
+    },
+    {
+      id: 'mhlw8000',
+      kind: 'official',
+      title: '子どもの症状は♯8000',
+      publisher: '厚生労働省',
+      url: 'https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html',
+    },
+    {
+      id: 'mhlw119',
+      kind: 'official',
+      title: 'こんな時は迷わず119へ',
+      publisher: '厚生労働省',
+      url: 'https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html',
+    },
   ],
-  checked: '2026-11-30',
+  checked: '2026-12-01',
 };
