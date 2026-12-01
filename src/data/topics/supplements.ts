@@ -332,7 +332,7 @@ export const supplements: Topic = {
       year: '2024年',
       url: 'https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm',
     },
-    { id: 'mhlw8000', kind: 'official', title: '子ども医療電話相談事業（#8000）について', publisher: '厚生労働省', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html' },
+    { id: 'mhlw8000', kind: 'official', title: '子どもの症状は♯8000', publisher: '厚生労働省', url: 'https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html' },
   ],
   checked: '2026-11-30',
 };

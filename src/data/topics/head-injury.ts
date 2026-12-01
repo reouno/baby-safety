@@ -309,9 +309,9 @@ export const headInjury: Topic = {
     {
       id: 'mhlw8000',
       kind: 'official',
-      title: '子ども医療電話相談事業（#8000）について',
+      title: '子どもの症状は♯8000',
       publisher: '厚生労働省',
-      url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html',
+      url: 'https://kakarikata.mhlw.go.jp/kakaritsuke/8000.html',
     },
     {
       id: 'mhlw8000r6',
