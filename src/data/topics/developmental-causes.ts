@@ -56,7 +56,7 @@ export const developmentalCauses: Topic = {
       label: '5歳児の自閉スペクトラム症（弘前市の推計）',
       value: '3.22',
       unit: '%',
-      note: '2013〜2016年の全数調査をもとにした推計',
+      note: '2013〜2016年の5歳児健診をもとに、健診に参加しなかった子を補正した推計。参加した子だけの割合は1.73%',
       sources: ['hirosaki2020'],
     },
     {
@@ -70,7 +70,7 @@ export const developmentalCauses: Topic = {
       label: '医師から発達障害と診断された人（全国推計）',
       value: '87.2',
       unit: '万人',
-      note: '2022年。2016年は48.1万人。全年齢',
+      note: '2022年、在宅の人の推計。2016年は48.1万人。全年齢',
       sources: ['mhlw_seikatsu'],
     },
   ],
@@ -93,7 +93,7 @@ export const developmentalCauses: Topic = {
       heading: '原因について分かっていること',
       paragraphs: [
         '政府広報は、発達障害は脳の働きの違いによるもので、「親のしつけに問題がある」というものではないと説明している[govonline]。国立精神・神経医療研究センターの資料も、育児の失敗が原因ではないとしている[ncnp_guide]。',
-        '原因はまだすべて分かってはいないが、**遺伝の影響が大きい**ことは多くの研究で一致している[tick2016, sandin2017, faraone2019]。遺伝の影響が大きいことは、親が何かをしたせいだという意味ではない。一つの遺伝子で決まるのではなく、生まれる前後の要因も一部関わると考えられている[faraone2019, niehs2019]。',
+        '原因はまだすべて分かってはいないが、**遺伝の影響が大きい**ことは多くの研究で一致している[tick2016, sandin2017, faraone2019]。遺伝の影響が大きいことは、親が何かをしたせいだという意味ではない。双子の研究で遺伝の影響が100%にならないことから、環境の要因も関わっているとされる[faraone2019]。妊娠中の発熱など生まれる前後の要因が関連するかもしれないとされ、遺伝とどう組み合わさるかが調べられている[niehs2019]。',
       ],
       findings: [
         {
@@ -111,7 +111,7 @@ export const developmentalCauses: Topic = {
         {
           direction: 'supports',
           title: 'ADHD：遺伝の影響は平均74%（37の双子研究）',
-          body: 'ADHDや不注意・多動の傾向を調べた37の双子研究で、遺伝の影響の平均は74%だった。著者は、環境の要因が関わる余地も残るとしている。',
+          body: 'ADHDや不注意・多動の傾向を調べた37の双子研究で、遺伝の影響の平均は74%だった。遺伝の影響が100%に届かないことから、著者は環境の要因も関わっているはずだとしている。',
           sources: ['faraone2019'],
         },
         {
@@ -129,7 +129,7 @@ export const developmentalCauses: Topic = {
         {
           direction: 'mixed',
           title: '妊娠中の発熱・糖尿病・大気汚染などは「関連があるかもしれない」段階',
-          body: '米国の国立環境健康科学研究所は、妊娠中の発熱、母親の糖尿病や肥満、幼いころの大気汚染などが自閉スペクトラム症と関連するかもしれないとしている。妊娠初期に葉酸を推奨量とった場合はリスクが低かったとも紹介している。いずれも原因と確かめられたものではない。',
+          body: '米国の国立環境健康科学研究所は、妊娠中の発熱、母親の糖尿病や肥満、幼いころの大気汚染などが自閉スペクトラム症と関連するかもしれないとしている。妊娠1か月目に葉酸を毎日の推奨量とっていた場合はリスクが低かったとも紹介している。いずれも原因と確かめられたものではない。',
           sources: ['niehs2019'],
         },
       ],
@@ -153,7 +153,7 @@ export const developmentalCauses: Topic = {
         {
           text: '砂糖や食品添加物が発達障害（ADHD）の原因',
           rating: 'unsupported',
-          body: '16報告のまとめで、砂糖は子どもの行動や認知に影響しないとされた（小さな影響や一部の子への影響は否定できない）[wolraich1995]。合成着色料などの混合物で一部の子の活動性や注意に小さな影響が出たとする英国の研究について、欧州食品安全機関は結果が一貫せず臨床的な意味も不明としている[efsa2008]。どちらも発達障害の原因とは示されていない。砂糖については「砂糖で子どもは興奮する？」で扱っている。',
+          body: '16報告のまとめで、砂糖は子どもの行動や認知に影響しないとされた（小さな影響や一部の子への影響は否定できない）[wolraich1995]。合成着色料などの混合物で一部の子の活動性や注意に小さな影響が出たとする英国の研究について、欧州食品安全機関は結果が一貫せず臨床的な意味も不明としている[efsa2008]。どちらも発達障害の原因とは示されていない。砂糖については「砂糖で子どもは興奮する？」で、添加物全体の安全性については「食品添加物・市販のベビーフード・「経皮毒」は危ない？」で扱っている。',
           sources: ['wolraich1995', 'efsa2008'],
         },
         {
@@ -165,26 +165,26 @@ export const developmentalCauses: Topic = {
         {
           text: 'ワクチンで自閉症になる',
           rating: 'contradicted',
-          body: '米国の国立環境健康科学研究所は、チメロサール（水銀を含む保存剤）を含め、ワクチンと自閉症の関連は見つかっていないとしている[niehs2019]。研究の詳細は「ワクチンと自閉症」でまとめている。',
-          sources: ['niehs2019'],
+          body: '米国の国立環境健康科学研究所は、チメロサール（水銀を含む保存剤）を含め、ワクチンと自閉症の関連は見つかっていないとしている[niehs2019]。デンマークの65.7万人の研究では、MMRワクチン（麻しん・おたふくかぜ・風しん）を接種した子の自閉症のなりやすさは、しなかった子の0.93倍（95%信頼区間0.85〜1.02）で、差はなかった[hviid2019]。同じデンマークの122.4万人の研究でも、2歳までにワクチンで受けたアルミニウムの量が多い子ほど自閉スペクトラム症やADHDが多い、という結果は見られなかった[andersson2025]。2025年に米国CDCのページが改訂され、「ワクチンは自閉症を起こさない」は根拠にもとづく主張ではないと書かれたが[cdc_autism]、米国小児科学会など46団体は、25年以上の研究でワクチンと自閉症の関連は見つかっていないとして、改訂に反対する声明を出した[joint2025]。研究の詳細は「ワクチンと自閉症」でまとめている。',
+          sources: ['niehs2019', 'hviid2019', 'andersson2025', 'cdc_autism', 'joint2025'],
         },
         {
           text: '帝王切開で生まれると発達障害になりやすい',
           rating: 'unsupported',
-          body: 'スウェーデンの約270万人の研究で、帝王切開の子は全体では自閉スペクトラム症が約2割多く見えた。しかし同じ母親から生まれたきょうだいどうしで比べると差はなくなり、家族に共通する要因で説明できると考えられている[curran2015]。',
+          body: 'スウェーデンの約270万人の研究で、帝王切開の子は全体では自閉スペクトラム症が、予定の帝王切開で約2割（ハザード比1.21）、緊急の帝王切開で約1.5割（同1.15）多く見えた。しかし同じ母親から生まれたきょうだいどうしで比べると、どちらも差はなくなり（オッズ比0.89と0.97）、家族に共通する要因で説明できると考えられている[curran2015]。',
           sources: ['curran2015'],
         },
         {
           text: '母乳で育てないと発達障害（多動）になる',
           rating: 'unsupported',
-          body: '米国の研究で、家庭どうしを比べると母乳の子のほうが多動の傾向の点数が低かったものの、同じ家庭のきょうだいで比べると差ははっきりしなかった[colen2014]。ここで調べたのは母親が答えた多動の傾向で、ADHDの診断ではない。母乳とミルクの違いは「母乳とミルク」で扱っている。',
+          body: '米国の研究で、家庭どうしを比べると母乳の子のほうが多動の傾向の点数が低かったものの、同じ家庭のきょうだいで比べると、差は統計的にはっきりしなくなった（差の大きさの推定は家庭どうしの比較と近いが、推定の幅が広い）[colen2014]。ここで調べたのは母親が答えた多動の傾向で、ADHDの診断ではない。母乳とミルクの違いは「母乳とミルク」で扱っている。',
           sources: ['colen2014'],
         },
         {
           text: '妊娠中に解熱鎮痛薬（アセトアミノフェン）を飲むと自閉症やADHDになる',
           rating: 'unsupported',
-          body: 'スウェーデンの約248万人の研究で、全体ではわずかな関連（自閉スペクトラム症1.05倍、ADHD1.07倍）が見られたが、きょうだいどうしで比べると自閉スペクトラム症0.98倍、ADHD0.98倍で差はなくなった[ahlqvist2024]。妊娠中の薬は自己判断でやめたり増やしたりせず、医師や薬剤師に相談する。',
-          sources: ['ahlqvist2024'],
+          body: 'スウェーデンの約248万人の研究で、全体ではわずかな関連（自閉スペクトラム症1.05倍、ADHD1.07倍）が見られたが、きょうだいどうしで比べると自閉スペクトラム症0.98倍、ADHD0.98倍で差はなくなった[ahlqvist2024]。2025年9月、米国FDAはアセトアミノフェンの添付文書を改訂する手続きを始めたが、同じ発表で、因果関係は確かめられておらず、逆の結果を示す研究もあるとしている[fda2025]。欧州医薬品庁は、妊娠中に飲むと子どもが自閉症になるという根拠は見つかっていないとし、必要なときは効く範囲で最も少ない量を、できるだけ短い期間、少ない回数で使うよう勧めている[ema2025]。妊娠中の薬は自己判断でやめたり増やしたりせず、医師や薬剤師に相談する。',
+          sources: ['ahlqvist2024', 'fda2025', 'ema2025'],
         },
       ],
     },
@@ -192,8 +192,8 @@ export const developmentalCauses: Topic = {
       id: 'increase',
       heading: '「発達障害が増えている」のはなぜ？',
       paragraphs: [
-        '医師から発達障害と診断された人は、全国の推計で2016年の48.1万人から2022年の87.2万人に増えた（本人や家族の回答による推計、全年齢）[mhlw_seikatsu]。',
-        'ただし、診断が増えることと、発達障害の子が実際に増えることは同じではない。スウェーデンで1993〜2002年に生まれた子を10年間にわたって調べた研究では、自閉スペクトラム症の特徴をもつ子の割合はほぼ変わらない一方、診断の登録は増え続けた。著者は、診断や登録のしかたの変化が主な理由と考えている[lundstrom2015]。',
+        '医師から発達障害と診断された人は、全国の推計で2016年の48.1万人から2022年の87.2万人に増えた（在宅の人について、本人や家族の回答による推計、全年齢）[mhlw_seikatsu]。',
+        'ただし、診断が増えることと、発達障害の子が実際に増えることは同じではない。スウェーデンで1993〜2002年に生まれた子を生まれ年ごとに比べた研究では、自閉スペクトラム症の特徴をもつ子の割合はほぼ変わらない一方、診断の登録は増え続けた。著者は、診断や登録のしかたの変化が主な理由と考えている[lundstrom2015]。',
         '日本でも、弘前市の5歳児全員を対象にした研究で、自閉スペクトラム症と分かった87人のうち66人はこの調査で新たに見つかった子だった[hirosaki2020]。発達障害は数%から10%の人がもつありふれたもので、診断されていない人も少なくないとされている[ncnp_guide]。',
       ],
     },
@@ -212,7 +212,7 @@ export const developmentalCauses: Topic = {
       faqs: [
         {
           q: '上の子が自閉スペクトラム症と診断された。下の子もなりやすい？',
-          a: '双子やきょうだいの研究から、自閉スペクトラム症には遺伝の影響が大きいことが分かっている[tick2016, sandin2017]。そのため家族にいる場合はなりやすさが上がると考えられるが、下の子で何%になるかという数字は、今回確認した資料には載っていなかった。気になる様子があれば、健診や保健センターで早めに相談できる[hattatsu_consult]。',
+          a: '双子やきょうだいの研究から、自閉スペクトラム症には遺伝の影響が大きいことが分かっている[tick2016, sandin2017]。そのため家族にいる場合はなりやすさが上がると考えられるが、下の子で何%になるかという数字は、このページの出典にはない。気になる様子があれば、健診や保健センターで早めに相談できる[hattatsu_consult]。',
         },
         {
           q: '早産で生まれた。気をつけることはある？',
@@ -220,7 +220,7 @@ export const developmentalCauses: Topic = {
         },
         {
           q: '妊娠中に熱を出した。そのせいで発達障害になった？',
-          a: '妊娠中の発熱は、自閉スペクトラム症と「関連があるかもしれない」とされる段階で、原因と確かめられたものではない[niehs2019]。自閉スペクトラム症は遺伝の影響が大きく[tick2016]、妊娠中の一つの出来事で決まるとは考えられていない[faraone2019, niehs2019]。',
+          a: '妊娠中の発熱は、自閉スペクトラム症と「関連があるかもしれない」とされる段階で、原因と確かめられたものではない[niehs2019]。自閉スペクトラム症は遺伝の影響が大きく[tick2016, sandin2017]、妊娠中の要因は、遺伝との組み合わせが調べられている段階だ[niehs2019]。',
         },
       ],
     },
@@ -229,7 +229,7 @@ export const developmentalCauses: Topic = {
       heading: 'この結論の限界',
       paragraphs: [
         '「育て方が原因ではない」ことは公的機関の説明と遺伝の研究で一致しているが、遺伝と環境の要因がどう組み合わさって発達障害になるのかは、まだ分かっていないことが多くある[faraone2019, niehs2019]。そのため全体の確かさは「おおむね」としている。',
-        '遺伝の影響の数字や親の年齢・早産の研究は、主に海外のデータだ。全国の診断数は本人や家族の回答からの推計で、子どもだけの数は今回の資料では確認できなかった[mhlw_seikatsu]。いくつかの論文は要旨のみで確認している（出典一覧に記載）。',
+        '遺伝の影響の数字や親の年齢・早産の研究は、主に海外のデータだ。全国の診断数は、在宅の人について本人や家族の回答から推計したもので、この調査の結果の概要には、発達障害と診断された人の年齢別の数は載っていない[mhlw_seikatsu]。',
       ],
     },
   ],
@@ -243,11 +243,11 @@ export const developmentalCauses: Topic = {
     },
     {
       id: 'ncnp_guide',
-      kind: 'guideline',
-      title: '発達障害（保健指導向けの解説資料）',
+      kind: 'official',
+      title: '発達障害',
       publisher: '国立精神・神経医療研究センター 精神保健研究所（同所サイト掲載のPDF）',
       url: 'https://www.ncnp.go.jp/nimh/behavior/phn/devel_guideline.pdf',
-      note: '資料に表紙がなく、正式な資料名と発行年は確認できなかった',
+      note: '「なぜ発達障害について知っておく必要があるのか」から始まる解説資料。表紙・発行年の記載はない',
     },
     {
       id: 'ncnp_kokoro',
@@ -276,15 +276,15 @@ export const developmentalCauses: Topic = {
       kind: 'statistics',
       title: '令和4年 生活のしづらさなどに関する調査（全国在宅障害児・者等実態調査）結果の概要',
       publisher: '厚生労働省',
-      year: '2022年12月1日時点',
+      year: '2022年12月1日時点（2024年5月31日公表）',
       url: 'https://www.mhlw.go.jp/toukei/list/dl/seikatsu_chousa_b_r04_01.pdf',
-      note: '医師から発達障害と診断された者の推計。前回（2016年）は48.1万人',
+      note: '在宅の人が対象で、施設に入っている人は含まない。医師から発達障害と診断された者の推計。前回（2016年）は48.1万人',
     },
     {
       id: 'hirosaki2020',
       kind: 'research',
-      title: '5歳児における自閉スペクトラム症の有病率と併存する発達障害（プレスリリース）',
-      publisher: '弘前大学（Saito M, et al. Molecular Autism 11:35 の紹介）',
+      title: '５歳における自閉スペクトラム症の有病率は推定３%以上であることを解明　～地域の全5歳児に対する疫学調査を毎年実施～',
+      publisher: '弘前大学 プレスリリース（Saito M, et al. Molecular Autism 2020 の紹介）',
       year: '2020年',
       url: 'https://www.hirosaki-u.ac.jp/wordpress2014/wp-content/uploads/2020/05/20200528_press.pdf',
     },
@@ -295,7 +295,6 @@ export const developmentalCauses: Topic = {
       publisher: 'Tick B, Bolton P, Happé F, Rutter M, Rijsdijk F. Journal of Child Psychology and Psychiatry 57(5):585–595',
       year: '2016年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/26709141/',
-      note: '要旨をScienceOpenの掲載で確認',
     },
     {
       id: 'sandin2017',
@@ -320,7 +319,6 @@ export const developmentalCauses: Topic = {
       publisher: 'Agrawal S, et al. Pediatrics 142(3):e20180134',
       year: '2018年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/30076190/',
-      note: '要旨で確認',
     },
     {
       id: 'sandin2016',
@@ -329,7 +327,7 @@ export const developmentalCauses: Topic = {
       publisher: 'Sandin S, et al. Molecular Psychiatry 21:693–700',
       year: '2016年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/26055426/',
-      note: '要旨で確認。デンマーク・イスラエル・ノルウェー・スウェーデン・西オーストラリアの1985〜2004年生まれ',
+      note: 'デンマーク・イスラエル・ノルウェー・スウェーデン・西オーストラリアの1985〜2004年生まれ',
     },
     {
       id: 'niehs2019',
@@ -354,7 +352,24 @@ export const developmentalCauses: Topic = {
       publisher: 'Ahlqvist VH, et al. JAMA 331(14):1205–1214',
       year: '2024年',
       url: 'https://www.pubmed.gov/38592388/',
-      note: '要旨で確認',
+    },
+    {
+      id: 'fda2025',
+      kind: 'official',
+      title: 'FDA Responds to Evidence of Possible Association Between Autism and Acetaminophen Use During Pregnancy',
+      publisher: '米国食品医薬品局（FDA）',
+      year: '2025年9月22日',
+      url: 'https://www.fda.gov/news-events/press-announcements/fda-responds-evidence-possible-association-between-autism-and-acetaminophen-use-during-pregnancy',
+      note: '添付文書の改訂手続きの開始と、医師向けの通知（Notice to Physicians on the Use of Acetaminophen During Pregnancy）の発表',
+    },
+    {
+      id: 'ema2025',
+      kind: 'official',
+      title: 'Use of paracetamol during pregnancy unchanged in the EU',
+      publisher: '欧州医薬品庁（EMA）',
+      year: '2025年9月23日（2026年1月20日更新）',
+      url: 'https://www.ema.europa.eu/en/news/use-paracetamol-during-pregnancy-unchanged-eu',
+      note: '2026年の更新では、推奨量の使用で自閉症・ADHD・知的障害は増えなかったとするメタ分析（D’Antonio F, et al. The Lancet Obstetrics, Gynaecology, & Women’s Health）を紹介している',
     },
     {
       id: 'jecs_screen',
@@ -371,7 +386,6 @@ export const developmentalCauses: Topic = {
       publisher: 'Wolraich ML, Wilson DB, White JW. JAMA 274(20):1617–1621',
       year: '1995年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/7474248/',
-      note: '要旨で確認',
     },
     {
       id: 'efsa2008',
@@ -389,7 +403,6 @@ export const developmentalCauses: Topic = {
       publisher: 'Piwowarczyk A, et al. European Journal of Nutrition 57(2):433–440',
       year: '2018年',
       url: 'https://pubmed.ncbi.nlm.nih.gov/28612113/',
-      note: '要旨をSpringerの掲載ページで確認',
     },
     {
       id: 'colen2014',
@@ -406,8 +419,40 @@ export const developmentalCauses: Topic = {
       publisher: 'Lundström S, et al. BMJ 350:h1961',
       year: '2015年',
       url: 'https://eprints.gla.ac.uk/206647',
-      note: 'グラスゴー大学の機関リポジトリで要旨を確認',
+      note: 'グラスゴー大学の機関リポジトリ掲載版',
+    },
+    {
+      id: 'hviid2019',
+      kind: 'research',
+      title: 'Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study',
+      publisher: 'Hviid A, et al. Annals of Internal Medicine 170(8):513–520',
+      year: '2019年',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/30831578/',
+    },
+    {
+      id: 'andersson2025',
+      kind: 'research',
+      title: 'Aluminum-Adsorbed Vaccines and Chronic Diseases in Childhood: A Nationwide Cohort Study',
+      publisher: 'Andersson NW, Svalgaard IB, Hoffmann SS, Hviid A. Annals of Internal Medicine 178(10):1369–1377',
+      year: '2025年',
+      url: 'https://doi.org/10.7326/ANNALS-25-00997',
+    },
+    {
+      id: 'cdc_autism',
+      kind: 'official',
+      title: 'Autism and Vaccines',
+      publisher: '米国疾病予防管理センター（CDC）',
+      year: '2025年11月改訂、2026年7月更新',
+      url: 'https://www.cdc.gov/vaccine-safety/about/autism.html',
+    },
+    {
+      id: 'joint2025',
+      kind: 'organization',
+      title: 'Statement from Leading Medical, Health and Patient Advocacy Groups on CDC Autism Website Changes',
+      publisher: '米国小児科学会・米国医師会など46団体の共同声明（米国内科学会掲載）',
+      year: '2025年',
+      url: 'https://www.acponline.org/sites/default/files/acp-policy-library/statements/joint_statement_on_cdc_website_changes_vaccines_autism_2025.pdf',
     },
   ],
-  checked: '2026-11-30',
+  checked: '2026-12-01',
 };
