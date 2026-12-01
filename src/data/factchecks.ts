@@ -14,7 +14,7 @@ export interface FactCheck {
 
 export const factchecks: Record<string, FactCheck> = {
   'accidents': { date: '2026-12-01', hash: '074dae8c2acb33', status: 'reviewed', note: 'こども家庭庁の事故集計（2018〜2022年・2020〜2024年）と事故防止ハンドブックで、年齢別の死因・人数・割合・推移と対策を照合' },
-  'additives-chemicals-baby-food': { date: '2026-12-01', hash: '1d52a5e7961e42', status: 'legacy', note: '' },
+  'additives-chemicals-baby-food': { date: '2026-12-01', hash: '1cef8ec26beb64', status: 'reviewed', note: '独立レビュー後に修正・再確認（離乳ガイドの手作りとベビーフードの記述、赤色3号の比較、既存添加物、リン酸の内訳、新しい摂取量調査）' },
   'arsenic-mercury': { date: '2026-12-01', hash: '062402e8c78a39', status: 'reviewed', note: '独立レビュー後に修正・再確認（米国の米シリアル上限の向き、出典の題、玄米の記述、アイルランドの勧めの強さ、作業の言葉を削除）' },
   'baby-gear': { date: '2026-12-01', hash: '1488e9ab8e440b', status: 'reviewed', note: '独立レビューで、ベビーカー事故の内訳の範囲、おむつ交換台のアンケート、84%の定義と計算、題を直し、再照合済み' },
   'bicycle-child-seat': { date: '2026-12-01', hash: '0ed1f47d31b057', status: 'reviewed', note: '東京消防庁の同じPDFの中身が令和7年版に替わったため、数字を令和7年版に更新し、独立レビューで照合・再確認' },
@@ -68,7 +68,7 @@ export const factchecks: Record<string, FactCheck> = {
   'kids-supplements': { date: '2026-12-01', hash: '1c04c9e8bda8cd', status: 'legacy', note: '' },
   'kodomo-nisa': { date: '2026-12-01', hash: '0bf61753346aa6', status: 'reviewed', note: '財務省・国税庁の令和8年度改正資料と金融庁のNISAページで対象年齢・枠・払い出し・適用日を照合。作業の都合の言い回しを読者向けの言い方に直した（中身は変えていない）。言い回しの直しを別の確認役が照合' },
   'medicine-while-breastfeeding': { date: '2026-12-01', hash: '16490012d90549', status: 'reviewed', note: '独立レビューで国立成育医療研究センター・PMDA・厚労科研報告書・AAP・LactMed・CDC・食品安全委員会・厚労省の飲酒解説書と照合。数字の分母、受診の目安の出典、題名や補助金名等を直し、再照合で確認' },
-  'molluscum-impetigo-pool': { date: '2026-12-01', hash: '1901cf0ede49cc', status: 'legacy', note: '' },
+  'molluscum-impetigo-pool': { date: '2026-12-01', hash: '081e40d71e722f', status: 'reviewed', note: '独立レビュー後に修正・再確認（保育所ガイドラインの別添、2010年の4団体の統一見解、とびひの全身症状、限界の見出し）' },
   'mouth-breathing': { date: '2026-12-01', hash: '01946695d168cb', status: 'legacy', note: '' },
   'myopia-outdoor-play': { date: '2026-12-01', hash: '13fd1db93e133d', status: 'legacy', note: '' },
   'nasal-suction-otitis': { date: '2026-12-01', hash: '091d66db6a7752', status: 'reviewed', note: '独立レビュー後に修正・再確認（ガイドラインの鼻処置と軽症の抗菌薬の推奨、ピボキシル基の薬、救急の目安を追加）' },
