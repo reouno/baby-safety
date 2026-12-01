@@ -91,7 +91,7 @@ export const factchecks: Record<string, FactCheck> = {
   'toothbrush-throat-injury': { date: '2026-12-01', hash: '00c3beff621046', status: 'legacy', note: '' },
   'us-citizen-child-money': { date: '2026-12-01', hash: '0c0ecdede858a0', status: 'reviewed', note: 'IRS（Pub 501・i8621・Rev. Proc. 2025-32ほか）、外務省・法務省、国税庁・金融庁で申告義務・PFIC・国籍・こどもNISAを照合' },
   'vaccine-autism': { date: '2026-12-01', hash: '0cd579eca559eb', status: 'legacy', note: '' },
-  'vaccines': { date: '2026-12-01', hash: '051daee84b4ac9', status: 'reviewed', note: '独立レビュー済み。2026-12-01にRSウイルスのFAQを2026年11月の国の議論のまとめに合わせて直し、再照合済み' },
+  'vaccines': { date: '2026-12-01', hash: '051daee84b4ac9', status: 'reviewed', note: '独立レビューで厚生労働省・JIHSの麻しん速報・MR接種状況・研究班報告と照合。麻しんと接種率を最新に更新し、題・RSの説明・逆向きの結果を直し、再照合で確認。RSのFAQを2026年11月の国の議論のまとめに合わせて直し、再照合済み' },
   'vitamin-k-d': { date: '2026-12-01', hash: '085ff5add8715d', status: 'reviewed', note: '独立レビューで、2025年のビタミンD欠乏予防の提言を追加し、完全母乳の割合の範囲、3か月法の書き方、題、限界の節などを直し、再照合済み' },
   'vomiting-diarrhea': { date: '2026-12-01', hash: '19e76b76ffa904', status: 'reviewed', note: '小児急性胃腸炎診療ガイドライン2017・NICE・厚労省のノロとロタの資料・消費者庁・添付文書・消防庁・栃木県の冊子と照合。回数の基準、119番と受診の区分、ロペラミドの年齢別の理由、乳製品の判定を直した' },
   'water-juice-barley-tea': { date: '2026-12-01', hash: '1580829c8285d8', status: 'legacy', note: '' },
