@@ -11,7 +11,7 @@ export const tongueTie: Topic = {
   summary:
     '切ると母親の乳首の痛みは短期間やわらぐが、赤ちゃんの飲み方がよくなるかははっきりしない。明らかな哺乳の障害がなければ切る必要はなく、発音は5歳以降に判断する。',
   verdict:
-    '舌小帯の切開で、授乳中の**母親の乳首の痛みは短い期間やわらぐ**が、**赤ちゃんの飲み方が良くなるという一貫した結果は出ていない**[cochrane_frenotomy]。日本小児歯科学会は、明らかな哺乳障害がなければ切る必要はなく、発音への影響は5歳以降に判断すればよいとしている[jspd_tongue]。SNSなどで睡眠時無呼吸や口の機能にも効くとうたわれているが、学会は効果に疑問が多いとしている[jspd_tongue]。',
+    '舌小帯の切開で、授乳中の**母親の乳首の痛みは短い期間やわらぐ**が、**赤ちゃんの飲み方が良くなるという一貫した結果は出ていない**[cochrane_frenotomy]。日本小児歯科学会は、明らかな哺乳障害がなければ切る必要はなく、発音への影響は5歳以降に判断すればよいとしている[jspd_tongue]。米国小児科学会も2024年、新生児で切開が授乳を良くするかははっきりしないとしている[aap_ankyloglossia]。SNSなどで睡眠時無呼吸や口の機能にも効くとうたわれているが、日本小児歯科学会は効果に疑問が多いとしている[jspd_tongue]。',
   confidence: 'likely',
   keywords: [
     '舌小帯',
@@ -39,11 +39,12 @@ export const tongueTie: Topic = {
     'レーザー',
   ],
   actions: [
-    '授乳がうまくいかないときは、まず授乳の姿勢や吸わせ方を、助産師・産科・小児科に相談する。原因の多くは舌小帯以外にある[jspd_tongue]',
+    '授乳がうまくいかないときは、まず授乳の姿勢や吸わせ方を、助産師など授乳に関わる専門職に相談する。原因の多くは授乳の姿勢など舌小帯以外にある[jspd_tongue]',
     '明らかな哺乳の障害がなければ、舌小帯は切らなくてよい[jspd_tongue]',
     '発音（滑舌）への影響は、5歳以降に判断すれば間に合う。2〜4歳で急いで切る必要はない[jspd_tongue]',
     '切るかどうか決める前に、かかりつけの小児科や小児歯科専門医の意見を聞く[jspd_tongue]',
-    '舌小帯の手術は保険診療で受けられる。高額な自費診療を勧められたら、別の医師の意見も聞く[jspd_tongue, jspd_oral]',
+    '舌小帯の手術は保険診療で受けられる[jspd_tongue, jspd_oral]',
+    '歯並びの矯正、特に高額な自費診療を勧められたら、別の歯科医師の意見も聞く[jspd_oral]',
   ],
   stats: [
     {
@@ -80,7 +81,7 @@ export const tongueTie: Topic = {
       paragraphs: [
         '舌小帯は、舌の裏と口の底をつなぐすじだ。これが短かったり舌の先近くについていたりして、舌の動きが制限されている状態を舌小帯短縮症（舌癒着症、タングタイ）と呼ぶ。新生児の4〜11%に見られる[cochrane_frenotomy]。',
         '舌を前に出すと、すじに引っぱられて舌の先がハート型にくぼむことがある[jspd_tongue]。授乳がうまくいかない、母親の乳首が痛いといった問題との関係が言われてきた[cochrane_frenotomy]。',
-        '日本小児歯科学会は2024年に、SNSなどで授乳や発音だけでなく口の機能や睡眠時無呼吸にも効くとうたわれて切る件数が急に増え、学会に問い合わせが多く寄せられていると述べている[jspd_tongue]。',
+        '日本小児歯科学会は2024年に、SNSなどで授乳や発音だけでなく口の機能や睡眠時無呼吸にも効くとうたわれて問い合わせが多発していると述べている[jspd_tongue]。',
       ],
     },
     {
@@ -108,13 +109,25 @@ export const tongueTie: Topic = {
           body: '切ったことで長い期間の授乳がうまくいったかを報告した試験はなかった。試験は小さく、根拠の確かさは「とても低い〜中程度」だ。どの試験も比べる群にも後から切開を勧めており、多くが実際に切っていた。',
           sources: ['cochrane_frenotomy'],
         },
+        {
+          direction: 'mixed',
+          title: 'くじ引きでない研究も含めたまとめでは、切開後に改善した',
+          body: '比較試験とコホート研究の21研究をまとめた2024年の分析では、切開後に母親の乳首の痛みが減り、授乳の評価も上がったとし、舌小帯短縮症による授乳の困難がある母子には切開を提案すべきだとしている。ただし、くじ引きでないコホート研究も含むまとめで、くじ引きの試験をまとめたCochraneとは結論が違う。',
+          sources: ['cordray2024'],
+        },
+        {
+          direction: 'supports',
+          title: '米国小児科学会：新生児の切開で授乳が良くなるかははっきりしない',
+          body: '米国小児科学会は2024年の臨床報告で、新生児で舌小帯を切ると授乳が良くなるかははっきりしないとした。授乳の悩みには、切開より先に手術以外の方法を考えるよう医師に勧め、大きな機能の障害があり、手術以外の方法がうまくいかない場合に切開を限るとしている。',
+          sources: ['aap_ankyloglossia', 'aap_news'],
+        },
       ],
     },
     {
       id: 'speech',
       heading: '発音への影響と、切る時期',
       paragraphs: [
-        '日本小児歯科学会は、舌小帯が原因と思われる発音の障害は、**発音の発達が終わる5歳以降に判定する**としている[jspd_tongue]。5歳以降に判断しても機能は十分回復するため、2〜4歳での早期の切除は必要ないとしている[jspd_tongue]。2026年の見解でも、明らかな哺乳障害の原因と判断される場合を除き、4歳以下での早い手術は学会として勧めていないとしている[jspd_oral]。',
+        '日本小児歯科学会は、舌小帯が原因と思われる発音の障害は、**発音の発達が終わる5歳以降に判定する**としている[jspd_tongue]。5歳以降に判断しても機能は十分回復するため、2〜4歳での早期の切除は必要ないとしている[jspd_tongue]。2026年のお知らせでも、明らかな哺乳障害の原因と判断される場合を除き、4歳以下での早い手術は学会として勧めていないとしている[jspd_oral]。',
         '切ったあとも、発音を良くするには舌の動かし方を練習することも考えるとしている[jspd_tongue]。',
       ],
     },
@@ -135,9 +148,9 @@ export const tongueTie: Topic = {
           sources: ['jspd_tongue', 'jspd_oral'],
         },
         {
-          text: '舌小帯を切ると、いびき・睡眠時無呼吸や口の機能、歯並びが良くなる',
+          text: '舌小帯を切ると、いびき・睡眠時無呼吸や口の機能が良くなる',
           rating: 'unsupported',
-          body: '日本小児歯科学会は、こうした効果がSNSなどでうたわれていることに対し、効果には疑問が多いとしている[jspd_tongue]。今回確認した資料に、切開でこれらが良くなると示した試験はなかった。Cochraneのまとめも授乳についての試験だけだ[cochrane_frenotomy]。',
+          body: '日本小児歯科学会は、こうした効果がSNSなどでうたわれていることに対し、効果には疑問が多いとしている[jspd_tongue]。切開でいびき・睡眠時無呼吸や口の機能が良くなることを示したくじ引きの試験は、このページの出典にはない。Cochraneのまとめも授乳についての試験だけだ[cochrane_frenotomy]。',
           sources: ['jspd_tongue', 'cochrane_frenotomy'],
         },
         {
@@ -161,7 +174,7 @@ export const tongueTie: Topic = {
         '授乳の問題は、まず授乳に関わる専門職（助産師など）と一緒に原因を探す。舌小帯が原因と判断された場合に、十分な説明を受けたうえで切る[jspd_tongue]',
         '切る前に、本当に治療が必要な機能の障害があるか、小児歯科専門医などに確かめてもらう[jspd_tongue]',
         '発音が気になる場合は、5歳以降に判断する。切ったあとも舌の練習が必要なことがある[jspd_tongue]',
-        '口の機能の相談で歯並びの矯正や高額な自費診療を勧められたら、別の医師の意見を求める[jspd_oral]',
+        '歯列矯正が必要と言われた場合、特に高額な自費診療を勧められたら、別の歯科医師の意見を求める。矯正の検討は、口の機能の治療の効果をみてからでも遅くないとされている[jspd_oral]',
       ],
     },
     {
@@ -186,8 +199,8 @@ export const tongueTie: Topic = {
       id: 'limits',
       heading: 'この結論の限界',
       paragraphs: [
-        '授乳への効果の根拠は、5つの小さな試験だけだ[cochrane_frenotomy]。2017年以降の新しい試験は、今回は直接読んでいない。米国小児科学会（AAP）などの海外の見解や、日本小児科学会・日本小児外科学会の見解も、今回は本文を確認できていない。',
-        '発音や睡眠への影響は、日本小児歯科学会の見解をもとに書いており、個々の研究の数字は確認していない[jspd_tongue]。',
+        '授乳への効果を調べたくじ引きの試験は、5つの小さなものだけだ[cochrane_frenotomy]。くじ引きでない研究も含めたまとめでは効果が大きく出ているが[cordray2024]、米国小児科学会は2024年、新生児で切開が授乳を良くするかははっきりしないとし、まず手術以外の方法を考えるよう勧めている[aap_ankyloglossia, aap_news]。日本小児科学会・日本小児外科学会の見解は、このページでは扱っていない。',
+        '発音や睡眠への影響は、日本小児歯科学会の見解をもとに書いており、個々の研究の数字はこのページでは扱っていない[jspd_tongue]。',
       ],
     },
   ],
@@ -198,25 +211,48 @@ export const tongueTie: Topic = {
       title: 'Frenotomy for tongue-tie in newborn infants',
       publisher: "O'Shea JE, Foster JP, O'Donnell CPF, Breathnach D, Jacobs SE, Todd DA, Davis PG. Cochrane Database of Systematic Reviews（CD011065.pub2）",
       year: '2017年',
-      url: 'https://www.cochrane.org/CD011065',
-      note: '一般向け要約のページで確認',
+      url: 'https://doi.org/10.1002/14651858.CD011065.pub2',
     },
     {
       id: 'jspd_tongue',
       kind: 'guideline',
-      title: '舌小帯切除に関する見解',
+      title: 'ポジションステートメント 舌小帯切除に関する見解',
       publisher: '日本小児歯科学会',
       year: '2024年2月',
       url: 'https://www.jspd.or.jp/recommendation/article25/',
     },
     {
       id: 'jspd_oral',
-      kind: 'guideline',
-      title: '口腔機能発達不全の治療に関する重要なお知らせ～口腔機能を育てる治療と矯正治療との関係について～',
+      kind: 'organization',
+      title: '口腔機能発達不全の治療に関する重要なお知らせ ～口腔機能を育てる治療と矯正治療との関係について～',
       publisher: '日本小児歯科学会',
       year: '2026年1月',
       url: 'https://www.jspd.or.jp/recommendation/article26/',
     },
+    {
+      id: 'aap_ankyloglossia',
+      kind: 'guideline',
+      title: 'Identification and Management of Ankyloglossia and Its Effect on Breastfeeding in Infants: Clinical Report',
+      publisher: 'American Academy of Pediatrics. Pediatrics 154(2):e2024067605',
+      year: '2024年8月',
+      url: 'https://doi.org/10.1542/peds.2024-067605',
+    },
+    {
+      id: 'aap_news',
+      kind: 'organization',
+      title: 'AAP Addresses Rise in Tongue-Tie Diagnoses for Breastfeeding Concerns',
+      publisher: 'American Academy of Pediatrics（HealthyChildren.org）',
+      year: '2024年7月',
+      url: 'https://www.healthychildren.org/English/news/Pages/AAP-report-addresses-rise-in-tongue-tie-diagnoses-for-breastfeeding-concerns.aspx',
+    },
+    {
+      id: 'cordray2024',
+      kind: 'research',
+      title: 'Quantitative impact of frenotomy on breastfeeding: a systematic review and meta-analysis',
+      publisher: 'Cordray H, Raol N, Mahendran G, et al. Pediatric Research 95(1):34–42',
+      year: '2024年',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/37608056/',
+    },
   ],
-  checked: '2026-11-30',
+  checked: '2026-12-01',
 };
