@@ -72,6 +72,16 @@ import { coldMedicine } from './cold-medicine';
 import { englishEarlyStart } from './english-early-start';
 import { englishVideoApps } from './english-video-apps';
 import { bilingualJapanese } from './bilingual-japanese';
+import { childAllowance } from './child-allowance';
+import { childbirthCosts } from './childbirth-costs';
+import { familyTaxDeductions } from './family-tax-deductions';
+import { usCitizenChildMoney } from './us-citizen-child-money';
+import { childAccountGifts } from './child-account-gifts';
+import { kodomoNisa } from './kodomo-nisa';
+import { giftTaxExemptions } from './gift-tax-exemptions';
+import { childMedicalInsurance } from './child-medical-insurance';
+import { educationInsurance } from './education-insurance';
+import { educationCosts } from './education-costs';
 
 export const topics: Topic[] = [
   sleep,
@@ -146,6 +156,16 @@ export const topics: Topic[] = [
   englishEarlyStart,
   englishVideoApps,
   bilingualJapanese,
+  childAllowance,
+  childbirthCosts,
+  familyTaxDeductions,
+  usCitizenChildMoney,
+  childAccountGifts,
+  kodomoNisa,
+  giftTaxExemptions,
+  childMedicalInsurance,
+  educationInsurance,
+  educationCosts,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める

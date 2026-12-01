@@ -3,6 +3,7 @@
  * 型（types.ts）で表せない決まり（出典の参照、日付、未使用の出典など）をここで見る。
  */
 import type { Topic } from './types';
+import { checkFactchecks } from './factcheck';
 
 const CITE = /\[([a-z0-9_,\- ]+)\]/gi;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -122,6 +123,9 @@ export const validateTopics = (topics: Topic[]): void => {
       if (!used.has(id)) err(`出典 ${id} がどこからも引用されていない`);
     }
   }
+
+  // 公開前のファクトチェックの記録と中身が合っているか
+  errors.push(...checkFactchecks(topics));
 
   if (errors.length) {
     throw new Error(`トピックのデータに問題がある（${errors.length}件）:\n- ${errors.join('\n- ')}`);

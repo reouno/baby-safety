@@ -28,7 +28,7 @@ export interface Source {
   year?: string;
   url: string;
   /** 種類 */
-  kind: 'official' | 'statistics' | 'research' | 'guideline';
+  kind: 'official' | 'statistics' | 'research' | 'guideline' | 'organization';
   note?: string;
 }
 
@@ -37,6 +37,7 @@ export const sourceKindLabel: Record<Source['kind'], string> = {
   statistics: '公的統計',
   research: '研究',
   guideline: '指針・提言',
+  organization: '民間団体の資料',
 };
 
 /** ダッシュボードの数字1つ */
@@ -131,7 +132,7 @@ export interface Section {
 }
 
 /** トップで絞り込みに使う分類 */
-export type Category = 'sleep' | 'accident' | 'health' | 'food' | 'growth';
+export type Category = 'sleep' | 'accident' | 'health' | 'food' | 'growth' | 'money';
 
 export const categoryLabel: Record<Category, string> = {
   sleep: '睡眠',
@@ -139,6 +140,7 @@ export const categoryLabel: Record<Category, string> = {
   health: '病気・予防',
   food: '食事・栄養',
   growth: '発達・育て方',
+  money: 'お金・制度',
 };
 
 /** トップで絞り込みに使う対象年齢。0歳＝乳児、1〜2歳、3〜6歳（未就学） */
