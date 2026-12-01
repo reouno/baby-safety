@@ -8,7 +8,7 @@ export const babyGear: Topic = {
     '抱っこひも、ベビーカー、バウンサー、ベビーベッド、おむつ交換台、歩行器などの事故を、消費者庁・国民生活センターの注意喚起と医療機関からの事故情報でまとめている。0歳の落下で頭を打つ事故が中心だ。ベルトを毎回締め、説明書どおりに使い、高い所に寝かせないことが基本だ。',
   summary: '育児用品の事故は0歳の落下で頭を打つものが中心。ベルトは毎回、抱っこひもで前かがみにならない、高い所に寝かせない。歩行器で早く歩ける根拠はない。',
   verdict:
-    '医療機関から寄せられた情報では、抱っこひもからの落下が約6年で138件あり、**4件に1件が骨折や頭の中のけが**だった[kokusen_dakko]。ベビーカーの転倒・転落288件では7か月未満が約8割、けがの9割以上が頭と顔だった[kokusen_stroller]。共通する対策は、**ベルトを毎回締める、説明書どおりに使う、高い所に寝かせない**ことだ[caa_bouncer, caa_stroller, kokusen_diaper]。歩行器で早く歩けるようになる根拠はなく、米国小児科学会は車輪付き歩行器の販売禁止を求めている[aap_walker]。',
+    '医療機関から寄せられた情報では、抱っこひもからの落下が約6年で138件あり、**4件に1件が骨折や頭の中のけが**だった[kokusen_dakko]。ベビーカーの転倒・転落は288件寄せられ、そのうちハンドルに荷物を掛けて倒れた少なくとも24件では、7か月未満が約8割、けがの9割以上が頭と顔だった[kokusen_stroller]。共通する対策は、**ベルトを毎回締める、説明書どおりに使う、高い所に寝かせない**ことだ[caa_bouncer, caa_stroller, kokusen_diaper]。歩行器で早く歩けるようになる根拠はなく、米国小児科学会は車輪付き歩行器の販売禁止を求めている[aap_walker]。',
   confidence: 'clear',
   category: 'accident',
   ages: ['infant', 'toddler'],
@@ -35,17 +35,17 @@ export const babyGear: Topic = {
       sources: ['kokusen_dakko'],
     },
     {
-      label: 'ベビーカーの転倒・転落でけがをした子のうち7か月未満',
+      label: 'ハンドルに荷物を掛けたベビーカーの事故でけがをした子のうち7か月未満',
       value: '約8',
       unit: '割',
-      note: '288件。頭と顔のけがが9割以上',
+      note: '少なくとも24件。頭と顔のけがが9割以上',
       sources: ['kokusen_stroller'],
     },
     {
-      label: '子どもの転落・転倒を経験した保護者',
+      label: '子どもが転落・転倒した、またはしそうになった経験がある保護者',
       value: '84',
       unit: '%',
-      note: '東京都の保護者3,000人の調査（2014年）',
+      note: '東京都の保護者3,000人の調査（2014年）。3,000人中2,513人（どちらの経験もない487人を除く。このサイトで計算）',
       sources: ['tokyo_fall'],
     },
   ],
@@ -54,8 +54,8 @@ export const babyGear: Topic = {
       id: 'data',
       heading: '事故の数字',
       paragraphs: [
-        '消費者庁と国民生活センターは、協力する医療機関（約30機関）から子どもの事故の情報を集めている[caa_dakko, caa_stroller]。全国のすべての事故ではないため、実際の件数はもっと多いと考えられる。製品ごとに集計の期間が違うので、件数どうしを比べることはできない。',
-        'どの製品でも、寝返りや身動きで思わぬ動きをする0歳が、高い所から落ちて頭を打つ事故が目立つ[kokusen_dakko, kokusen_stroller, kokusen_diaper, kokusen_bath]。おむつ交換台から落ちた・落ちそうになった場面では、目を離した時間の58%が1〜3秒程度だった[kokusen_diaper]。',
+        '消費者庁と国民生活センターは、協力する医療機関（約30機関）から子どもの事故の情報を集めている[caa_dakko, caa_stroller]。協力する医療機関を受診した事故だけの数で、全国のすべての事故を数えたものではない。製品ごとに集計の期間が違うので、件数どうしを比べることはできない。',
+        'どの製品でも、寝返りや身動きで思わぬ動きをする0歳が、高い所から落ちて頭を打つ事故が目立つ[kokusen_dakko, kokusen_stroller, kokusen_diaper, kokusen_bath]。おむつ交換台から落ちた・落ちそうになった経験のある保護者への調査では、目を離していた人の58%が、その時間を1〜3秒程度と答えた[kokusen_diaper]。',
       ],
       tables: [
         {
@@ -63,7 +63,7 @@ export const babyGear: Topic = {
           head: ['製品・場所', '件数（期間）', '特徴'],
           rows: [
             ['抱っこひも', '176件、うち落下138件（2019年度から5年10か月）[kokusen_dakko]', '落下の4件に1件が骨折や頭の中のけが'],
-            ['ベビーカー', '288件（2014年度〜2019年10月）[kokusen_stroller]', '7か月未満が約8割、頭と顔のけがが9割以上'],
+            ['ベビーカー', '288件（2014年度〜2019年10月）[kokusen_stroller]', '荷物を掛けて倒れた少なくとも24件では、7か月未満が約8割、頭と顔のけがが9割以上'],
             ['おむつ交換台', '58件（2010年12月〜2019年）[kokusen_diaper]', '頭のけがが71%（41件）'],
             ['沐浴・入浴のとき（洗濯機や浴槽のふたの上）', '78件（2020年度から約5年半）[kokusen_bath]', '重いけがの約4割が洗濯機からの落下'],
           ],
@@ -76,9 +76,9 @@ export const babyGear: Topic = {
       heading: '製品ごとの注意',
       bullets: [
         '抱っこひも：前かがみで手を洗っていて脇からすり抜けた、後ろのバンドを留める途中で頭から落ちた、といった事例がある[kokusen_dakko]。説明書どおりに装着しないと隙間が大きくなる[kokusen_dakko]。顔が保護者の体に強く押し付けられていないかもこまめに確かめる[caa_dakko]。',
-        'ベビーカー：ハンドルに3kgの荷物を掛けると、倒れるまでの傾きが約15度小さくなった[kokusen_stroller]。ベルトをしていない0歳がエスカレーターで投げ出された、たたんだフレームに指を挟んで骨折した、といった事例もある[caa_stroller]。',
+        'ベビーカー：ハンドルに3kgの荷物を掛けると、倒れるまでの傾きが約15度小さくなった[kokusen_stroller]。ベルトをしていない0歳がエスカレーターで投げ出された、たたんだベビーカーを開いたときに、つかんでいた子の指が挟まって骨折した、といった事例もある[caa_stroller]。',
         'バウンサー：ベルトなしで滑り落ちた、高さ約70cmの机に置いたまま離れて床に落ちた、などの事例がある[caa_bouncer]。平らな床で使い、眠ったらベビーベッドに移すよう勧められている[caa_bouncer]。寝床の選び方は「睡眠中の事故とSIDS」も参考に。',
-        'ベビーベッド：柵は常に上げておく[caa_bed]。東京都の調査では、乳幼児用ベッドの転落・転倒のヒヤリ・ハット225件のうち76件が「柵が下りた状態」だった[tokyo_fall]。収納扉付きの木製ベビーベッドで扉が開いて乳児が窒息する重大事故があり、扉のロックを毎回確かめるよう呼びかけられている[kokusen_beddoor]。生後18か月未満にはベッドガードを使わない[caa_bed]。',
+        'ベビーベッド：柵は常に上げておく[caa_bed]。東京都の調査では、乳幼児用ベッドの転落・転倒のヒヤリ・ハット225件のうち76件が「柵が下りた状態」だった[tokyo_fall]。収納扉付きの木製ベビーベッドで扉が開いて乳児が窒息する重大事故があり、扉のロックを毎回確かめるよう呼びかけられている[kokusen_beddoor]。2025年12月25日から、ベビーベッドには国の基準に合うことを示す「子供PSCマーク」の表示制度が始まった（2027年3月24日までは従来の「ひし形PSCマーク」の製品も販売される）[caa_psc]。生後18か月未満にはベッドガードを使わない[caa_bed]。',
         'ハイチェア・歩行器：東京都の調査では、ハイチェアの事例が584件（立ち上がる164件）、歩行器が73件（移動や遊んでいて21件、段差やコードで20件）あった[tokyo_fall]。',
       ],
     },
@@ -101,7 +101,7 @@ export const babyGear: Topic = {
         {
           text: 'ちょっとの間ならベルトをしなくても大丈夫',
           rating: 'contradicted',
-          body: 'おむつ交換台から落ちた・落ちそうになった場面では、目を離した時間の多くが1〜3秒程度だった[kokusen_diaper]。生後2か月でも、ベルトなしのバウンサーから落ちた事例がある[caa_bouncer]。ベビーカーでも、座席に立ち上がった1歳が落ちて頭の骨を折った事例があり、ベルトをしっかり締めて立たせないよう勧められている[caa_stroller]。',
+          body: 'おむつ交換台から落ちた・落ちそうになった経験のある保護者への調査では、74%が備え付けのベルトがあったのに締めておらず、目を離していた人の58%が、その時間を1〜3秒程度と答えた[kokusen_diaper]。生後2か月でも、ベルトなしのバウンサーから落ちた事例がある[caa_bouncer]。ベビーカーでも、座席に立ち上がった1歳が落ちて頭の骨を折った事例があり、ベルトをしっかり締めて立たせないよう勧められている[caa_stroller]。',
           sources: ['kokusen_diaper', 'caa_bouncer', 'caa_stroller'],
         },
       ],
@@ -129,7 +129,7 @@ export const babyGear: Topic = {
     {
       id: 'kokusen_dakko',
       kind: 'official',
-      title: '抱っこひもからの子どもの落下に注意！',
+      title: '抱っこひもからの子どもの落下に注意！－生後数カ月の子どもが頭蓋内損傷などの重篤なけがを負っています－',
       publisher: '国民生活センター',
       year: '2025年',
       url: 'https://www.kokusen.go.jp/news/data/n-20250319_2.html',
@@ -145,7 +145,7 @@ export const babyGear: Topic = {
     {
       id: 'kokusen_stroller',
       kind: 'official',
-      title: 'ベビーカーの転倒による乳幼児の事故に注意',
+      title: 'ベビーカーの転倒による乳幼児の事故に注意－ベビーカーから転落し、頭部にけがを負い入院する事例も！－',
       publisher: '国民生活センター',
       year: '2019年（2024年更新）',
       url: 'https://www.kokusen.go.jp/news/data/n-20191212_1.html',
@@ -175,6 +175,14 @@ export const babyGear: Topic = {
       url: 'https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20211228/',
     },
     {
+      id: 'caa_psc',
+      kind: 'official',
+      title: '子ども安全メール Vol.677「こども向けの製品に関する新しい制度、「子供PSCマーク」がはじまりました！」',
+      publisher: '消費者庁',
+      year: '2026年',
+      url: 'https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20260123/',
+    },
+    {
       id: 'kokusen_beddoor',
       kind: 'official',
       title: '木製ベビーベッドの収納扉が不意に開き乳児が窒息する重大事故が発生！',
@@ -185,7 +193,7 @@ export const babyGear: Topic = {
     {
       id: 'kokusen_diaper',
       kind: 'official',
-      title: 'おむつ交換台からの子どもの転落に注意！',
+      title: 'おむつ交換台からの子どもの転落に注意！－頭部損傷リスクが高く、入院する事例が寄せられています－',
       publisher: '国民生活センター',
       year: '2020年',
       url: 'https://www.kokusen.go.jp/news/data/n-20200319_1.html',
@@ -201,7 +209,7 @@ export const babyGear: Topic = {
     {
       id: 'tokyo_fall',
       kind: 'official',
-      title: 'ヒヤリ・ハット調査「乳幼児の転落・転倒による危険」',
+      title: 'ヒヤリ・ハット調査『乳幼児の転落・転倒による危険』（インターネットアンケート）',
       publisher: '東京都生活文化局',
       year: '2014年',
       url: 'https://www.shouhiseikatu.metro.tokyo.lg.jp/anzen/hiyarihat/documents/hokokusho_infant_fall.pdf',
@@ -216,5 +224,5 @@ export const babyGear: Topic = {
       url: 'https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Baby-Walkers-A-Dangerous-Choice.aspx',
     },
   ],
-  checked: '2026-11-30',
+  checked: '2026-12-01',
 };
