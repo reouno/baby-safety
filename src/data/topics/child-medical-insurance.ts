@@ -5,7 +5,7 @@ export const childMedicalInsurance: Topic = {
   order: 80,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
-  title: '子どもに医療保険・共済は要るか',
+  title: '子どもの医療費は公的制度で多くまかなわれ、民間保険は家庭しだい',
   description:
     '「子どもにも医療保険・共済に入っておくべき」を、国の制度と統計から確かめた。未就学児の窓口負担は2割で、高額療養費制度で月の上限がある。さらに全国の市区町村がこども医療費の助成をしていて、通院で約76%の市区町村は自己負担なしだ（2025年4月時点）。残るのは食事代・差額ベッド代・付き添いの費用などで、必要かどうかは家庭による。',
   summary:
@@ -14,6 +14,7 @@ export const childMedicalInsurance: Topic = {
     '0〜6歳（義務教育就学前）の医療費の窓口負担は2割で[mhlw_futan]、1か月の負担には高額療養費制度の上限がある[mhlw_kougaku, mhlw_kougaku_r8]。そのうえで、2025年4月時点で全国すべての市区町村がこども医療費の助成をしていて、通院で約76%、入院で約81%の市区町村は自己負担なしだ[cfa_iryouhi_r7, cfa_iryouhi_r7_1]。**保険診療の医療費の多くは公的制度でまかなわれる。** 残るのは入院中の食事代、差額ベッド代、付き添いの費用など保険の外の費用で[kyoukai_shokuji, mhlw_sentei, cfa_tsukisoi]、民間の医療保険が要るかは、こうした費用にどう備えるかによる。「全員入るべき」と言える根拠は見当たらない。',
   confidence: 'likely',
   keywords: [
+    '子どもに医療保険・共済は要るか',
     '子ども 医療保険',
     'こども 医療保険',
     '子供 保険',

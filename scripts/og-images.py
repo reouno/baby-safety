@@ -30,9 +30,10 @@ def font(size):
 
 
 def wrap(draw, text, fnt, width):
-    """日本語は文字単位で折り返す。括弧の前や句読点の後で切れるよう少しだけ工夫する"""
+    """日本語は文字単位で折り返す（数字はまとめて）。括弧の前や句読点の後で切れるよう少しだけ工夫する"""
     lines, cur = [], ''
-    for ch in text:
+    # 数字（1,969 など）は途中で折り返さないよう、ひとかたまりで扱う
+    for ch in re.findall(r'[0-9][0-9,.]*[0-9]|.', text):
         if draw.textlength(cur + ch, font=fnt) > width and cur:
             # 行頭に閉じ括弧・句読点を置かない
             if ch in '）」、。・？':

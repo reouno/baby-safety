@@ -3,7 +3,7 @@ import type { Topic } from '../types';
 export const accidents: Topic = {
   slug: 'accidents',
   order: 2,
-  title: '事故の全体像',
+  title: '0歳の事故死は寝る場所での窒息が最多、1〜4歳は交通事故やお風呂',
   description:
     '日本の0〜4歳の不慮の事故死を、人口動態統計にもとづき年齢別に整理。0歳は寝る場所での窒息、1〜4歳は交通事故・溺水・食べ物の窒息が中心で、対策で減らせるものが多い。',
   summary:
@@ -13,7 +13,7 @@ export const accidents: Topic = {
   confidence: 'clear',
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
-  keywords: ['不慮の事故', 'けが', '怪我', '死因', '転落', 'やけど', '火傷', '溺水', '交通事故', 'ベランダ', '窓'],
+  keywords: ['事故の全体像', '不慮の事故', 'けが', '怪我', '死因', '転落', 'やけど', '火傷', '溺水', '交通事故', 'ベランダ', '窓'],
   actions: [
     '寝る場所は硬く平らに、顔の周りに物を置かない（詳しくは「睡眠中の事故とSIDS」）',
     '車では短時間の乗車でもチャイルドシートを使う[handbook]',
