@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const electric: Topic = {
   slug: 'electric-shock',
-  order: 41,
+  order: 44,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '子どものコンセント事故の約7割は、穴にヘアピンなどを差したもの',

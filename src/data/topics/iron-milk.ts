@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const ironMilk: Topic = {
   slug: 'iron-deficiency-cow-milk',
-  order: 53,
+  order: 58,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: '母乳の子は生後6か月で鉄が不足しやすい、牛乳は1歳から',

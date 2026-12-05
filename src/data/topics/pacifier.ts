@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const pacifier: Topic = {
   slug: 'pacifier-thumb-sucking',
-  order: 68,
+  order: 73,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'おしゃぶりは2歳半までに卒業、指しゃぶりは3歳頃まで様子見でいい',

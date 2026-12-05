@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const supplements: Topic = {
   slug: 'kids-supplements',
-  order: 67,
+  order: 72,
   category: 'food',
   ages: ['toddler', 'preschool'],
   title: '健康な子どもにサプリは基本的に要らない',

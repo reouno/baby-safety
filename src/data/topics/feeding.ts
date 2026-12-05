@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const feeding: Topic = {
   slug: 'breast-vs-formula',
-  order: 34,
+  order: 36,
   category: 'food',
   ages: ['infant'],
   title: 'ミルクも混合も安全な選択肢、母乳には感染症を減らす利点がある',

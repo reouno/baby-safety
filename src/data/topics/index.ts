@@ -2,6 +2,10 @@ import type { Topic } from '../types';
 import { validateTopics } from '../validate';
 import { accidents } from './accidents';
 import { allergy } from './allergy';
+import { allergenLabeling } from './allergen-labeling';
+import { allergyTests } from './allergy-tests';
+import { anaphylaxis } from './anaphylaxis';
+import { daycareAllergy } from './daycare-allergy';
 import { babyGear } from './baby-gear';
 import { carseat } from './carseat';
 import { checkups } from './checkups';
@@ -18,6 +22,7 @@ import { screen } from './screen';
 import { sleep } from './sleep';
 import { sleepDaycare } from './sleep-daycare';
 import { sleepTraining } from './sleep-training';
+import { cribMobile } from './crib-mobile';
 import { smoking } from './smoking';
 import { teeth } from './teeth';
 import { vaccines } from './vaccines';
@@ -96,12 +101,17 @@ export const topics: Topic[] = [
   checkups,
   daycare,
   allergy,
+  anaphylaxis,
+  allergyTests,
+  allergenLabeling,
+  daycareAllergy,
   fever,
   heatstroke,
   honey,
   babyGear,
   feeding,
   sleepTraining,
+  cribMobile,
   headShape,
   vitamins,
   smoking,
