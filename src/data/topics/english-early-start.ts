@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const englishEarlyStart: Topic = {
   slug: 'english-early-start',
-  order: 68,
+  order: 71,
   category: 'growth',
   ages: ['infant', 'toddler', 'preschool'],
   title: '習い事程度の英語なら、始める年齢より触れる量が大事',

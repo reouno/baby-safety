@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const choking: Topic = {
   slug: 'choking',
-  order: 3,
+  order: 4,
   title: 'ぶどうは4等分に、硬い豆やナッツは5歳以下に与えない',
   description:
     '乳幼児の食べ物による窒息と、ボタン電池・磁石・たばこなどの誤飲について、消費者庁・こども家庭庁の統計と推奨をまとめている。ぶどう・ミニトマトは4等分、硬い豆・ナッツは5歳以下に与えないのが公的な推奨だ。',

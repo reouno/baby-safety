@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const carrierStrollerTime: Topic = {
   slug: 'carrier-stroller-time',
-  order: 18,
+  order: 19,
   category: 'accident',
   ages: ['infant', 'toddler'],
   title: '抱っこひも・ベビーカーの使用時間は目安で、研究の裏付けはない',

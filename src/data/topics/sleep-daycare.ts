@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const sleepDaycare: Topic = {
   slug: 'sleep-daycare-vs-home',
-  order: 19,
+  order: 20,
   title: '認可保育所が家庭より寝ている間に危ないという証拠はない',
   description:
     '保育施設と家庭、寝ている間の乳幼児の死亡はどちらが多いのか。こども家庭庁の事故報告集計では、認可保育所での睡眠中の死亡は2019〜2025年の7年間で0件。認可外保育施設は利用児あたりで認可施設よりはるかに多かった。比べられることと比べられないことを、数字で整理する。',

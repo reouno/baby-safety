@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const usCitizenChildMoney: Topic = {
   slug: 'us-citizen-child-money',
-  order: 82,
+  order: 85,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '米国籍の子は日本在住でも米国の税の対象、NISAも非課税とは限らない',

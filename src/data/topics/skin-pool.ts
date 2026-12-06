@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const skinPool: Topic = {
   slug: 'molluscum-impetigo-pool',
-  order: 64,
+  order: 67,
   category: 'health',
   ages: ['toddler', 'preschool'],
   title: '水いぼはプールに入ってよい、とびひは治るまでプールを休む',

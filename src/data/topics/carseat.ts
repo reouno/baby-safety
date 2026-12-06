@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const carseat: Topic = {
   slug: 'car-seat',
-  order: 5,
+  order: 6,
   title: 'チャイルドシートは近所でも毎回、正しく締める',
   description:
     'チャイルドシートの使用率と効果を警察庁・JAFの調査で確認。使っていないと致死率は約5.3倍。5歳で使用率が65.7%に下がり、正しく座れているのは58.7%にとどまる。',

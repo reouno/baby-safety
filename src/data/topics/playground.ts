@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const playground: Topic = {
   slug: 'playground-equipment',
-  order: 47,
+  order: 50,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '遊具は低い所からの転落でも骨折する、6歳以下は大人が付き添う',

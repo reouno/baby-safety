@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const vaccineAutism: Topic = {
   slug: 'vaccine-autism',
-  order: 34,
+  order: 37,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'ワクチンと自閉症の関連は、大規模な研究で見られていない',

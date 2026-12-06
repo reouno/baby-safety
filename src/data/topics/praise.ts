@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const praise: Topic = {
   slug: 'praise-and-scolding',
-  order: 66,
+  order: 69,
   category: 'growth',
   ages: ['toddler', 'preschool'],
   title: '「すごいね」とほめるのがダメという根拠は弱い',

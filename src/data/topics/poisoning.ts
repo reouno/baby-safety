@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const poisoning: Topic = {
   slug: 'poisoning',
-  order: 12,
+  order: 13,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: '誤飲したら吐かせずに、中毒110番か#8000へ',

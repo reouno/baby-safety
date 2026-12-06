@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const traffic: Topic = {
   slug: 'pedestrian-traffic',
-  order: 6,
+  order: 7,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '未就学児の交通事故の死亡・重傷は6割が歩行中、道路では手をつなぐ',

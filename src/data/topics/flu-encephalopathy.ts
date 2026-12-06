@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const fluEncephalopathy: Topic = {
   slug: 'influenza-encephalopathy',
-  order: 33,
+  order: 36,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'インフルエンザで熱が出たら、少なくとも2日間は転落に備える',

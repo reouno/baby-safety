@@ -22,6 +22,9 @@ import { honey } from './honey';
 import { screen } from './screen';
 import { sleep } from './sleep';
 import { sleepDaycare } from './sleep-daycare';
+import { sofaSleep } from './sofa-sleep';
+import { pillowCushionSleep } from './pillow-cushion-sleep';
+import { bottlePropping } from './bottle-propping';
 import { sleepTraining } from './sleep-training';
 import { cribMobile } from './crib-mobile';
 import { smoking } from './smoking';
@@ -91,6 +94,8 @@ import { educationCosts } from './education-costs';
 
 export const topics: Topic[] = [
   sleep,
+  sofaSleep,
+  pillowCushionSleep,
   sleepDaycare,
   accidents,
   choking,
@@ -112,6 +117,7 @@ export const topics: Topic[] = [
   babyGear,
   carrierStrollerTime,
   feeding,
+  bottlePropping,
   sleepTraining,
   cribMobile,
   headShape,

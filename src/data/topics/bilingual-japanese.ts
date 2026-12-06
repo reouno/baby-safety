@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const bilingualJapanese: Topic = {
   slug: 'bilingual-japanese',
-  order: 70,
+  order: 73,
   category: 'growth',
   ages: ['toddler', 'preschool'],
   title: '英語保育で日本語が長く弱くなるという根拠は弱い',

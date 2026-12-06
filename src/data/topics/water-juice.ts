@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const waterJuice: Topic = {
   slug: 'water-juice-barley-tea',
-  order: 72,
+  order: 75,
   category: 'food',
   ages: ['infant'],
   title: '離乳食前の赤ちゃんに白湯や果汁はいらない',

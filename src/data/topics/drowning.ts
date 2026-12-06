@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const drowning: Topic = {
   slug: 'drowning',
-  order: 4,
+  order: 5,
   title: 'お風呂は使ったら水を抜き、入浴中は目を離さない',
   description:
     '乳幼児の溺水を消費者庁・こども家庭庁のデータで整理。0〜1歳はお風呂が最も多く、年齢が上がると川や海が増える。浴槽の水を抜く、目を離さない、浮き輪は救命具ではないことが基本だ。',

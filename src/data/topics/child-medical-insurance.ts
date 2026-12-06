@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const childMedicalInsurance: Topic = {
   slug: 'child-medical-insurance',
-  order: 86,
+  order: 89,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '子どもの医療費は公的制度で多くまかなわれ、民間保険は家庭しだい',

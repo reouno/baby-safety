@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const vaccines: Topic = {
   slug: 'vaccines',
-  order: 10,
+  order: 11,
   title: '予防接種は生後2か月から受ける',
   description:
     '乳幼児の定期予防接種は生後2か月から。Hibワクチン導入後に5歳未満のHib髄膜炎は98%減った。麻しんは2025年に265件、2026年は11月下旬時点で582件（速報）と増えており、MRワクチン2回の接種が大切だ。厚生労働省などの資料にもとづいてまとめている。',

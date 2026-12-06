@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const febrileSeizure: Topic = {
   slug: 'febrile-seizure',
-  order: 20,
+  order: 23,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '熱性けいれんのほとんどは数分で止まり、後に障害を残さない',

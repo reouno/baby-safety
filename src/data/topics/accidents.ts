@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const accidents: Topic = {
   slug: 'accidents',
-  order: 2,
+  order: 3,
   title: '0歳の事故死は寝る場所での窒息が最多、1〜4歳は交通事故やお風呂',
   description:
     '日本の0〜4歳の不慮の事故死を、人口動態統計にもとづき年齢別に整理。0歳は寝る場所での窒息、1〜4歳は交通事故・溺水・食べ物の窒息が中心で、対策で減らせるものが多い。',
