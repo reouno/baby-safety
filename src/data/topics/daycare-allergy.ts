@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const daycareAllergy: Topic = {
   slug: 'daycare-food-allergy',
-  order: 50,
+  order: 51,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: '保育園の除去は医師の指導表が必須、対応は完全除去か解除が基本',

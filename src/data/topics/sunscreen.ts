@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const sunscreen: Topic = {
   slug: 'sunscreen-insect-repellent',
-  order: 60,
+  order: 61,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'ディートは6か月未満に使わない、日焼け止めはSPF15以上で十分',

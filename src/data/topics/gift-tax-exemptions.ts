@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const giftTaxExemptions: Topic = {
   slug: 'gift-tax-exemptions',
-  order: 84,
+  order: 85,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '教育資金の一括贈与の非課税は2026年3月末で終わった',

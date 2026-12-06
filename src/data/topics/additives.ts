@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const additives: Topic = {
   slug: 'additives-chemicals-baby-food',
-  order: 62,
+  order: 63,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: '子どもがとる食品添加物の量は、許容量を大きく下回る',

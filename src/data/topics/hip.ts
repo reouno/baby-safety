@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const hip: Topic = {
   slug: 'hip-dysplasia',
-  order: 48,
+  order: 49,
   category: 'health',
   ages: ['infant'],
   title: '股関節脱臼を防ぐには、脚をM字に開いて自由に動かせるようにする',

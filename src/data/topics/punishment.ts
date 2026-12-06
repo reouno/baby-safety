@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const punishment: Topic = {
   slug: 'corporal-punishment',
-  order: 35,
+  order: 36,
   category: 'growth',
   ages: ['toddler', 'preschool'],
   title: '叩くしつけに良い効果はなく、後の行動の問題と関係する',

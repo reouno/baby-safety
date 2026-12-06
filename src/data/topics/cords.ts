@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const cords: Topic = {
   slug: 'cords-entrapment',
-  order: 24,
+  order: 25,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'ブラインドのひもは手の届かない所へ、絡まると15秒以内に気を失うことも',

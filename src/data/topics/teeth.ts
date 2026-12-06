@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const teeth: Topic = {
   slug: 'cavities-fluoride',
-  order: 51,
+  order: 52,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '歯が生えたらフッ素入り歯みがき粉（1000ppm）を使う',

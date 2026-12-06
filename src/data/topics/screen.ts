@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const screen: Topic = {
   slug: 'screen-time',
-  order: 34,
+  order: 35,
   title: 'スマホ・テレビは2歳までは控えめに、見せるなら一緒に',
   description:
     '乳幼児のスクリーンタイムと言葉・発達の関係。WHOは2歳未満は推奨せず、2〜4歳は1日1時間以内。日本の大規模研究では1歳時の視聴時間が長いほど2歳・4歳での発達の遅れと関連していたが、観察研究で因果は確定していない。',

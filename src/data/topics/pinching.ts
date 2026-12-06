@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const pinching: Topic = {
   slug: 'finger-pinching-escalator',
-  order: 45,
+  order: 46,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: '子どものはさまれ事故は手で開け閉めするドアがいちばん多い',

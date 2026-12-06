@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const nasal: Topic = {
   slug: 'nasal-suction-otitis',
-  order: 57,
+  order: 58,
   category: 'health',
   ages: ['infant', 'toddler'],
   title: '鼻吸いは楽にするにはよいが、中耳炎を防げるかは分からない',

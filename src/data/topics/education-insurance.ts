@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const educationInsurance: Topic = {
   slug: 'education-insurance',
-  order: 86,
+  order: 87,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '学資保険に入るべきという根拠はない',

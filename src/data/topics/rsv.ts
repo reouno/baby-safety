@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const rsv: Topic = {
   slug: 'rsv-prevention',
-  order: 21,
+  order: 22,
   category: 'health',
   ages: ['infant'],
   title: '妊娠中のRSワクチンで、生後90日までの重い感染が約8割減る',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const allergenLabeling: Topic = {
   slug: 'allergen-labeling',
-  order: 49,
+  order: 50,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'アレルギー表示の義務は9品目だけ、外食や量り売りは対象外',

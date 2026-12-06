@@ -7,6 +7,7 @@ import { allergyTests } from './allergy-tests';
 import { anaphylaxis } from './anaphylaxis';
 import { daycareAllergy } from './daycare-allergy';
 import { babyGear } from './baby-gear';
+import { carrierStrollerTime } from './carrier-stroller-time';
 import { carseat } from './carseat';
 import { checkups } from './checkups';
 import { choking } from './choking';
@@ -109,6 +110,7 @@ export const topics: Topic[] = [
   heatstroke,
   honey,
   babyGear,
+  carrierStrollerTime,
   feeding,
   sleepTraining,
   cribMobile,

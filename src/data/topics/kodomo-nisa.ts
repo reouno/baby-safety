@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const kodomoNisa: Topic = {
   slug: 'kodomo-nisa',
-  order: 83,
+  order: 84,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'こどもNISAは2027年から、払い出しは原則12歳以降',

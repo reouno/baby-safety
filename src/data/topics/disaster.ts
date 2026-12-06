@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const disaster: Topic = {
   slug: 'furniture-tipover-disaster',
-  order: 25,
+  order: 26,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: '家具やテレビは子どもが登ったり引いたりで倒れる、金具で固定する',

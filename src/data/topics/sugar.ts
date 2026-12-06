@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const sugar: Topic = {
   slug: 'sugar-hyperactivity',
-  order: 70,
+  order: 71,
   category: 'food',
   ages: ['toddler', 'preschool'],
   title: '砂糖で子どもが興奮するという根拠は弱い',
