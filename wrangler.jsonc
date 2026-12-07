@@ -1,5 +1,7 @@
 // Cloudflare Workers の設定。dist/ を静的アセットとして配信し、
-// トピックページと /api/ だけ Worker（worker/index.ts）を通して閲覧数を数える。
+// トピックページと /api/ だけ Worker（worker/index.ts）を通して閲覧数を数え、
+// トピックリクエスト・修正リクエストを受け付ける。cron は送れなかったリクエストの送り直し。
+// 届け先の設定（GITHUB_TOKEN・SHEET_WEBHOOK_URL、任意で TURNSTILE_*）はダッシュボードの Secret に置く。
 {
   "name": "baby-safety",
   "compatibility_date": "2026-11-01",
@@ -11,6 +13,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/topics/*", "/api/*"]
   },
+  "triggers": { "crons": ["*/30 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",

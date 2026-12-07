@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AskAI from '../components/AskAI.astro';
+import RequestDialog from '../components/RequestDialog.astro';
 import { topics } from '../data/topics';
 import { ageGroupLabel, ageGroups, ageRangeLabel, categoryLabel, confidenceShort, type Category } from '../data/types';
 import { SITE_NAME, SITE_TAGLINE } from '../lib/site';
@@ -95,11 +96,23 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     <p class="empty" id="empty" hidden>
       見つからなかった。まだこのトピックはないかもしれない。短い言葉や別の言い方でも試してほしい。
     </p>
+    <div class="req-topic" id="req-topic" hidden>
+      <button type="button" class="req-open" id="req-topic-open">このトピックをリクエスト</button>
+    </div>
+    <RequestDialog id="topic-dialog" heading="トピックをリクエスト" doneText="受け付けた。リクエストありがとう。">
+      <p class="req-target" id="req-keyword"></p>
+      <label class="req-field">
+        どんな内容を知りたいか（任意）
+        <textarea name="note" rows="4" maxlength="500" placeholder="例：何歳から使えるか、使うときの注意"></textarea>
+      </label>
+      <Fragment slot="note">リクエストのすべてがトピックになるわけではない。</Fragment>
+    </RequestDialog>
   </section>
 
   <script>
     import { score, tokenize, type SearchEntry } from '../lib/search';
     import { SITE_NAME } from '../lib/site';
+    import { setupRequestDialog } from '../lib/request-form';
 
     const tools = document.getElementById('tools')!;
     const input = document.getElementById('q') as HTMLInputElement;
@@ -115,6 +128,23 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     const sitePrompt = ask.dataset.prompt ?? '';
     tools.hidden = false;
     askTop.hidden = false;
+
+    // 検索で当てはまるトピックが少ないとき（REQUEST_MAX 件以下）、そのキーワードのトピックをリクエストできる
+    const REQUEST_MAX = 5;
+    const reqBox = document.getElementById('req-topic')!;
+    const reqOpen = document.getElementById('req-topic-open') as HTMLButtonElement;
+    const reqDialog = document.getElementById('topic-dialog') as HTMLDialogElement;
+    const reqKeyword = document.getElementById('req-keyword')!;
+    const reqNote = reqDialog.querySelector<HTMLTextAreaElement>('textarea[name="note"]')!;
+    const canDialog = typeof reqDialog.showModal === 'function';
+    const topicReq = canDialog ? setupRequestDialog(reqDialog, '/api/topic-request') : null;
+    let keywordHits = 0;
+    reqOpen.addEventListener('click', () => {
+      const keyword = input.value.trim();
+      const hits = keywordHits;
+      reqKeyword.textContent = `キーワード：${keyword}`;
+      topicReq?.open(() => ({ keyword, hits, note: reqNote.value }));
+    });
 
     // 初めて見る人が長い一覧に圧倒されないよう、最初は上から PAGE 件だけ見せる
     const PAGE = 20;
@@ -176,6 +206,11 @@ const fmt = (d: string) => d.replaceAll('-', '/');
           : sitePrompt;
 
       empty.hidden = shown.length > 0;
+      // リクエストの目安は、分類・年齢の絞り込みを除いたキーワードだけの当てはまり件数
+      keywordHits = searching ? [...scores.values()].filter((v) => v > 0).length : 0;
+      const kw = input.value.trim();
+      reqBox.hidden = !(canDialog && searching && keywordHits <= REQUEST_MAX && [...kw].length <= 50);
+      reqOpen.textContent = `「${kw}」のトピックをリクエスト`;
       more.hidden = shown.length <= limit;
 
       const url = new URL(location.href);
@@ -310,6 +345,12 @@ const fmt = (d: string) => d.replaceAll('-', '/');
     outline: 2px solid var(--accent);
     outline-offset: 1px;
     border-color: var(--accent);
+  }
+  .req-topic {
+    margin-top: 1rem;
+  }
+  .req-topic[hidden] {
+    display: none;
   }
   .empty {
     padding: 1.25rem 0;

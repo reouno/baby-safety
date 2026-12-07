@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import BarChart from '../../components/BarChart.astro';
 import AskAI from '../../components/AskAI.astro';
+import RequestDialog from '../../components/RequestDialog.astro';
 import { topics } from '../../data/topics';
 import type { Topic } from '../../data/types';
 import { ageRangeLabel, claimRatingLabel, confidenceLabel, confidenceShort, directionLabel, sourceKindLabel } from '../../data/types';
@@ -25,6 +26,11 @@ const c = (ids: string[]) => renderCites(ids, nums);
 /** 本文に [id] があればそれを使い、なければ末尾に出典番号をつける */
 const withCites = (body: string, ids: string[]) => (/\[[a-z0-9_,\- ]+\]/i.test(body) ? t(body) : t(body) + c(ids));
 const checked = topic.checked.replaceAll('-', '/');
+/** JS が動かないときの代わり: タイトルの前置きを入れた GitHub の issue 作成画面（worker/forms.ts の fixTitlePrefix と同じ書式） */
+const fixFallback = `https://github.com/reouno/baby-safety/issues/new?${new URLSearchParams({
+  title: `[${topic.slug}] 修正リクエスト: `,
+  labels: '修正リクエスト',
+})}`;
 /** 数字だけのセルは右寄せにする */
 const isNum = (cell: string) => /^[約\d,.\-−〜%件人万・ ]+$/.test(cell.replace(/\[[^\]]+\]/g, ''));
 
@@ -246,9 +252,7 @@ const jsonLd = {
       </section>
 
       <p class="disclaimer">
-        この情報は一般的な内容で、{topic.category === 'money' ? '個別の税務・金融の判断' : '個別の医学的判断'}に代わるものではない。数値は出典の公表値を転記・計算したもので、計算の方法は本文に書いている。誤りに気づいたら<a
-          href="https://github.com/reouno/baby-safety/issues">GitHubのIssue</a
-        >で知らせてほしい。
+        この情報は一般的な内容で、{topic.category === 'money' ? '個別の税務・金融の判断' : '個別の医学的判断'}に代わるものではない。数値は出典の公表値を転記・計算したもので、計算の方法は本文に書いている。誤りや古い情報に気づいたら、ページの最後の修正リクエストから知らせてほしい。
       </p>
 
       <nav class="related" aria-labelledby="related-h">
@@ -263,8 +267,46 @@ const jsonLd = {
           }
         </ul>
       </nav>
+
+      <section class="fix-req" aria-labelledby="fix-req-h">
+        <h2 id="fix-req-h" class="visually-hidden">修正リクエスト</h2>
+        <p>情報が古い、間違っているなどに気づいたら知らせてほしい。</p>
+        <a class="req-open" id="fix-open" href={fixFallback} rel="noopener">修正リクエスト</a>
+      </section>
+      <RequestDialog id="fix-dialog" heading="修正リクエスト" doneText="受け付けた。知らせてくれてありがとう。">
+        <p class="req-target">{topic.title}</p>
+        <label class="req-field">
+          どこがどう違うか
+          <textarea
+            name="body"
+            rows="6"
+            required
+            minlength="5"
+            maxlength="2000"
+            placeholder={'例：\n・〇〇の数字が古い。新しい統計が出ている\n・本文と出典の内容が違う\n・リンクが切れている'}
+          ></textarea>
+        </label>
+        <Fragment slot="note">
+          送った内容はページ名と一緒にGitHubで公開される。名前や連絡先は書かないでほしい。すべてに対応できるとは限らない。
+        </Fragment>
+      </RequestDialog>
     </div>
   </article>
+  <script>
+    import { setupRequestDialog } from '../../lib/request-form';
+
+    const openBtn = document.getElementById('fix-open') as HTMLAnchorElement;
+    const dialog = document.getElementById('fix-dialog') as HTMLDialogElement;
+    if (typeof dialog.showModal === 'function') {
+      const d = setupRequestDialog(dialog, '/api/fix-request');
+      const slug = location.pathname.split('/')[2] ?? '';
+      const body = dialog.querySelector<HTMLTextAreaElement>('textarea[name="body"]')!;
+      openBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        d.open(() => ({ slug, body: body.value }));
+      });
+    }
+  </script>
 </Base>
 
 <style>
@@ -574,6 +616,16 @@ const jsonLd = {
     border-radius: 4px;
     font-size: 0.82rem;
     line-height: 1.75;
+  }
+  .fix-req {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .fix-req p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
   }
   .related {
     margin-top: 2.5rem;

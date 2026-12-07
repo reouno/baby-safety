@@ -153,3 +153,118 @@ a:hover {
     padding: 0 1.5rem;
   }
 }
+
+/* トピックリクエスト・修正リクエスト（RequestDialog.astro） */
+.req-open {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.req-open:hover {
+  background: var(--bg);
+}
+.req-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.req-dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.req-h {
+  font-size: 1.1rem;
+}
+.req-target {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.req-field {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+.req-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  resize: vertical;
+}
+.req-field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.req-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.req-ts:empty {
+  display: none;
+}
+.req-ts {
+  margin-top: 0.8rem;
+}
+.req-note {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.req-status {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--against);
+}
+.req-status:empty {
+  display: none;
+}
+.req-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.req-actions button {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+.req-actions .req-submit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+.req-actions .req-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.req-done p {
+  margin-top: 0.2rem;
+}

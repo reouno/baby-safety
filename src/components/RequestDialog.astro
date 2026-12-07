@@ -1,0 +1,37 @@
+---
+/**
+ * トピックリクエスト・修正リクエストのダイアログ。動きは src/lib/request-form.ts。
+ * 既定のスロットに入力欄、note スロットに短い注意書きを入れる。
+ */
+interface Props {
+  id: string;
+  heading: string;
+  /** 送信後に出す文 */
+  doneText: string;
+}
+const { id, heading, doneText } = Astro.props;
+---
+
+<dialog id={id} class="req-dialog" aria-labelledby={`${id}-h`}>
+  <form class="req-form">
+    <h2 id={`${id}-h`} class="req-h">{heading}</h2>
+    <slot />
+    <label class="req-hp" aria-hidden="true">
+      空欄のまま
+      <input type="text" name="hp" tabindex="-1" autocomplete="off" />
+    </label>
+    <div class="req-ts"></div>
+    <p class="req-note"><slot name="note" /></p>
+    <p class="req-status" role="status" aria-live="polite"></p>
+    <div class="req-actions">
+      <button type="submit" class="req-submit">リクエスト</button>
+      <button type="button" class="req-close">閉じる</button>
+    </div>
+  </form>
+  <div class="req-done" hidden>
+    <p>{doneText}</p>
+    <div class="req-actions">
+      <button type="button" class="req-close">閉じる</button>
+    </div>
+  </div>
+</dialog>

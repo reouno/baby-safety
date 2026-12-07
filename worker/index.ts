@@ -1,30 +1,10 @@
 // トピックページの閲覧数を数え、人気順の並び替え用に直近30日の合計を返す Worker。
-// 保存するのは「日付・slug・回数」だけ。IP・Cookie・UA は保存しない。
+// 閲覧数で保存するのは「日付・slug・回数」だけ。IP・Cookie・UA は保存しない。
+// トピックリクエストと修正リクエストの受付は forms.ts。
 // それ以外のリクエストは静的アセット（dist/）をそのまま返す。
 
-// Workers の型パッケージを入れずに済むよう、使う分だけ最小限に定義する
-interface D1Result<T> {
-  results: T[];
-}
-interface D1PreparedStatement {
-  bind(...values: unknown[]): D1PreparedStatement;
-  run(): Promise<unknown>;
-  all<T>(): Promise<D1Result<T>>;
-}
-interface D1Database {
-  prepare(query: string): D1PreparedStatement;
-  exec(query: string): Promise<unknown>;
-}
-interface Fetcher {
-  fetch(request: Request): Promise<Response>;
-}
-interface ExecutionContext {
-  waitUntil(promise: Promise<unknown>): void;
-}
-interface Env {
-  ASSETS: Fetcher;
-  DB?: D1Database;
-}
+import { fixRequest, formConfig, retryAll, topicRequest } from './forms';
+import type { D1Database, Env, ExecutionContext } from './types';
 
 /** 人気順で集計する日数 */
 const DAYS = 30;
@@ -88,9 +68,15 @@ async function popular(db: D1Database | undefined): Promise<Response> {
   );
 }
 
+const serverError = () =>
+  Response.json({ ok: false, message: 'うまく受け付けられなかった。時間をおいて試してほしい' }, { status: 500 });
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
+    if (url.pathname === '/api/topic-request') return topicRequest(req, env, ctx).catch(serverError);
+    if (url.pathname === '/api/fix-request') return fixRequest(req, env, ctx).catch(serverError);
+    if (url.pathname === '/api/form-config') return formConfig(env);
     if (url.pathname === '/api/popular.json') {
       try {
         return await popular(env.DB);
@@ -106,5 +92,9 @@ export default {
       ctx.waitUntil(countView(env.DB, m[1]!).catch(() => {}));
     }
     return res;
+  },
+
+  async scheduled(_event: unknown, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(retryAll(env));
   },
 };
