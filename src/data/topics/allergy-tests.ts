@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const allergyTests: Topic = {
   slug: 'allergy-blood-test',
-  order: 35,
+  order: 36,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: '血液検査の陽性だけでは食物アレルギーとは決まらない',

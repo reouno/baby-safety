@@ -27,6 +27,8 @@ import { pillowCushionSleep } from './pillow-cushion-sleep';
 import { bottlePropping } from './bottle-propping';
 import { sleepTraining } from './sleep-training';
 import { cribMobile } from './crib-mobile';
+import { clothingHandsFeet } from './clothing-hands-feet';
+import { hairTourniquet } from './hair-tourniquet';
 import { smoking } from './smoking';
 import { teeth } from './teeth';
 import { vaccines } from './vaccines';
@@ -184,6 +186,8 @@ export const topics: Topic[] = [
   childMedicalInsurance,
   educationInsurance,
   educationCosts,
+  clothingHandsFeet,
+  hairTourniquet,
 ].sort((a, b) => a.order - b.order);
 
 // 出典の参照・日付・重複などを検査し、問題があればビルドを止める

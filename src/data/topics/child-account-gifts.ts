@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const childAccountGifts: Topic = {
   slug: 'child-account-gifts',
-  order: 86,
+  order: 88,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '子ども名義にしただけのお金は親や祖父母の財産と扱われる',

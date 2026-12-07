@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const mouthBreathing: Topic = {
   slug: 'mouth-breathing',
-  order: 80,
+  order: 82,
   category: 'health',
   ages: ['toddler', 'preschool'],
   title: '子どものマウステープは効果も安全性も確かめられていない',

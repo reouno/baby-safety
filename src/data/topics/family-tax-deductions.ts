@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const familyTaxDeductions: Topic = {
   slug: 'family-tax-deductions',
-  order: 84,
+  order: 86,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '16歳未満の子に扶養控除はない、医療費・出産費用は控除の対象',

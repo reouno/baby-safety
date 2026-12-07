@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const cribMobile: Topic = {
   slug: 'crib-mobile',
-  order: 46,
+  order: 47,
   category: 'sleep',
   ages: ['infant'],
   title: 'メリーのつけっぱなしが発達や睡眠に悪いかは分かっていない',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const childbirthCosts: Topic = {
   slug: 'childbirth-costs',
-  order: 83,
+  order: 85,
   category: 'money',
   ages: ['infant'],
   title: '出産育児一時金は原則50万円、正常分娩の平均は約52万円',

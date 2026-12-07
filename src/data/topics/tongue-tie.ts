@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const tongueTie: Topic = {
   slug: 'tongue-tie',
-  order: 78,
+  order: 80,
   category: 'health',
   ages: ['infant'],
   title: '舌小帯は、哺乳に明らかな障害がなければ切る必要はない',
