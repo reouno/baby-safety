@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const burns: Topic = {
   slug: 'burns',
-  order: 14,
+  order: 15,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'やけどはすぐ水道水で10分以上冷やす、服の上からでいい',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const honey: Topic = {
   slug: 'honey-botulism',
-  order: 15,
+  order: 16,
   category: 'food',
   ages: ['infant'],
   title: '1歳未満には、はちみつを与えない',

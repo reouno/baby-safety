@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const vitamins: Topic = {
   slug: 'vitamin-k-d',
-  order: 26,
+  order: 27,
   category: 'health',
   ages: ['infant'],
   title: 'ビタミンKは生後3か月まで毎週、完全母乳の子はビタミンD不足に注意',

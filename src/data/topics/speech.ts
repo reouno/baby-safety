@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const speech: Topic = {
   slug: 'speech-delay-stuttering',
-  order: 62,
+  order: 63,
   category: 'growth',
   ages: ['toddler', 'preschool'],
   title: '吃音の7〜8割は自然に治まり、育て方のせいではない',

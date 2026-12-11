@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const clothingHandsFeet: Topic = {
   slug: 'clothing-hands-feet',
-  order: 48,
+  order: 49,
   category: 'health',
   ages: ['infant'],
   title: '赤ちゃんの手足はひんやりしていて普通。暑さ寒さは胸や首の後ろで判断する',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const sleepTraining: Topic = {
   slug: 'sleep-training',
-  order: 46,
+  order: 47,
   category: 'growth',
   ages: ['infant', 'toddler'],
   title: '生後6か月を過ぎたら、ネントレも抱っこもどちらを選んでもいい',

@@ -32,6 +32,7 @@ import { hairTourniquet } from './hair-tourniquet';
 import { smoking } from './smoking';
 import { teeth } from './teeth';
 import { vaccines } from './vaccines';
+import { afterVaccination } from './after-vaccination';
 import { vitamins } from './vitamins';
 import { burns } from './burns';
 import { earlyEducation } from './early-education';
@@ -104,6 +105,7 @@ export const topics: Topic[] = [
   drowning,
   carseat,
   vaccines,
+  afterVaccination,
   crying,
   screen,
   checkups,

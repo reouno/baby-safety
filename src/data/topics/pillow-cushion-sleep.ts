@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const pillowCushionSleep: Topic = {
   slug: 'pillow-cushion-sleep',
-  order: 21,
+  order: 22,
   category: 'sleep',
   ages: ['infant'],
   title: '授乳クッションや柔らかい枕・クッションの上で赤ちゃんを寝かせると危ない',

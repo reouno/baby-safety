@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const hairTourniquet: Topic = {
   slug: 'hair-tourniquet',
-  order: 29,
+  order: 30,
   category: 'accident',
   ages: ['infant'],
   title: '急に激しく泣く赤ちゃんは、手足の指に髪の毛や糸が巻き付いていないか見る',

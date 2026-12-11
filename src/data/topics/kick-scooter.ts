@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const kickScooter: Topic = {
   slug: 'kick-bike-scooter',
-  order: 53,
+  order: 54,
   category: 'accident',
   ages: ['toddler', 'preschool'],
   title: 'キックバイクにはブレーキがない、坂道と道路では乗らせない',

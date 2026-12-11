@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const checkups: Topic = {
   slug: 'checkups',
-  order: 45,
+  order: 46,
   title: '健診はすべて受け、発達が気になれば相談窓口へ',
   description:
     '乳幼児健診の種類と受診率、発達の目安の考え方。1歳6か月児健診と3歳児健診は母子保健法で市町村に実施が義務づけられ、受診率は96%台。発育や発達には個人差があり、気になることは保健センターなどで相談できる。',

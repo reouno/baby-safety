@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const breastfeedingMedicine: Topic = {
   slug: 'medicine-while-breastfeeding',
-  order: 49,
+  order: 50,
   category: 'health',
   ages: ['infant'],
   title: '授乳中に薬を飲んでも、授乳をやめなくていいことが多い',

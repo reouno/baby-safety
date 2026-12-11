@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const anaphylaxis: Topic = {
   slug: 'anaphylaxis-epipen',
-  order: 35,
+  order: 36,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'アナフィラキシーを疑ったらエピペンをためらわず使い、救急車を呼ぶ',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const educationCosts: Topic = {
   slug: 'education-costs',
-  order: 93,
+  order: 94,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '幼稚園〜高校の学習費は、公立で約614万円、私立で約1,969万円',

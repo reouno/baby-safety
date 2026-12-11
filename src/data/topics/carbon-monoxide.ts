@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const carbonMonoxide: Topic = {
   slug: 'carbon-monoxide',
-  order: 33,
+  order: 34,
   category: 'accident',
   ages: ['infant', 'toddler', 'preschool'],
   title: '一酸化炭素は気づけない、テントや閉めきった室内で火を燃やさない',

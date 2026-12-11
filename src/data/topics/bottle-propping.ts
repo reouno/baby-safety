@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const bottlePropping: Topic = {
   slug: 'bottle-propping',
-  order: 22,
+  order: 23,
   category: 'food',
   ages: ['infant'],
   title: '哺乳びんは立てかけず、抱いて少し起こした姿勢で飲ませる',

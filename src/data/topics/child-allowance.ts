@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const childAllowance: Topic = {
   slug: 'child-allowance',
-  order: 84,
+  order: 85,
   category: 'money',
   ages: ['infant', 'toddler', 'preschool'],
   title: '児童手当は2024年10月から所得制限なし・高校生年代まで',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const constipation: Topic = {
   slug: 'constipation',
-  order: 70,
+  order: 71,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '便秘の飲み薬が癖になる心配はほとんどない、放っておくと悪循環に',

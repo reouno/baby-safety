@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const smoking: Topic = {
   slug: 'secondhand-smoke',
-  order: 17,
+  order: 18,
   category: 'health',
   ages: ['infant', 'toddler', 'preschool'],
   title: '受動喫煙はSIDSの原因になり、加熱式も害がない根拠はない',

@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const englishVideoApps: Topic = {
   slug: 'english-video-apps',
-  order: 74,
+  order: 75,
   category: 'growth',
   ages: ['infant', 'toddler', 'preschool'],
   title: '2歳ごろまでは英語の動画やアプリからは学びにくい',

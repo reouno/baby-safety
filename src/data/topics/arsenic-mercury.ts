@@ -2,7 +2,7 @@ import type { Topic } from '../types';
 
 export const arsenicMercury: Topic = {
   slug: 'arsenic-mercury',
-  order: 67,
+  order: 68,
   category: 'food',
   ages: ['infant', 'toddler', 'preschool'],
   title: 'ひじきはゆでこぼせばよく、お米を避ける必要はない',
